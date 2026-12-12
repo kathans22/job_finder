@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-005 • 2026-12-12T18:12:01.6581459+05:30 • REV-001 / workflow only / TASK-047. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Local working tree evidence only. Branch feature/agentic-stage-1 from main 9d85ab9.
+Job Finder • v3.5 plus Git addendum • SESSION-005 • 2026-12-12T18:22:27.6826154+05:30 • REV-001 / workflow only / TASK-047. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-1 from main 9d85ab9. Tested implementation d10cbb8 and local evidence update.
 
 ## 2. Status definitions and progress calculation
 
@@ -147,7 +147,7 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 
 | Workflow | Status | Gate | Technical |
 |---|---|---|---|
-| TASK-047 | IMPLEMENTED | GATE-019 | NOT_PASSED |
+| TASK-047 | VERIFIED | GATE-019 | PASSED |
 
 | Test | Outcome | Evidence |
 |---|---|---|
@@ -170,11 +170,11 @@ No implementation defects or debt yet. DEC-016 and DEC-017 require later clarifi
 
 ## 8. Requirement revisions
 
-REV-001 • SESSION-005 owner approved separate Stage 1 foundation, GOV-005 and GIT-002, DEC-018 and DEC-019. Manual planning expands to frozen criteria, ownership, identity and evidence tests. Workflow-only TASK-047 IN_PROGRESS, TEST-047 through TEST-051, GATE-019 NOT_PASSED. No change to the 46 product tasks, runtime, data, gates or Phase 01 sequencing. Rollback by reviewed revert of tooling only. No identity changes.
+REV-001 • SESSION-005 owner approved separate Stage 1 foundation, GOV-005 and GIT-002, DEC-018 and DEC-019. Manual planning expands to frozen criteria, ownership, identity and evidence tests. Separate TASK-047 VERIFIED 1/1 (100%), TEST-047 through TEST-051 passed 5/5, GATE-019 PASSED. No change to the 46 product tasks, runtime, data, gates or Phase 01 sequencing. Rollback by reviewed revert of tooling only. No identity changes.
 
 ## 9. Upcoming work
 
-Review DEC-018 and DEC-019. Manual workflow in [workflow.md](../agentic/workflow.md). Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
+[Reproduce Stage 1](../agentic/stage1.md). DEC-018 and DEC-019 accepted. Await owner review. Stage 2 closed. Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
 
 ## 10. Progress changelog
 
@@ -191,3 +191,11 @@ Git target approximately 150–200 where justified. Three logical planning group
 2026-12-12T18:12:01.6581459+05:30 • SESSION-005 follows SESSION-004. TASK-047 IN_PROGRESS. Three planned checkpoints for frozen criteria, implementation and final evidence. No automatic advancement.
 
 2026-12-12T18:18:12.7756444+05:30 • SESSION-005 • TASK-047 IMPLEMENTED, acceptance pending. Frozen criteria be40eb2. Workflow-only tests do not change product counts.
+
+2026-12-12T18:22:27.6826154+05:30 • SESSION-005 • TASK-047 IMPLEMENTED → VERIFIED. GATE-019 PASSED for Stage 1 only. Windows, Node v24.14.1. node scripts/governance/verify-stage1.mjs exited 0, 25 passed, zero failed or skipped, 11 frozen and 43 local original inputs. Node-only checks do not send model requests. Smoke checks via --inspect-action accepted a read (exit 0) and rejected simulated user.name mutation (exit 1). git diff --check and git diff --cached --check passed. No app build or CI run.
+
+Fresh continuation TEST-051 used codex.cmd -a never exec --ephemeral --sandbox read-only with the sanitized handoff on stdin. Default Astra unavailable (exit 1). Explicit per-run gpt-6-luna succeeded (exit 0). Correct SESSION-005, TASK-047, GATE-019, PH-01 MOD-01.01 TASK-007, owner approval required, Stage 2 closed. No persistent model override. One CLI retry for model availability. No acceptance-test weakening or implementation repair rounds.
+
+Additional isolation evidence at d10cbb8. Temporary local clone checked through node scripts/governance/verify-stage1.mjs --candidate with the original verifier. Clean checkout accepted. Separately changed acceptance code, manifest, mandatory evidence, approval marker and validator were rejected, as were untracked and staged protected paths. Eight expected results, harness exit 0. Disposable copy cleaned up. No hosted CI or independent owner review claimed.
+
+Git checkpoints be40eb2 (criteria) and d10cbb8 (implementation) observed, plus one planned evidence commit and batch push to origin/feature/agentic-stage-1. Standalone revision budget three meaningful commits. No phase-count padding. Final hash, remote comparison and CI outcome per GIT-008 exit report.

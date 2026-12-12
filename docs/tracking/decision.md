@@ -176,3 +176,5 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-12 • SESSION-004 • DEC-018 and DEC-019 proposed. No accepted policy superseded.
 
 2026-12-12 • SESSION-005 • DEC-018 and DEC-019 PROPOSED → ACCEPTED per owner Stage 1 instruction. REV-001 changes workflow scope and Git verification only. No application or data migration. Revalidate TEST-047 through TEST-051 before any promotion.
+
+2026-12-12T18:22:27.6826154+05:30 • SESSION-005 review • DEC-018 and DEC-019 remain ACCEPTED. TEST-047 through TEST-051 passed at d10cbb8. No further decision change. REV-001 does not approve a protected merge, Stage 2, a permanent model choice or any application module. See [operating guide](../agentic/stage1.md).
