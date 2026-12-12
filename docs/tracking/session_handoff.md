@@ -2,46 +2,47 @@
 
 ## 1. Session metadata
 
-SESSION-008 follows SESSION-007 • 2026-12-12 • Codex GPT-6 • workflow only. Branch feature/agentic-stage-2. Previous HEAD 9bc737d.
+SESSION-008 follows SESSION-007 • 2026-12-13 • Codex GPT-6 • REV-003 workflow pilot. Branch feature/agentic-stage-3 from Stage 2 at 5e9eb9b4c5ad76dbfdd19904cff0c30cabcac96f. Confirm final tip using the exit report.
 
 ## 2. Assigned objective and relevant context
 
-Complete approved activation, workflow checkpoints and Stage 3. Read AGENTS.md, master links, tracking, approved design docs, workflow PDF §§5–9 and docs/agentic guides. DEC-019 through DEC-022. No application work.
+Owner approved trust, workflow-only Git checkpoints, pushes and Stage 3. Follow AGENTS.md, the master dependencies, tracking and design docs, workflow PDF §§5–9, [pilot guide](../agentic/stage3.md) and [ownership](../agentic/ownership.md). No product approval. Never change Git identity.
 
 ## 3. Work completed and current state
 
-Stage 2 TASK-048 VERIFIED 1/1, GATE-020 PASSED. Stage 3 TASK-049 approved and ready for its scoped packet. Product PH-00 6/6, overall 6/46. No database or API change.
+Stage 2 activation verified. Stage 3 synthetic workflow pilot verified 1/1 with seven scoped checks. Controlled data writers, isolated worktrees, preflight, output validation, Chrome test, timing and learning gate. No general permission for parallel application changes. Product discovery 6/6, total 6/46 (13.04%). No app schema, endpoint or service.
 
 ## 4. Files changed
 
-Stage 2 roles, scripts, hooks, fixtures and evidence committed in 71441b9 and 9bc737d. Added scripts/verify-activation.mjs and scripts/verify-workflow.mjs, refreshed docs/agentic/stage2.md and the three trackers.
+scripts/parallel.mjs, scripts/pilot.mjs, scripts/verify-stage3.mjs, tests/parallel.test.mjs, tests/pilot-browser.mjs and .py, docs/agentic/stage3.md and stage3-results.json, plus the three trackers. Stage 2 on its own branch includes hook validation.
 
 ## 5. Tests actually executed
 
-Stage 2 local suite 12/12, 43 originals and 11 frozen inputs. Separate live Explorer succeeded. node scripts/verify-activation.mjs --approved-live exited 0 with all four events and the expected denial. See SESSION-008 progress evidence. No CI or application npm scripts.
+node scripts/verify-workflow.mjs passed on 5e9eb9b. Live Codex activation showed all four callbacks in the primary checkout. node --test tests/parallel.test.mjs passed 2/2, node tests/pilot-browser.mjs passed. Paired Codex pilot after one format correction met the synthetic timing target. See progress.md for the initial rejection and limitations. Use node scripts/verify-stage3.mjs for offline replay on this branch. No hosted CI or application scripts.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-BLK-005 resolved. The advisory filter can overmatch compound commands. Preserve owner changes. BLK-002 through BLK-004 are product-only.
+The activated primary hook blocked git switch. Stage 3 used an independent checkout. No bypass. Confirm trust per checkout. The first parallel plan failed validation and was excluded from the paired timings, retained as failed evidence. No product DB or Redis isolation claim. Preserve shared Git metadata. Review BLK-002–004 before any foundation work.
 
 ## 7. Decisions, assumptions and revisions
 
-DEC-022 limits trust and Git authorization to this workflow. No merge or application approval.
+DEC-019 through DEC-022 apply. NO_MATERIAL_DECISION_CHANGE since DEC-022. LESSON-002 proposed only. User has not approved PH-01 or any merge.
 
 ## 8. Uncommitted and incomplete work
 
-Activation evidence pending final checkpoint at time of writing. Reconcile actual Git state and push receipts. Keep 43 owner files local.
+Stage 2 remote 5e9eb9b verified. This handoff precedes the Stage 3 checkpoint. Reconcile the final branch, clean state and remote tip against GIT-008 report. Preserve MASTER_DEVELOPMENT/, two root originals and owner PDF in the original workspace. Never assume a clone contains these.
 
 ## 9. Exact resume point
 
-Resume SESSION-008 TASK-049 approval=GRANTED gate=GATE-021 stage3=READY
+Resume SESSION-008 TASK-049 gate=PASSED product=UNAPPROVED
 
-Run node scripts/verify-workflow.mjs on Stage 2. Use docs/agentic/ownership.md to freeze the workflow-only packet for TEST-058. Require isolated write paths and common revision.
+Verify membership of the approved branch and trusted revision, status, owner inputs and gate evidence. Run node scripts/verify-stage3.mjs. Await specific owner direction. Only after separate application approval read MASTER_DEVELOPMENT/development/phases/phase_01_foundation.md and every dependency, verify GATE-001 and begin PH-01 MOD-01.01 TASK-007 at docs/lld.md with TEST-007 toolchain checks. No other module.
 
 ## 10. Remaining work and constraints
 
-TEST-058–064 remain pending. PH-01 MOD-01.01 TASK-007 is separate and unapproved. No application or provider credentials.
+Keep one main writer by default. Require real signed-off module inputs, shared schema and isolated resources before any product worktrees. Revalidate application API integration, E2E, security and timing on actual implementation. No live provider tests authorized.
 
 ## 11. Documentation synchronization and exit
 
-Updated progress and decisions and replaced handoff. Check the latest GIT-008 report. Keep Stage 3 independent from product development.
+Progress updated, decisions reconciled and handoff rewritten. No automatic next phase. Preserve §21, §24, GIT-008 and one-chat-per-phase continuity.
+Stage 3 replay passed with 14/14 tests and a separate Chrome smoke. All 43 originals checked in the primary workspace. Hooks were verified there. The independent checkout has its own trust boundary.
