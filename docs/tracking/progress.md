@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-003 • 2026-12-12T17:20:22.0534784+05:30 • PH-00 / phase-only / Continuity / TASK-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Local working tree evidence only. Initially no Git repository. Pre-checkpoint HEAD ffc21aa on main, origin kathans22/job_finder.
+Job Finder • v3.5 plus Git addendum • SESSION-008 • 2026-12-12 • REV-002 complete. REV-003 approved. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-activation checkpoint 9bc737d.
 
 ## 2. Status definitions and progress calculation
 
@@ -143,6 +143,55 @@ SESSION-001 • Windows, local planning paths in handoff. Manual reviews have no
 
 Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original package files. git diff --check and git diff --cached --check exited 0. Sandbox warned on global ignore access. README.md alone staged. npm run verify and npm run verify:tracking NOT_RUN, no package.json or scripts, N/A for discovery. No build, application tests, benchmarks, live checks, security execution or CI.
 
+### REV-001 separate workflow gate
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-047 | VERIFIED | GATE-019 | PASSED |
+
+| Test | Outcome | Evidence |
+|---|---|---|
+| TEST-047 | PASS | Frozen bytes and independent manifest rejection |
+| TEST-048 | PASS | Synthetic Git mutations and committer mismatch rejected |
+| TEST-049 | PASS | Protected paths and traversal rejected |
+| TEST-050 | PASS | FAIL, NOT_RUN and SKIPPED rejected for VERIFIED |
+| TEST-051 | PASS | Fresh read-only Codex CLI chat on Luna returned SESSION-005, TASK-047, conditional TASK-007 and both gates closed |
+
+### REV-002 local acceptance and separate activation gate
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-048 | VERIFIED | GATE-020 | PASSED |
+
+| Test | Outcome | Evidence |
+|---|---|---|
+| TEST-052 | PASS | Two correct synthetic file pairs. Additional read-only inventory returned three relevant paths, zero differences across 88 files. |
+| TEST-053 | PASS | Reviewer found disabled key and priority errors twice. |
+| TEST-054 | PASS | Security reviewer found credential log, response and redirect exposure twice. |
+| TEST-055 | PASS | Direct Stop and SubagentStop packet checks, planning, incomplete evidence, approval gaps, stale turn and replay. |
+| TEST-056 | PASS | Shared ledger, three maximum, repeated fingerprint, missing state, replacement, stale lock and eight racing processes. |
+| TEST-057 | PASS | Final paired synthetic scores 16/16 each after one feedback round. First sample retained. |
+
+Local acceptance 6/6. Workflow activation 1/1 verified (100%). [Operating guide](../agentic/stage2.md), [initial](../agentic/stage2-first.json) and [final](../agentic/stage2-results.json) samples. TEST-055 covers direct handlers only. Live registration and client event evidence below. No hosted CI claim.
+
+### REV-003 controlled parallel development
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-049 | NOT_STARTED | GATE-021 | NOT_PASSED |
+
+Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writing. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
+
+| ID | Stage 3 acceptance evidence required | Current result |
+|---|---|---|
+| TEST-058 | Both lanes start at one approved contract commit and hash set | NOT_RUN |
+| TEST-059 | Each branch touches only its approved files, including tracked and untracked paths | NOT_RUN |
+| TEST-060 | Ports, stores, dependencies and artifacts remain isolated | NOT_RUN |
+| TEST-061 | Combined branches pass real API integration and end-to-end checks | NOT_RUN |
+| TEST-062 | Contract tampering stops both lanes and prevents integration | NOT_RUN |
+| TEST-063 | Compare equal workloads including coordination and integration, target at least 20% elapsed time saved | NOT_RUN |
+| TEST-064 | Promotion of a learning requires matched evaluation evidence and owner approval | NOT_RUN |
+
 ## 7. Blockers, defects and technical debt
 
 | ID | Priority | Impact | Evidence and next action | State |
@@ -151,16 +200,21 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 | BLK-002 | High | TASK-007 | Node 24 maintenance. Confirm Active LTS 26 locally before install. | Open |
 | BLK-003 | High | TASK-010 | Docker engine pipe absent, 5432 occupied. Confirm engine and alternate loopback mapping. | Open |
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
+| BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 
-No implementation defects or debt yet. DEC-016 and DEC-017 require later clarification.
+No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
 ## 8. Requirement revisions
 
-No REV allocated. Future rows track REV, requirement, old/new acceptance, DEC, impacted tasks/tests/gates, migration and revalidation.
+REV-001 • SESSION-005 owner approved separate Stage 1 foundation, GOV-005 and GIT-002, DEC-018 and DEC-019. Manual planning expands to frozen criteria, ownership, identity and evidence tests. Separate TASK-047 VERIFIED 1/1 (100%), TEST-047 through TEST-051 passed 5/5, GATE-019 PASSED. No change to the 46 product tasks, runtime, data, gates or Phase 01 sequencing. Rollback by reviewed revert of tooling only. No identity changes.
+
+REV-002 • SESSION-006 • DEC-020 approves Stage 2 only. GOV-005, GIT-002, TEST-052 through TEST-057. One writer. No change to application baseline, 46 mandatory tasks, schema, performance or security contracts. Disable hooks and revert reviewed workflow delta only if rollback authorized.
+
+REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 subject to Stage 2 success. The workflow may then introduce isolated backend and frontend writers, path and contract validation, integration checks and controlled learning. No product, API, schema, HLD, LLD, deployment or Git authority change. Rollback keeps the main writer and preserves both branches for review. Never merge or delete worktrees automatically.
 
 ## 9. Upcoming work
 
-Reconcile the final local and remote Git tips against the SESSION-003 exit report. Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
+Begin TASK-049 with TEST-058. Stage 3 authorized, product work still closed.
 
 ## 10. Progress changelog
 
@@ -171,3 +225,39 @@ Git target approximately 150–200 where justified. Three logical planning group
 2026-12-12T17:15:27+05:30 • SESSION-002 follows SESSION-001. Owner requested pending Phase 00 commit and push on main. BLK-001 now limited to identity confirmation. Existing default name and email detected outside sandbox, no local override, no identity changed. Preflight remote empty, only README.md staged. Commit and push BLOCKED, zero commits this prompt and phase, no HEAD or CI. No task or gate changes.
 
 2026-12-12T17:20:22.0534784+05:30 • SESSION-003 follows SESSION-002. BLK-001 resolved. Verified identity, empty remote, README staging and commit ffc21aa (first commit). One observed commit this prompt and phase at documentation checkpoint. Next commit combines the reviewed Phase 00 baseline and tracking, followed by one authorized batch push. Record final count, tip and push in exit report per GIT-008, reconcile at next checkpoint. CI NOT_RUN. No change to task counts or approvals for PH-01.
+
+2026-12-12T17:37:10+05:30 • SESSION-004 follows SESSION-003. Reconciled ffc21aa and 9d85ab9 against Git and previous verified push. PH-00 TASK-006 manual workflow extension, TEST-006 planning checks only. Updated AGENTS.md and four docs/agentic files. Readback of 17 files, link validation and eight structural assertions passed. No implementation, runtime evaluation or Stage 1 promotion. No change to 6/6 discovery, 6/46 overall or GATE-001. No REV approved. Git 0 this prompt, 2 Phase 00 commits total. Proposed checkpoint is the workflow documentation and trackers. Commit and push NOT_AUTHORIZED for this change under DEC-014. CI NOT_RUN.
+
+2026-12-12T18:12:01.6581459+05:30 • SESSION-005 follows SESSION-004. TASK-047 IN_PROGRESS. Three planned checkpoints for frozen criteria, implementation and final evidence. No automatic advancement.
+
+2026-12-12T18:18:12.7756444+05:30 • SESSION-005 • TASK-047 IMPLEMENTED, acceptance pending. Frozen criteria be40eb2. Workflow-only tests do not change product counts.
+
+2026-12-12T18:22:27.6826154+05:30 • SESSION-005 • TASK-047 IMPLEMENTED → VERIFIED. GATE-019 PASSED for Stage 1 only. Windows, Node v24.14.1. node scripts/governance/verify-stage1.mjs exited 0, 25 passed, zero failed or skipped, 11 frozen and 43 local original inputs. Node-only checks do not send model requests. Smoke checks via --inspect-action accepted a read (exit 0) and rejected simulated user.name mutation (exit 1). git diff --check and git diff --cached --check passed. No app build or CI run.
+
+Fresh continuation TEST-051 used codex.cmd -a never exec --ephemeral --sandbox read-only with the sanitized handoff on stdin. Default Astra unavailable (exit 1). Explicit per-run gpt-6-luna succeeded (exit 0). Correct SESSION-005, TASK-047, GATE-019, PH-01 MOD-01.01 TASK-007, owner approval required, Stage 2 closed. No persistent model override. One CLI retry for model availability. No acceptance-test weakening or implementation repair rounds.
+
+Additional isolation evidence at d10cbb8. Temporary local clone checked through node scripts/governance/verify-stage1.mjs --candidate with the original verifier. Clean checkout accepted. Separately changed acceptance code, manifest, mandatory evidence, approval marker and validator were rejected, as were untracked and staged protected paths. Eight expected results, harness exit 0. Disposable copy cleaned up. No hosted CI or independent owner review claimed.
+
+Git checkpoints be40eb2 (criteria) and d10cbb8 (implementation) observed, plus one planned evidence commit and batch push to origin/feature/agentic-stage-1. Standalone revision budget three meaningful commits. No phase-count padding. Final hash, remote comparison and CI outcome per GIT-008 exit report.
+
+2026-12-12T20:09:23+05:30 • SESSION-006 follows SESSION-005 • TASK-048 IN_PROGRESS → IMPLEMENTED. Stage 1 final commit 28eac6a reconciled with local upstream. Before edits node scripts/governance/verify-stage1.mjs passed 25/25 with 43 originals. Frozen REV-001 remains reproducible on that checkout. No AGENTS.md or original source changes.
+
+Windows Node v24.14.1, CLI 0.174.0. node scripts/evaluation/run-evals.mjs --approved-codex-trials first sample exit 1, EVAL-001. Retained failed responses. Same command plus --repair-first-sample exited 0. First 14/16 single vs 15/16 specialists, two vs one follow-ups, final 16/16 both. 77,101 vs 134,475 tokens, 56.202 vs 79.187 seconds. Scoring replay exit 0. Synthetic checks only. No controlled promotion or speedup claim.
+
+node --test tests/stage2/stage2.test.mjs first passed 11. Two focused review rounds addressed untrusted state, destructive Git, stale locks, inline interpreter writes and branch deletion. Final 12/12 passed, zero skipped with approved temp access. Read-only sandbox alone denied mkdtemp. Both isolated reviewers passed focused retest using code and output. Codex --strict-config smoke exit 0 with project config disabled. Live smoke NOT_RUN. Pre-sync successor gate correctly stopped on missing DEC-020. No package.json, npm run verify and npm run verify:tracking NOT_RUN. No CI, application test or provider operation.
+
+Git 0 for SESSION-006 and REV-002. Proposed scope two meaningful checkpoints for workflow tooling and evaluation evidence if authorized. No stage-specific quota. No product phase commits. Branch feature/agentic-stage-1, 28eac6a. No standing Stage 2 commit or push permission. No push attempted.
+
+Post-sync node scripts/governance/verify-stage2.mjs exited 0. Checked 11 frozen inputs, 43 local originals, identity, allowed paths, tracking and 12 tests plus scoring replay. git diff --check and git diff --cached --check exited 0. Four TOML files parsed. Limited credential-pattern scan of 22 workflow paths returned zero matches. Local Git warned about CRLF conversion and sandbox access to the user ignore file. No activation or approval change.
+
+2026-12-12T21:32:53+05:30 • SESSION-007 follows SESSION-006. Owner approved Stage 3. TASK-049 BLOCKED by BLK-005. At entry node scripts/governance/verify-stage2.mjs exit 0, 12/12 tests, 11 frozen inputs and 43 owner originals. Score replay 16/16 per arm. No new comparison. codex.cmd -a never exec --strict-config --ephemeral --sandbox read-only --model gpt-6-luna configuration smoke returned CONFIG_OK and an explicit warning that untrusted project configuration was disabled. No trust or hook bypass. No parallel dispatch. Updated the continuity check for the new session and closed technical gates, preserving prior evidence and test inputs.
+
+Git HEAD 28eac6a on feature/agentic-stage-1. Existing identity unchanged. Zero new commits, no push or merge. No separate Git authority recorded. No app package or npm verification scripts. CI NOT_RUN.
+
+Post-sync node scripts/governance/verify-stage2.mjs exited 0 with 12/12 local tests. In-memory continuity checks accepted the current state and rejected six mutations covering stale session, early activation, both gate promotions, fabricated Stage 3 evidence and missing approval. git diff --check and git diff --cached --check exited 0. BLK-005 remains open.
+
+2026-12-12T23:02:35+05:30 • SESSION-008 follows SESSION-007. Owner approved project trust, hook activation, Git operations and Stage 3. TASK-048 IMPLEMENTED → VERIFIED. TEST-052–057 passed 6/6 and GATE-020 passed 1/1. DEC-022. Initial client 0.174.0 saved project trust. The npm launcher became temporarily unavailable during a client update. Codex 0.177.3 reported all four reviewed project commands trusted and enabled. No trust bypass or global Git identity edit.
+
+node scripts/governance/verify-stage2.mjs passed on the pre-activation snapshot (12/12, 11 frozen, 43 originals, synthetic replay 16/16 each). Separate live Explorer chose scripts/hooks/stop.mjs and reported both reviewer roles. node scripts/verify-activation.mjs --approved-live exited 0. Observed PreToolUse allow and denial, SubagentStop, Stop and PostModelRequest, all within configured timeouts. The isolated process timeout control returned no continuation. Twelve numeric records validated in the observation window, potentially including concurrent sessions. No raw prompts retained by the workflow. The hook also blocked an inline diagnostic and overmatched a compound Git inspection. Use separate checks. No automatic repairs enabled.
+
+Git 71441b9 tooling, 9bc737d pre-activation evidence, activation checkpoint pending. No protected merge. Prior identity and account confirmed. Final tip and push comparison in GIT-008 report. No app package or CI.

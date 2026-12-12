@@ -1,27 +1,85 @@
 # Job Finder agent workflow
 
-## Authority and reading order
+## Authority
 
-Every agent and every development prompt follows MASTER_DEVELOPMENT/ v3.5, owner-approved revisions and the explicit Git addendum. Never edit that package or either root source document without explicit permission. Start at MASTER_DEVELOPMENT/README.md and prompt.md. Read instructions.md §§1–1.1,20,23–25, architecture.md §§7–10 (always 7.1–7.2), governance/documentation_management.md §21, governance/github_commit_push_management.md GIT-001–008, governance/performance_and_security.md §33 including 33.4, development/development_plan.md §22 and the exact development/phases/ file. Use §26 for bootstrap. Check the corresponding sections in root MASTER_DEVELOPMENT_PROMPT.md for context and source verification.
+- Follow owner-approved MASTER_DEVELOPMENT/ v3.5, approved revisions and GIT-001–008.
+- Preserve that folder, both root originals and owner documents unless explicitly authorized.
+- Start with MASTER_DEVELOPMENT/README.md and prompt.md. Use §26 for bootstrap.
+- Read instructions.md §§1–1.1,20,23–25 and architecture.md §§7–10, always 7.1–7.2.
+- Read governance/documentation_management.md §21 and governance/github_commit_push_management.md.
+- Read governance/performance_and_security.md §33 including 33.4 and development/development_plan.md §22.
+- Open the precise development/phases/ document. Read its mandatory references recursively.
+- Before each frontend, backend, DB, business, integration or testing task, load its focused links.
+- Include relevant requirements.md, technology_stack.md, business_rules/, governance/reliability_and_governance.md and deployment.md.
+- Verify original context and section wording in root MASTER_DEVELOPMENT_PROMPT.md when needed.
+- Use root google-job-search-guide.md per §30. Sections 13 and 15.2 govern registry and LLM examples.
+- Load actual sections on demand. Never substitute filenames, prior context or summaries.
+- Report missing references and conflicts. Stop affected work and use §21.4–6. Part L stays deferred.
 
-Follow applicable links recursively, including mandatory preflight and **each subsection before doing its frontend, backend, database, business, integration or testing work**. Read actual relevant requirements.md, technology_stack.md, business_rules/, governance/reliability_and_governance.md and deployment.md contracts. Load focused sections on demand, never substitute names, summaries or prior context. Navigation grants no scope. Section 30 maps root google-job-search-guide.md (same as business_rules/google-job-search-guide.md) to current phases. Apply its methodology within §§11–16. PostgreSQL registry §13 and multi-provider §15.2 govern over historical examples. Part L remains deferred. Report missing references and conflicts, stop affected work and use §21.4–6 approval policy. Never invent a resolution.
+## Before every prompt
 
-## Before each prompt
+- Read docs/tracking/session_handoff.md, progress.md and decision.md in that folder.
+- Read docs/requirements.md, docs/development_plan.md, docs/hld.md, docs/lld.md, docs/performance.md and docs/security.md.
+- Inspect actual source, schema, APIs, dependencies, evidence and CI. Preserve owner changes.
+- Check Git root, branch, HEAD, staged, unstaged and untracked files, diff, redacted remotes and identity.
+- Run npm run verify if available and safe. Reconcile discrepancies before editing.
+- Confirm prior gates and separate owner authority for the exact phase, module, function and task.
+- Use stable PH, MOD, TASK, requirement, BR, DEC, TEST and GATE IDs. Allocate a unique SESSION.
+- Explain objective, layer changes, risks, dependencies, checks and meaningful Git checkpoints.
+- Obtain owner plan approval for new modules and material changes. Never infer approval from a prompt template.
 
-Read docs/tracking/session_handoff.md, progress.md and decision.md, docs/requirements.md, development_plan.md, hld.md, lld.md, performance.md and security.md under docs/. Inspect actual tree, source, migrations, dependencies, API, evidence and CI. Inspect Git root, branch, HEAD, staged/unstaged/untracked changes, diff, redacted remotes and local identity or report no repo. Run npm run verify if present and safe. Reconcile discrepancies before editing. Preserve owner work. Check prior gates and separate explicit owner approvals. Select only authorized PH/MOD/function/TASK and associated REQ/domain, BR, DEC, TEST and GATE IDs. Explain objective, logic, layer changes, dependencies, checks and meaningful commit/push boundaries. No automatic module advancement.
+## Coordination
 
-## During
+- Read [workflow](docs/agentic/workflow.md) and [ownership](docs/agentic/ownership.md).
+- REV-001 authorizes Stage 1 tooling only, main writer only. No hooks, parallel writers or app changes.
+- Main owns planning, shared contracts, integration, Git coordination and tracking.
+- Classify small, medium, risky or parallel risky. Small tasks stay with main.
+- Record exact allowed paths, exclusions, acceptance cases, trusted revision and rollback before work.
+- Never let builders change shared files, governance, acceptance tests or evaluators.
+- On contract drift pause affected work. Refreeze only after approved revision and impact review.
+- After stage approval only, use at most two subagents, one per role, no recursive spawning.
+- Give narrow task packets. Keep independent reviews free of builder reasoning. Require security review for sensitive work.
+- Parallel writing requires approved independent packages in the same module and isolated worktrees.
+- Separate ports, test DB, Redis, dependencies and artifacts. Never copy production data or credentials.
+- Use the six procedure references in workflow.md. Do not assume future skills or validators are installed.
 
-Review HLD impact and complete owning LLD before code. Follow §§1.1,20,22,33. Check installed versions and official contracts before use. Edit with file tools. Protect credentials and personal data. No job fetches, unapproved provider traffic, spending, provisioning or destructive changes. Live probes need explicit scope and cap. Use isolated tests and mocked providers. No filler commits. Follow GIT-001–008 for owner-only identity, authorization, branch, checks, explicit staging and meaningful checkpoints. Manual-only rule stands outside recorded grants. Never change global identity or ask for secrets.
+## During execution
 
-Update progress at start, meaningful task results and blockers. Allocate monotonic unique IDs, preserve history and checkpoint before context or agent changes. Record material decisions with evidence. For changes assign REV, compare old/new acceptance and cross-layer impact, migration, rollback and tests. Obtain approval before changing baseline. Reopen affected tasks as NEEDS_REVISION and dependent gates only after approval or demonstrated regression. Revalidate and recalculate. Proposals never supersede accepted decisions.
+- Review HLD impact and complete owning LLD before code. Check installed versions and official contracts.
+- Follow §§1.1,20,22,33. Use file tools for edits. Avoid shell heredocs for source.
+- Keep coding agents separate from runtime LLMs and queues. No job fetch, unapproved traffic, provisioning or spend.
+- Require explicit live-test scope and cap. Use synthetic fixtures, isolated tests and mocked providers.
+- Never request, log or commit secrets. No destructive action or unrelated changes without authority.
+- Verify existing Git identity. Never change Git identity, even locally. Stop on mismatch.
+- Apply GIT-001–008 for branch, owner attribution, explicit staging, diff review and scanning.
+- No unauthorized commit or push, filler commits, forced pushes, bypasses or automatic protected merges.
+- At task boundaries record progress, tests and blockers. Checkpoint before context or agent changes.
+- Use monotonic IDs. Preserve decision history. For material changes assign REV and document impacts and rollback.
+- Obtain approval before altering baseline. Reopen affected tasks as NEEDS_REVISION and gates on approved change or regression.
+- Revalidate and recalculate. Proposals alone never supersede accepted decisions.
+- Use [lessons](docs/agentic/lessons.md) and [evaluation](docs/agentic/evaluation_baseline.md) before promoting workflow changes.
 
-## Every exit, including partial, failed, blocked or unchanged
+## Verification and exit on every prompt
 
-1. Inspect actual files, Git and tests. Update docs/tracking/progress.md and changelog, reconcile docs/tracking/decision.md (report NO_MATERIAL_DECISION_CHANGE if applicable), replace docs/tracking/session_handoff.md with §21.5 latest evidence, exact next task/file/check and approvals. Synchronize affected baselines.
-2. Apply §§20H,21.7,23,33. Run targeted checks, npm run verify and npm run verify:tracking when available. Phase 00 uses documentation checks only. Record actual commands, exit results, environment and evidence, pending mandatory checks and blockers. Only current evidenced mandatory tasks count as VERIFIED. Never equate approval, build, CI or a structural check with functional proof.
-3. Complete only authorized Git checkpoints and safe batch push per GIT-008. Verify remote tip, distinguish CI, record real outcomes using preceding observed HEAD in tracking and final HEAD in report. Reconcile next session without recursive commits. Report §24 and GIT-008 including counts, smoke steps and each tracker. Stop for approval.
+- Run targeted checks during work and full applicable gates before integration. Never weaken frozen tests.
+- Share at most three repair rounds per task across agents. Stop early on repeated failures or missing authority.
+- No hook can authorize work. Missing evidence, timeout or failed mandatory checks prevent VERIFIED.
+- Inspect actual Git state and results even for blocked, partial, failed or unchanged work.
+- Update docs/tracking/progress.md and changelog. Reconcile docs/tracking/decision.md.
+- Report NO_MATERIAL_DECISION_CHANGE when applicable. Synchronize affected baselines.
+- Replace docs/tracking/session_handoff.md per §21.5 with exact next task, file, check and approvals.
+- Apply §§20H,21.7,23,33. Run npm run verify and npm run verify:tracking when available.
+- Phase 00 is documentation only. Stage 1 is separate. Run node scripts/governance/verify-stage1.mjs for REV-001. Record actual commands, exit results, environment and evidence gaps.
+- Count only current verified mandatory tasks. Approval and technical gates remain distinct.
+- Complete authorized Git checkpoints and safe batch push, verify remote tip and distinguish CI.
+- Record preceding observed HEAD in tracking, final result in §24 and GIT-008 report. Reconcile next session.
+- Report counts, smoke steps, blockers and each tracker. Require owner approval for protected merge. Stop.
 
-## One separate Codex chat per phase
+## One primary Codex chat per phase
 
-At every successful phase exit verify all mandatory criteria, sync all three trackers and finish authorized Git actions. Identify exact next phase and first module. Supply a standalone copyable **NEXT PHASE — NEW CHAT STARTER PROMPT** naming the actual phase file, applicable master and project paths, recursive dependency loading before work, approvals still needed, scope limits, verification, Git and exit rules, current state and exact starting task. Require reconciliation against source and Git and stop on incomplete prior gate. Never imply approval or execute the next phase here. If incomplete or blocked issue a current-phase continuation instead. Repeat through PH-17, then deliver project completion and operations handoff.
+- Never advance automatically. If incomplete, supply a current-phase continuation prompt.
+- On success verify all exit criteria, synchronize trackers and finish authorized Git actions.
+- Identify the next phase and first module. Supply a standalone NEXT PHASE — NEW CHAT STARTER PROMPT.
+- Name exact phase file, applicable project and master paths, recursive dependencies and first task.
+- Require source and Git reconciliation, previous gate checks, fresh approval, scope, verification, Git and exit rules.
+- Never imply approval or execute the next phase here. Repeat through PH-17, then give completion and operations handoff.

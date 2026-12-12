@@ -1,0 +1,11 @@
+# Local workflow state and sensitive machine inputs
+.agent-runtime/
+.env
+.env.*
+!.env.example
+node_modules/
+*.pem
+*.key
+*.xlsx
+*.dump
+storage/

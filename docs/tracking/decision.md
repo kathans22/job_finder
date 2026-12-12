@@ -23,6 +23,11 @@
 | DEC-015 | Verification sequencing | PROPOSED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
 | DEC-016 | Discovery timestamp | PROPOSED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
 | DEC-017 | Validation fixtures | PROPOSED | §14.1 and Module 7.1 | QUERY-002 | MOD-07.01 | TEST-027 |
+| DEC-018 | Staged coding workflow | ACCEPTED | Owner PDF §§5–11 | GOV-005 | MOD-01.02 | TEST-013 |
+| DEC-019 | Verify-only Git identity | ACCEPTED | Owner PDF §11.1 and GIT-002 | GIT-002 | — | TEST-006 |
+| DEC-020 | Independent exploration and review | ACCEPTED | Owner Stage 2 approval, PDF §9 | GOV-005 | — | TEST-052–057 |
+| DEC-021 | Controlled parallel writers and learning | ACCEPTED | Owner Stage 3 approval, PDF §9 | GOV-005 | — | TEST-058–064 |
+| DEC-022 | Project trust and workflow Git operations | ACCEPTED | Owner confirmation SESSION-008 | GIT-002 | — | TEST-055 |
 
 ## 2. Decision records
 
@@ -128,6 +133,34 @@ Part D permits grouped lowercase repair and missing-prefix repair while anti-exa
 
 Review QUERY-002 with TEST-027 against §14.1 and Module 7.1. No implementation authority.
 
+### DEC-018 • Staged coding workflow
+
+SESSION-005 owner approval supersedes the proposed timing below for Stage 1 only. REV-001 permits TASK-047, no implementation of application phases or Stages 2–3. One writer, existing Git identity, feature/agentic-stage-1 on origin, commit and push for this workflow only. No merge.
+
+2026-12-12, SESSION-004. The owner requested starting the workflow described in the local PDF. PH-00 TASK-006 covers manual coordination and planning only. Proposal for TASK-013 after approval of the Phase 01 plan and relevant scope revision. Begin with one writer, trusted checks and frozen criteria. Introduce independent readers after Stage 1 and isolated writers after Stage 2. Immediate parallelism risks overlapping edits, duplicated context and test weakening. Additional review and fixture maintenance cost must be justified by the [comparison protocol](../agentic/evaluation_baseline.md). Keep single-writer operation if evidence is missing or results regress. No runtime dependency or application phase added. Review TEST-006 now and TEST-013 at implementation. Requires owner approval before changing governance, executing tooling or activating later stages.
+
+### DEC-019 • Identity policy conflict
+
+SESSION-005 owner resolved the proposal below. Never change user.name or user.email. Verify the existing identity and stop on mismatch. This restriction supersedes the optional local configuration permission in GIT-002.
+
+2026-12-12, SESSION-004. PDF §11.1 proposes prohibiting even explicitly authorized repository-local identity edits. GIT-002 permits them with approval. Verify only in this workflow. No existing authorization requires a change. Owner decision pending on any permanent override. The stricter proposal reduces accidental attribution changes but requires the owner to correct mismatches. Retain DEC-014 history and never infer a grant. Recheck effective identities at TEST-006 Git preflight and exercise mismatch rejection in TEST-013. If declined, retain the original GIT-002 process.
+
+### DEC-020 • Independent exploration and review
+
+2026-12-12 • SESSION-006. Owner approval of Stage 2 after Stage 1 acceptance authorizes REV-002, TASK-048 only. Limited delegation keeps one main writer. Add three read-only roles, four proposed events, task-level retry accounting, minimal counters, independent review gates and the first matched synthetic comparison. No parallel builders, application implementation, activation of untrusted commands, branch changes or standing Git grants. DEC-019 remains binding. No original document, frozen criterion, runtime or product requirement changes.
+
+The [Stage 2 guide](../agentic/stage2.md) supplements the frozen Stage 1 procedure. Use its local validator for this successor revision. Compare all six cases, retain failures and stop promotion pending independent verification of trust, activation and reviewer evidence. Rollback by leaving project hooks inactive and reverting only reviewed REV-002 paths after authorization. Keep the measurements and historical decision. No schema or data migration.
+
+### DEC-021 • Controlled parallel writers and learning
+
+2026-12-12 • SESSION-007 • REV-003. Owner explicitly approved Stage 3. The technical prerequisite in the workflow PDF remains in force. TASK-049 may begin after TASK-048 passes GATE-020. Keep one writer while the gate is open. A project trust change, Git operations and application implementation each retain their existing independent boundaries. Do not ask for Stage 3 approval again.
+
+At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md). Select independent packages in one approved module, freeze the shared contract before creating lanes, compare both branches against that base and integrate only after checks. Revert to a single writer on drift or inadequate benefit. Learning proposals need measured evidence and owner approval. No change to product scope, runtime or data. Revalidate TEST-058 through TEST-064 before promotion.
+
+### DEC-022 • Project trust and workflow Git operations
+
+2026-12-12 • SESSION-008. Owner approved the outstanding activation, Git and Stage 3 items together. Trust this Job_finder project and the four reviewed commands in .codex/hooks.json. This approval permits verified workflow checkpoints and normal pushes on origin/feature/agentic-stage-2 and origin/feature/agentic-stage-3 using the existing owner identity. No automatic merger, history rewrite, protected branch update or application authorization. Prior identity restriction retained. Trust changes persist locally. Review changed commands again and stop if configuration drifts. Rollback through owner-reviewed hook settings and reviewed reverts only.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -158,3 +191,15 @@ SESSION-002 • Owner requested completion of Phase 00 commit and push to the su
 SESSION-001 opened the index. No approved revisions or prior decisions replaced. Future changes require new DEC, date/session, old ID, rationale, impact, rollback and revalidation under §21.4.
 
 2026-12-12 • SESSION-003 • DEC-014 moved from PROPOSED to ACCEPTED for this bootstrap. Owner confirmed “Use my existing Git identity” following the commit and push request. Effective author and committer checked against existing name and email without exposing either. No global or local identity changes.
+
+2026-12-12 • SESSION-004 • DEC-018 and DEC-019 proposed. No accepted policy superseded.
+
+2026-12-12 • SESSION-005 • DEC-018 and DEC-019 PROPOSED → ACCEPTED per owner Stage 1 instruction. REV-001 changes workflow scope and Git verification only. No application or data migration. Revalidate TEST-047 through TEST-051 before any promotion.
+
+2026-12-12T18:22:27.6826154+05:30 • SESSION-005 review • DEC-018 and DEC-019 remain ACCEPTED. TEST-047 through TEST-051 passed at d10cbb8. No further decision change. REV-001 does not approve a protected merge, Stage 2, a permanent model choice or any application module. See [operating guide](../agentic/stage1.md).
+
+2026-12-12 • SESSION-006 • DEC-020 ACCEPTED by owner for REV-002 implementation. DEC-018 Stage 1 grant was consumed at 28eac6a. No Git scope extension assumed. GATE-020 remains open. No product decision changed.
+
+2026-12-12 • SESSION-007 • DEC-021 ACCEPTED for Stage 3. GATE-020 remains NOT_PASSED. This approval does not supersede DEC-019 or DEC-020.
+
+2026-12-12 • SESSION-008 • DEC-022 ACCEPTED, DEC-019 unchanged. Stage 2 activation passed.
