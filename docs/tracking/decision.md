@@ -27,6 +27,7 @@
 | DEC-019 | Verify-only Git identity | ACCEPTED | Owner PDF §11.1 and GIT-002 | GIT-002 | — | TEST-006 |
 | DEC-020 | Independent exploration and review | ACCEPTED | Owner Stage 2 approval, PDF §9 | GOV-005 | — | TEST-052–057 |
 | DEC-021 | Controlled parallel writers and learning | ACCEPTED | Owner Stage 3 approval, PDF §9 | GOV-005 | — | TEST-058–064 |
+| DEC-022 | Project trust and workflow Git operations | ACCEPTED | Owner confirmation SESSION-008 | GIT-002 | — | TEST-055 |
 
 ## 2. Decision records
 
@@ -156,6 +157,10 @@ The [Stage 2 guide](../agentic/stage2.md) supplements the frozen Stage 1 procedu
 
 At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md). Select independent packages in one approved module, freeze the shared contract before creating lanes, compare both branches against that base and integrate only after checks. Revert to a single writer on drift or inadequate benefit. Learning proposals need measured evidence and owner approval. No change to product scope, runtime or data. Revalidate TEST-058 through TEST-064 before promotion.
 
+### DEC-022 • Project trust and workflow Git operations
+
+2026-12-12 • SESSION-008. Owner approved the outstanding activation, Git and Stage 3 items together. Trust this Job_finder project and the four reviewed commands in .codex/hooks.json. This approval permits verified workflow checkpoints and normal pushes on origin/feature/agentic-stage-2 and origin/feature/agentic-stage-3 using the existing owner identity. No automatic merger, history rewrite, protected branch update or application authorization. Prior identity restriction retained. Trust changes persist locally. Review changed commands again and stop if configuration drifts. Rollback through owner-reviewed hook settings and reviewed reverts only.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -196,3 +201,5 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-12 • SESSION-006 • DEC-020 ACCEPTED by owner for REV-002 implementation. DEC-018 Stage 1 grant was consumed at 28eac6a. No Git scope extension assumed. GATE-020 remains open. No product decision changed.
 
 2026-12-12 • SESSION-007 • DEC-021 ACCEPTED for Stage 3. GATE-020 remains NOT_PASSED. This approval does not supersede DEC-019 or DEC-020.
+
+2026-12-12 • SESSION-008 • DEC-022 ACCEPTED, DEC-019 unchanged. Stage 2 activation passed.

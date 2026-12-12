@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-007 • 2026-12-12T21:32:53+05:30 • REV-003 approved / TASK-049 blocked by TASK-048. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-1 from main 9d85ab9. HEAD 28eac6a. Local changes only.
+Job Finder • v3.5 plus Git addendum • SESSION-008 • 2026-12-12 • REV-002 complete. REV-003 approved. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-activation checkpoint 9bc737d.
 
 ## 2. Status definitions and progress calculation
 
@@ -161,7 +161,7 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 
 | Workflow | Status | Gate | Technical |
 |---|---|---|---|
-| TASK-048 | IMPLEMENTED | GATE-020 | NOT_PASSED |
+| TASK-048 | VERIFIED | GATE-020 | PASSED |
 
 | Test | Outcome | Evidence |
 |---|---|---|
@@ -172,15 +172,15 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 | TEST-056 | PASS | Shared ledger, three maximum, repeated fingerprint, missing state, replacement, stale lock and eight racing processes. |
 | TEST-057 | PASS | Final paired synthetic scores 16/16 each after one feedback round. First sample retained. |
 
-Local acceptance 6/6. Workflow activation 0/1 verified (0%). [Operating guide](../agentic/stage2.md), [initial](../agentic/stage2-first.json) and [final](../agentic/stage2-results.json) samples. TEST-055 covers direct handlers only. Live registration, trusted evaluator and client end-to-end evidence remain pending.
+Local acceptance 6/6. Workflow activation 1/1 verified (100%). [Operating guide](../agentic/stage2.md), [initial](../agentic/stage2-first.json) and [final](../agentic/stage2-results.json) samples. TEST-055 covers direct handlers only. Live registration and client event evidence below. No hosted CI claim.
 
 ### REV-003 controlled parallel development
 
 | Workflow | Status | Gate | Technical |
 |---|---|---|---|
-| TASK-049 | BLOCKED | GATE-021 | NOT_PASSED |
+| TASK-049 | NOT_STARTED | GATE-021 | NOT_PASSED |
 
-Owner approved Stage 3. The PDF §9 prerequisite remains GATE-020. One writer until it passes. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
+Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writing. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
 
 | ID | Stage 3 acceptance evidence required | Current result |
 |---|---|---|
@@ -200,9 +200,9 @@ Owner approved Stage 3. The PDF §9 prerequisite remains GATE-020. One writer un
 | BLK-002 | High | TASK-007 | Node 24 maintenance. Confirm Active LTS 26 locally before install. | Open |
 | BLK-003 | High | TASK-010 | Docker engine pipe absent, 5432 occupied. Confirm engine and alternate loopback mapping. | Open |
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
-| BLK-005 | High | TASK-048 | Local Codex configuration disabled. Owner must review project and hook trust before live smoke testing. Independent promotion evidence pending. | Open |
+| BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 
-No application defects observed. Workflow activation remains unverified. DEC-016 and DEC-017 require later clarification.
+No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
 ## 8. Requirement revisions
 
@@ -214,7 +214,7 @@ REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 s
 
 ## 9. Upcoming work
 
-Continue TASK-048 at BLK-005. Review the [activation procedure](../agentic/stage2.md) and independently retest before promotion. Stage 3 is approved and blocked by GATE-020. PH-01 remains closed. TASK-007 is conditional on separate application approval.
+Begin TASK-049 with TEST-058. Stage 3 authorized, product work still closed.
 
 ## 10. Progress changelog
 
@@ -255,3 +255,9 @@ Post-sync node scripts/governance/verify-stage2.mjs exited 0. Checked 11 frozen 
 Git HEAD 28eac6a on feature/agentic-stage-1. Existing identity unchanged. Zero new commits, no push or merge. No separate Git authority recorded. No app package or npm verification scripts. CI NOT_RUN.
 
 Post-sync node scripts/governance/verify-stage2.mjs exited 0 with 12/12 local tests. In-memory continuity checks accepted the current state and rejected six mutations covering stale session, early activation, both gate promotions, fabricated Stage 3 evidence and missing approval. git diff --check and git diff --cached --check exited 0. BLK-005 remains open.
+
+2026-12-12T23:02:35+05:30 • SESSION-008 follows SESSION-007. Owner approved project trust, hook activation, Git operations and Stage 3. TASK-048 IMPLEMENTED → VERIFIED. TEST-052–057 passed 6/6 and GATE-020 passed 1/1. DEC-022. Initial client 0.174.0 saved project trust. The npm launcher became temporarily unavailable during a client update. Codex 0.177.3 reported all four reviewed project commands trusted and enabled. No trust bypass or global Git identity edit.
+
+node scripts/governance/verify-stage2.mjs passed on the pre-activation snapshot (12/12, 11 frozen, 43 originals, synthetic replay 16/16 each). Separate live Explorer chose scripts/hooks/stop.mjs and reported both reviewer roles. node scripts/verify-activation.mjs --approved-live exited 0. Observed PreToolUse allow and denial, SubagentStop, Stop and PostModelRequest, all within configured timeouts. The isolated process timeout control returned no continuation. Twelve numeric records validated in the observation window, potentially including concurrent sessions. No raw prompts retained by the workflow. The hook also blocked an inline diagnostic and overmatched a compound Git inspection. Use separate checks. No automatic repairs enabled.
+
+Git 71441b9 tooling, 9bc737d pre-activation evidence, activation checkpoint pending. No protected merge. Prior identity and account confirmed. Final tip and push comparison in GIT-008 report. No app package or CI.
