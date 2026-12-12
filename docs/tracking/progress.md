@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-003 • 2026-12-12T17:20:22.0534784+05:30 • PH-00 / phase-only / Continuity / TASK-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Local working tree evidence only. Initially no Git repository. Pre-checkpoint HEAD ffc21aa on main, origin kathans22/job_finder.
+Job Finder • v3.5 plus Git addendum • SESSION-005 • 2026-12-12T18:12:01.6581459+05:30 • REV-001 / workflow only / TASK-047. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Local working tree evidence only. Branch feature/agentic-stage-1 from main 9d85ab9.
 
 ## 2. Status definitions and progress calculation
 
@@ -156,11 +156,11 @@ No implementation defects or debt yet. DEC-016 and DEC-017 require later clarifi
 
 ## 8. Requirement revisions
 
-No REV allocated. Future rows track REV, requirement, old/new acceptance, DEC, impacted tasks/tests/gates, migration and revalidation.
+REV-001 • SESSION-005 owner approved separate Stage 1 foundation, GOV-005 and GIT-002, DEC-018 and DEC-019. Manual planning expands to frozen criteria, ownership, identity and evidence tests. Workflow-only TASK-047 IN_PROGRESS, TEST-047 through TEST-051, GATE-019 NOT_PASSED. No change to the 46 product tasks, runtime, data, gates or Phase 01 sequencing. Rollback by reviewed revert of tooling only. No identity changes.
 
 ## 9. Upcoming work
 
-Reconcile the final local and remote Git tips against the SESSION-003 exit report. Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
+Review DEC-018 and DEC-019. Manual workflow in [workflow.md](../agentic/workflow.md). Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
 
 ## 10. Progress changelog
 
@@ -171,3 +171,7 @@ Git target approximately 150–200 where justified. Three logical planning group
 2026-12-12T17:15:27+05:30 • SESSION-002 follows SESSION-001. Owner requested pending Phase 00 commit and push on main. BLK-001 now limited to identity confirmation. Existing default name and email detected outside sandbox, no local override, no identity changed. Preflight remote empty, only README.md staged. Commit and push BLOCKED, zero commits this prompt and phase, no HEAD or CI. No task or gate changes.
 
 2026-12-12T17:20:22.0534784+05:30 • SESSION-003 follows SESSION-002. BLK-001 resolved. Verified identity, empty remote, README staging and commit ffc21aa (first commit). One observed commit this prompt and phase at documentation checkpoint. Next commit combines the reviewed Phase 00 baseline and tracking, followed by one authorized batch push. Record final count, tip and push in exit report per GIT-008, reconcile at next checkpoint. CI NOT_RUN. No change to task counts or approvals for PH-01.
+
+2026-12-12T17:37:10+05:30 • SESSION-004 follows SESSION-003. Reconciled ffc21aa and 9d85ab9 against Git and previous verified push. PH-00 TASK-006 manual workflow extension, TEST-006 planning checks only. Updated AGENTS.md and four docs/agentic files. Readback of 17 files, link validation and eight structural assertions passed. No implementation, runtime evaluation or Stage 1 promotion. No change to 6/6 discovery, 6/46 overall or GATE-001. No REV approved. Git 0 this prompt, 2 Phase 00 commits total. Proposed checkpoint is the workflow documentation and trackers. Commit and push NOT_AUTHORIZED for this change under DEC-014. CI NOT_RUN.
+
+2026-12-12T18:12:01.6581459+05:30 • SESSION-005 follows SESSION-004. TASK-047 IN_PROGRESS. Three planned checkpoints for frozen criteria, implementation and final evidence. No automatic advancement.

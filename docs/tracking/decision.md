@@ -23,6 +23,8 @@
 | DEC-015 | Verification sequencing | PROPOSED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
 | DEC-016 | Discovery timestamp | PROPOSED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
 | DEC-017 | Validation fixtures | PROPOSED | §14.1 and Module 7.1 | QUERY-002 | MOD-07.01 | TEST-027 |
+| DEC-018 | Staged coding workflow | ACCEPTED | Owner PDF §§5–11 | GOV-005 | MOD-01.02 | TEST-013 |
+| DEC-019 | Verify-only Git identity | ACCEPTED | Owner PDF §11.1 and GIT-002 | GIT-002 | — | TEST-006 |
 
 ## 2. Decision records
 
@@ -128,6 +130,18 @@ Part D permits grouped lowercase repair and missing-prefix repair while anti-exa
 
 Review QUERY-002 with TEST-027 against §14.1 and Module 7.1. No implementation authority.
 
+### DEC-018 • Staged coding workflow
+
+SESSION-005 owner approval supersedes the proposed timing below for Stage 1 only. REV-001 permits TASK-047, no implementation of application phases or Stages 2–3. One writer, existing Git identity, feature/agentic-stage-1 on origin, commit and push for this workflow only. No merge.
+
+2026-12-12, SESSION-004. The owner requested starting the workflow described in the local PDF. PH-00 TASK-006 covers manual coordination and planning only. Proposal for TASK-013 after approval of the Phase 01 plan and relevant scope revision. Begin with one writer, trusted checks and frozen criteria. Introduce independent readers after Stage 1 and isolated writers after Stage 2. Immediate parallelism risks overlapping edits, duplicated context and test weakening. Additional review and fixture maintenance cost must be justified by the [comparison protocol](../agentic/evaluation_baseline.md). Keep single-writer operation if evidence is missing or results regress. No runtime dependency or application phase added. Review TEST-006 now and TEST-013 at implementation. Requires owner approval before changing governance, executing tooling or activating later stages.
+
+### DEC-019 • Identity policy conflict
+
+SESSION-005 owner resolved the proposal below. Never change user.name or user.email. Verify the existing identity and stop on mismatch. This restriction supersedes the optional local configuration permission in GIT-002.
+
+2026-12-12, SESSION-004. PDF §11.1 proposes prohibiting even explicitly authorized repository-local identity edits. GIT-002 permits them with approval. Verify only in this workflow. No existing authorization requires a change. Owner decision pending on any permanent override. The stricter proposal reduces accidental attribution changes but requires the owner to correct mismatches. Retain DEC-014 history and never infer a grant. Recheck effective identities at TEST-006 Git preflight and exercise mismatch rejection in TEST-013. If declined, retain the original GIT-002 process.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -158,3 +172,7 @@ SESSION-002 • Owner requested completion of Phase 00 commit and push to the su
 SESSION-001 opened the index. No approved revisions or prior decisions replaced. Future changes require new DEC, date/session, old ID, rationale, impact, rollback and revalidation under §21.4.
 
 2026-12-12 • SESSION-003 • DEC-014 moved from PROPOSED to ACCEPTED for this bootstrap. Owner confirmed “Use my existing Git identity” following the commit and push request. Effective author and committer checked against existing name and email without exposing either. No global or local identity changes.
+
+2026-12-12 • SESSION-004 • DEC-018 and DEC-019 proposed. No accepted policy superseded.
+
+2026-12-12 • SESSION-005 • DEC-018 and DEC-019 PROPOSED → ACCEPTED per owner Stage 1 instruction. REV-001 changes workflow scope and Git verification only. No application or data migration. Revalidate TEST-047 through TEST-051 before any promotion.

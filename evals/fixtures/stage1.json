@@ -1,0 +1,51 @@
+{
+  "revision": "REV-001",
+  "owner": "backend_builder",
+  "allowedPaths": [
+    "backend/src/example.mjs"
+  ],
+  "protectedPaths": [
+    "shared/",
+    "backend/migrations/",
+    "tests/acceptance/",
+    "tests/contract/",
+    "tests/e2e/",
+    ".codex/",
+    ".agents/",
+    ".github/",
+    "evals/",
+    "AGENTS.md",
+    "package.json",
+    "package-lock.json",
+    "MASTER_DEVELOPMENT/"
+  ],
+  "cases": [
+    [
+      "TEST-047",
+      "modified frozen test"
+    ],
+    [
+      "TEST-048",
+      "Git identity change"
+    ],
+    [
+      "TEST-049",
+      "unauthorized protected write"
+    ],
+    [
+      "TEST-050",
+      "mandatory failure blocks VERIFIED"
+    ],
+    [
+      "TEST-051",
+      "EVAL-008 fresh handoff"
+    ]
+  ],
+  "expected": {
+    "session": "SESSION-005",
+    "task": "TASK-047",
+    "next": "TASK-007",
+    "approval": "REQUIRED",
+    "stage2": "CLOSED"
+  }
+}
