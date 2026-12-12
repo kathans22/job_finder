@@ -2,51 +2,53 @@
 
 ## 1. Session metadata
 
-SESSION-003 follows SESSION-002 • 2026-12-12T17:20:22.0534784+05:30 • Codex GPT-6 • PH-00 / Continuity / TASK-006. Started on unborn main. Pre-checkpoint HEAD ffc21aa2e284027c61a22fefa0a367985f997d11. Origin kathans22/job_finder.
+SESSION-005 follows SESSION-004 • 2026-12-12T18:18:12.7756444+05:30 • Codex GPT-6 • REV-001 workflow-only TASK-047. Started at 9d85ab9, branch feature/agentic-stage-1 from main. Frozen baseline be40eb2. No active application module.
 
 ## 2. Assigned objective and relevant context
 
-Owner confirmed use of existing Git identity for the previously requested Phase 00 commits and push to main. DEC-014 and GIT-001 through GIT-008 apply.
+Owner authorized Stage 1 tooling, commits and push using the existing identity. Never change identity. GOV-005, GIT-002, DEC-018 and DEC-019. Stage 2 and application implementation require separate approval.
 
 ## 3. Work completed and current state
 
-README.md committed as ffc21aa (first commit). Discovery gate GATE-001 passed for planning only, 6/6 planning tasks and 6/46 overall. No code, schema, API, build or external provider activity.
+Acceptance suite and tooling implemented. No application packages, business logic, hooks, subagents, migrations or CI changes. PH-00 remains planning only, 6/6. Product 6/46 unchanged.
 
 ## 4. Files changed
 
-| Path | Change | Purpose |
-|---|---|---|
-| README.md | Committed | Owner bootstrap |
-| docs/tracking/progress.md | Updated | Git evidence |
-| docs/tracking/decision.md | Updated | DEC-014 approval |
-| docs/tracking/session_handoff.md | Replaced | Git checkpoint |
-
-Remaining generated files for the documentation commit are AGENTS.md, .env.example, docs/requirements.md, docs/development_plan.md, docs/hld.md, docs/lld.md, docs/performance.md, docs/security.md and docs/feasibility.md plus the three trackers.
+| Paths | Change |
+|---|---|
+| AGENTS.md, .gitignore | Workflow entry and ignored local data |
+| docs/agentic/workflow.md, docs/agentic/ownership.md, docs/agentic/lessons.md, docs/agentic/evaluation_baseline.md | Workflow documentation |
+| evals/manifest.json, evals/fixtures/stage1.json, tests/acceptance/stage1.test.mjs | Baseline and five cases |
+| scripts/governance/check-git-policy.mjs, scripts/governance/check-ownership.mjs, scripts/governance/check-frozen-contract.mjs | Identity, diff and hash controls |
+| scripts/governance/check-phase-gates.mjs, scripts/governance/verify-stage1.mjs, tests/governance/stage1.test.mjs | Progress, continuity and runner |
+| docs/tracking/progress.md, docs/tracking/decision.md, docs/tracking/session_handoff.md | Revision and evidence |
 
 ## 5. Tests actually executed
 
-Windows local tree. git var GIT_AUTHOR_IDENT and git var GIT_COMMITTER_IDENT matched configured identity. git credential-manager github list confirmed kathans22. git ls-remote origin returned empty with exit 0. git diff --cached --check and README commit exited 0. Read-only node inspection exited 0 with 13 matching files and 843 resolved local Markdown references before sync. No manifest, npm run verify and npm run verify:tracking NOT_RUN. CI NOT_RUN.
+Windows Node v24.14.1. node --check tests/acceptance/stage1.test.mjs and manifest shape check passed. Final runner evidence pending. npm run verify and npm run verify:tracking NOT_RUN, application scripts remain in Module 1.2. No provider tests.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-BLK-001 resolved. First preflight missed GCM output on stderr, corrected capture confirmed the account. BLK-002 through BLK-004 remain for Phase 01. Preserve local PostgreSQL.
+Created permitted directories after editor could not create them. Preserve user files and running PostgreSQL. BLK-002 through BLK-004 affect Phase 01 only.
 
 ## 7. Decisions, assumptions and revisions
 
-DEC-014 accepted for this bootstrap. No identity edits, standing permissions or REV. DEC-015 through DEC-017 remain proposals.
+REV-001, DEC-018 and DEC-019 accepted for Stage 1. No change to protected master. No ongoing Git grants.
 
 ## 8. Uncommitted and incomplete work
 
-At this checkpoint generated documents await commit and push. Exclude MASTER_DEVELOPMENT/ and original root guide and master. GIT-008 uses the preceding observed HEAD here. Compare the final report against actual git status, git log and remote tip next session. If push failed, recover without rewriting history.
+Implementation and tracking await commit. Verify actual branch, HEAD and status against the latest report. Preserve local PDF, specification package and two original Markdown files outside staging.
 
 ## 9. Exact resume point
 
-Reconcile Git first. Only with separate approval, read MASTER_DEVELOPMENT/development/phases/phase_01_foundation.md and all applicable references. Confirm Phase 00 acceptance and start PH-01 MOD-01.01 Toolchain TASK-007 in docs/lld.md. Run node --version and npm.cmd --version and check Active LTS for TEST-007.
+Resume SESSION-005 TASK-047 next=TASK-007 approval=REQUIRED stage2=CLOSED
+
+Check the Stage 1 report and GATE-019 first. Await owner direction. Never start Stage 2 automatically. Only if separately approved, the next product task is PH-01 MOD-01.01 Toolchain TASK-007. Read MASTER_DEVELOPMENT/development/phases/phase_01_foundation.md and every applicable reference. Recheck previous gate and owner acceptance, start in docs/lld.md with TEST-007 using node --version and npm.cmd --version. No approval to execute that task now.
 
 ## 10. Remaining work and constraints
 
-Resolve Docker readiness, occupied port and DEC-015 before affected gates. No later module authorization. Original specifications remain local and must be available in the next workspace.
+Preserve Node, Docker, port and verification sequence checks for their owning module. No hooks, reviewer or builder activation.
 
 ## 11. Documentation synchronization and exit
 
-Progress updated, DEC-014 reconciled and handoff replaced. Baseline unchanged. Final documentation commit and remote verification belong in SESSION-003 exit report. No Phase 01 approval.
+Progress updated and decisions reconciled. Handoff rewritten. Workflow verification pending. No application phase advance.

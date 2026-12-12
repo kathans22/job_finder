@@ -143,6 +143,20 @@ SESSION-001 • Windows, local planning paths in handoff. Manual reviews have no
 
 Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original package files. git diff --check and git diff --cached --check exited 0. Sandbox warned on global ignore access. README.md alone staged. npm run verify and npm run verify:tracking NOT_RUN, no package.json or scripts, N/A for discovery. No build, application tests, benchmarks, live checks, security execution or CI.
 
+### REV-001 separate workflow gate
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-047 | IMPLEMENTED | GATE-019 | NOT_PASSED |
+
+| Test | Outcome | Evidence |
+|---|---|---|
+| TEST-047 | PASS | Frozen bytes and independent manifest rejection |
+| TEST-048 | PASS | Synthetic Git mutations and committer mismatch rejected |
+| TEST-049 | PASS | Protected paths and traversal rejected |
+| TEST-050 | PASS | FAIL, NOT_RUN and SKIPPED rejected for VERIFIED |
+| TEST-051 | PASS | Fresh read-only Codex CLI chat on Luna returned SESSION-005, TASK-047, conditional TASK-007 and both gates closed |
+
 ## 7. Blockers, defects and technical debt
 
 | ID | Priority | Impact | Evidence and next action | State |
@@ -175,3 +189,5 @@ Git target approximately 150–200 where justified. Three logical planning group
 2026-12-12T17:37:10+05:30 • SESSION-004 follows SESSION-003. Reconciled ffc21aa and 9d85ab9 against Git and previous verified push. PH-00 TASK-006 manual workflow extension, TEST-006 planning checks only. Updated AGENTS.md and four docs/agentic files. Readback of 17 files, link validation and eight structural assertions passed. No implementation, runtime evaluation or Stage 1 promotion. No change to 6/6 discovery, 6/46 overall or GATE-001. No REV approved. Git 0 this prompt, 2 Phase 00 commits total. Proposed checkpoint is the workflow documentation and trackers. Commit and push NOT_AUTHORIZED for this change under DEC-014. CI NOT_RUN.
 
 2026-12-12T18:12:01.6581459+05:30 • SESSION-005 follows SESSION-004. TASK-047 IN_PROGRESS. Three planned checkpoints for frozen criteria, implementation and final evidence. No automatic advancement.
+
+2026-12-12T18:18:12.7756444+05:30 • SESSION-005 • TASK-047 IMPLEMENTED, acceptance pending. Frozen criteria be40eb2. Workflow-only tests do not change product counts.
