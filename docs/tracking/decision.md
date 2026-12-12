@@ -1,0 +1,160 @@
+# Project Decision Log
+
+## 1. Metadata and active decision index
+
+2026-12-12 • SESSION-001 • v3.5. Titles identify decision areas. ACCEPTED records reflect owner-approved master sections only. PROPOSED items are planning recommendations by Codex or master proposals, pending owner decision. No supersessions. Module and test identify a focal review, with full dependencies inherited from [requirements](../requirements.md) and [plan](../development_plan.md). Related designs live in [HLD](../hld.md) and [LLD](../lld.md).
+
+| DEC | Area | Status | Source or proposal context | Requirement | Module | Verify |
+|---|---|---|---|---|---|---|
+| DEC-001 | Monolith | ACCEPTED | §7 | REQ-001 | MOD-01.01 | TEST-007 |
+| DEC-002 | Persistence | ACCEPTED | §§6,8,9 | REQ-002 | MOD-02.02 | TEST-017 |
+| DEC-003 | Queue | ACCEPTED | §§7,10 | PIPE-006 | MOD-03.01 | TEST-018 |
+| DEC-004 | Hybrid queries | ACCEPTED | §14 | QUERY-001 | MOD-07.01 | TEST-027 |
+| DEC-005 | Adapters | ACCEPTED | §§6,15–18 | LLM-002 | MOD-07.01 | TEST-027 |
+| DEC-006 | Registry | ACCEPTED | §13 | SOURCE-001 | MOD-04.01 | TEST-020 |
+| DEC-007 | Access | ACCEPTED | Module 1.3 | SEC-001 | MOD-01.03 | TEST-014 |
+| DEC-008 | Encryption | ACCEPTED | §15.1.8 | KEY-005 | MOD-06.01 | TEST-025 |
+| DEC-009 | Outbox and leases | ACCEPTED | §10 | PIPE-005 | MOD-12.01 | TEST-037 |
+| DEC-010 | Retention windows | PROPOSED | §29 proposal | OPS-001 | MOD-15.02 | TEST-043 |
+| DEC-011 | Route safety | ACCEPTED | §15.2 | LLM-004 | MOD-06.01 | TEST-025 |
+| DEC-012 | Hosting choice | PROPOSED | §32 options | DEPLOY-001 | MOD-17.02 | TEST-046 |
+| DEC-013 | Artifact storage | ACCEPTED | §§17,32 | EXPORT-001 | MOD-10.01 | TEST-034 |
+| DEC-014 | Git authorization | ACCEPTED | GIT-002 | GIT-001 | — | TEST-006 |
+| DEC-015 | Verification sequencing | PROPOSED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
+| DEC-016 | Discovery timestamp | PROPOSED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
+| DEC-017 | Validation fixtures | PROPOSED | §14.1 and Module 7.1 | QUERY-002 | MOD-07.01 | TEST-027 |
+
+## 2. Decision records
+
+### DEC-001 • Monolith
+
+One API and separate worker share services. Microservices add network and deployment cost for one owner. If independent scaling becomes necessary, profile first and extract behind existing interfaces.
+
+Review REQ-001 with TEST-007 against §7. Owner baseline applies.
+
+### DEC-002 • Persistence
+
+PostgreSQL with pg and ownership FKs provides transactions. Files lose concurrency safety. Bound pool and back up before any forward migration, restore in isolation on failure.
+
+Review REQ-002 with TEST-017 against §§6,8,9. Owner baseline applies.
+
+### DEC-003 • Queue
+
+Redis and BullMQ isolate scheduling from HTTP. In-process timers lose work on sleep. Budget idle commands and reconstruct from durable intents if Redis is replaced.
+
+Review PIPE-006 with TEST-018 against §§7,10. Owner baseline applies.
+
+### DEC-004 • Hybrid queries
+
+Templates keep discovery available when LLM-only generation fails or costs too much. Measure incremental yield and switch to deterministic mode if consent or value is absent.
+
+Review QUERY-001 with TEST-027 against §14. Owner baseline applies.
+
+### DEC-005 • Adapters
+
+Isolate protocol drift behind typed providers. Direct SDK calls in controllers duplicate retries. Disable incompatible capabilities and replace only after fixture checks.
+
+Review LLM-002 with TEST-027 against §§6,15–18. Owner baseline applies.
+
+### DEC-006 • Registry
+
+Store versioned aggregates in DB for cross-host visibility. File reloads can mix revisions. Reject stale edits and restore disabled on erroneous archive.
+
+Review SOURCE-001 with TEST-020 against §13. Owner baseline applies.
+
+### DEC-007 • Access
+
+Single passcode and expiring revocable cookie avoid multi-user complexity and browser storage exposure. Rotate on compromise. Session persistence choice awaits module design.
+
+Review SEC-001 with TEST-014 against Module 1.3. Owner baseline applies.
+
+### DEC-008 • Encryption
+
+Per-write AES-GCM with authenticated identity and separate master secret limits DB breach. Plaintext is unsafe. Lost key requires backup or re-entry. Rotate by verified version batches.
+
+Review KEY-005 with TEST-025 against §15.1.8. Owner baseline applies.
+
+### DEC-009 • Outbox and leases
+
+PostgreSQL intent plus fenced token survives lost enqueue. Direct enqueue can strand runs. Reconcile duplicates and retain ambiguous charges. Revisit lease timing only with measured lag.
+
+Review PIPE-005 with TEST-037 against §10. Owner baseline applies.
+
+### DEC-010 • Retention windows
+
+Indefinite detail grows cost and exposure. Prefer 180-day runs, 30-day events/logs and 90-day workbooks with tombstones. Dry-run before approval, halt cleanup and restore backup if references break.
+
+Review OPS-001 with TEST-043 against §29 proposal. No implementation authority.
+
+### DEC-011 • Route safety
+
+Order verified free routes before keys. Automatic paid fallback risks spend and disclosure. Revoke on price, destination or consent changes and revert to templates.
+
+Review LLM-004 with TEST-025 against §15.2. Owner baseline applies.
+
+### DEC-012 • Hosting choice
+
+Start LOCAL for development. Split demo can sleep and exhaust quotas. Choose persistent VM for unattended use only after costs and restore are proven. Revert via tested data transfer.
+
+Review DEPLOY-001 with TEST-046 against §32 options. No implementation authority.
+
+### DEC-013 • Artifact storage
+
+Shared volume locally or bounded database bytes for split hosts. Ephemeral files vanish. On cap pause publication, preserve URLs and regenerate after capacity or verified store migration.
+
+Review EXPORT-001 with TEST-034 against §§17,32. Owner baseline applies.
+
+### DEC-014 • Git authorization
+
+Owner supplied https://github.com/kathans22/job_finder.git and explicitly requested init, origin, main and first README commit/push in SESSION-001. Initialization and staging completed. GCM lists kathans22. In SESSION-003 the owner explicitly approved the existing Git identity for both author and committer. Use existing HTTPS Credential Manager for kathans22 on origin/main for README and Phase 00 generated documentation only. No identity changes or standing permissions for future work. Prefer approved feature branches after bootstrap. On mismatch or revocation stop, preserve local work and reconcile without rewriting history.
+
+Review GIT-001 with TEST-006 against GIT-002. This authorization does not extend to application development.
+
+### DEC-015 • Verification sequencing
+
+§23 requires npm run verify for implementation modules but 1.2 creates it. Seek approval for explicit equivalent 1.1 checks and full rerun in 1.2, or approved earlier script placement. Until resolved do not waive verification or move work forward. Reopen affected gate on failure.
+
+Review REQ-001 with TEST-011 against §23 and Modules 1.1–1.2. No implementation authority.
+
+### DEC-016 • Discovery timestamp
+
+§27 names first_discovered_at while the schema suggests first_seen_at. Propose a single first_seen_at discovery instant with documented metric alias to avoid divergent writes. Confirm before schema, preserve historical instants if renamed.
+
+Review REQ-004 with TEST-031 against §27 and Module 2.1. No implementation authority.
+
+### DEC-017 • Validation fixtures
+
+Part D permits grouped lowercase repair and missing-prefix repair while anti-examples require rejection. Prefix-only examples also lack bodies. Propose rejecting raw invalid input, testing optional repairs separately and treating bare prefixes as template fragments. Confirm before validator, rerun fixture suite if changed.
+
+Review QUERY-002 with TEST-027 against §14.1 and Module 7.1. No implementation authority.
+
+## 3. Business rules register
+
+| BR | Requirement | Decision | Section | Rule | Status |
+|---|---|---|---|---|---|
+| BR-001 | REQ-003 | DEC-004 | 11–12 | Explicit profile overrides suggestions. Never infer internship or Remote. | ACCEPTED |
+| BR-002 | SOURCE-001 | DEC-006 | 13 | Only snapshot eligible variants share source budgets. | ACCEPTED |
+| BR-003 | LLM-004 | DEC-011 | 15.2 | Consent and price gates override snapshots. | ACCEPTED |
+| BR-004 | SEARCH-001 | DEC-009 | 10,15 | Every reservation counts, even after a crash. | ACCEPTED |
+| BR-005 | REQ-004 | DEC-002 | 16 | One owner and normalized URL, many observations. | ACCEPTED |
+| BR-006 | EXPORT-001 | DEC-013 | 17 | Verified durable workbook before download or mail. | ACCEPTED |
+| BR-007 | EMAIL-001 | DEC-005 | 18 | Confirm recipient on every change, no blind resend. | ACCEPTED |
+| BR-008 | SCHED-001 | DEC-009 | 19 | One occurrence and one active owner slot. | ACCEPTED |
+
+## 4. Pending decisions
+
+| DEC | Owner decision | Needed before | Status |
+|---|---|---|---|
+| DEC-010 | Retention windows | Retention activation | PROPOSED |
+| DEC-012 | Hosting choice | Host selection | PROPOSED |
+| DEC-015 | Verification sequencing | Module 1.1 gate | PROPOSED |
+| DEC-016 | Discovery timestamp | Module 2.1 schema | PROPOSED |
+| DEC-017 | Validation fixtures | Module 7.1 validation | PROPOSED |
+
+## 5. Superseded, rejected or deprecated decisions and revision history
+
+SESSION-002 • Owner requested completion of Phase 00 commit and push to the supplied origin on main. DEC-014 remains PROPOSED for identity and ongoing permissions. This one-time request covers the README and generated planning files only. Confirm existing Git identity or obtain exact approved local identity before committing. No change to global settings or future branch permissions.
+
+SESSION-001 opened the index. No approved revisions or prior decisions replaced. Future changes require new DEC, date/session, old ID, rationale, impact, rollback and revalidation under §21.4.
+
+2026-12-12 • SESSION-003 • DEC-014 moved from PROPOSED to ACCEPTED for this bootstrap. Owner confirmed “Use my existing Git identity” following the commit and push request. Effective author and committer checked against existing name and email without exposing either. No global or local identity changes.

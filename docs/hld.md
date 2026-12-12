@@ -1,0 +1,71 @@
+# Job Finder high-level design
+
+Design only • §§7–10,27–33 • [decisions](tracking/decision.md) • [capacity](performance.md) • [threats](security.md)
+
+## Context and trust boundaries
+
+```mermaid
+flowchart LR
+ Owner[Single owner] -->|Profile, optional resume, approval| J[Job Finder]
+ J -->|Consented vocabulary only| L[Approved LLM destinations]
+ J -->|Validated queries and locale| S[Serper]
+ S -->|Untrusted titles, links, snippets| J
+ J -->|Verified attachment and confirmed address| R[Resend]
+ J -->|Private history and workbook| Owner
+```
+
+Indexed portals and ATS boards can expose different title variants. Coverage is incomplete and duplicate vacancies can have distinct URLs. No automated path opens a job page. One owner, one profile and one active search. No registration. Private data stays on the service side except explicitly authorized flows above. Never put provider credentials in React.
+
+## Containers and data flow
+
+```mermaid
+flowchart TD
+ subgraph Browser
+ UI[React static client]
+ end
+ UI -->|HTTPS session and CSRF| API[Express API]
+ subgraph Private deployment
+ API -->|Commands and reads| PG[(PostgreSQL)]
+ PG -->|Durable due intents| D[Worker reconciler]
+ D --> Q[(Redis BullMQ)]
+ Q -->|Search, maintenance, delivery| W[Worker handlers]
+ W -->|Fenced writes| PG
+ W --> A[ArtifactStore]
+ API -->|Authorized download| A
+ end
+ W -->|Bounded outbound HTTPS| P[LLM, search and mail adapters]
+```
+
+DEC-001–009 and DEC-011–013. One TypeScript modular monolith, separate HTTP and worker processes sharing services. PostgreSQL owns settings, versions, credentials, snapshots, history, active slot, attempts, leases, delivery and schedule. Redis transports repeatable jobs and non-secret invalidation. Browser refreshes committed projections. Filesystem or PostgreSQL owns verified bytes. See [critical sequences](lld.md).
+
+## Planned workspace
+
+- frontend/src contains React entry, layouts, components, pages, hooks and Axios services. Vite, Tailwind, Router, TanStack Query, RHF, Zod and Lucide support forms and accessible navigation.
+- backend/src separates Express app/server and worker, config, routes, middleware, thin controllers, services, repositories, providers, jobs and pipeline. Use ESM, pg, Helmet, CORS, rate limiting, pino/http logging and Multer. Place migrations in backend/migrations, sanitized fixtures in backend/tests/fixtures.
+- shared/types provides common Zod DTOs through npm workspaces. Root tooling, scripts/governance, .github/workflows, Compose and README arrive in their owning modules. docs/api.md, database.md, testing.md and runbook.md follow actual contracts.
+
+## Critical path and load
+
+Commit submission before returning 202. Snapshot only eligible sources and routes. Finish bounded generation or reuse approved preview, then favor first persisted result and breadth over depth. Each provider call leaves a reservation before external I/O. Each page commits independently. Stabilize search then verify workbook. Hand off delivery independently. Provider latency dominates the illustrative scan, while parsing and packaging can starve heartbeats on small hosts. Start with one replica, search 3, LLM 2, delivery 1, CPU 1, dedicated maintenance capacity. Back off under pool, queue, response or RSS pressure. Never scale workers without shared admission and fencing. Quantitative assumptions and idle costs are in [performance](performance.md).
+
+## Normal and degraded layouts
+
+| Profile | Ingress and execution | Persistence and limitations |
+|---|---|---|
+| LOCAL | Loopback Vite and host API plus host worker | Compose PostgreSQL and Redis, shared filesystem. Machine off pauses work. |
+| FREE_DEMO | Static SPA plus sleeping API or same origin Render, local outbound worker | Same remote Neon and compatible TCP/TLS Redis, bounded PostgreSQL blobs. Cold API delays interaction. Offline worker means queued only. |
+| FULL_VM | Caddy HTTPS to SPA and private API, continuous Compose worker | Named DB, Redis and shared artifact volumes. Requires VM uptime, backups and private admin. |
+| MANAGED_ALWAYS_ON | Managed HTTPS and persistent API and worker | Approved paid resources with durable shared services and measured ceilings. |
+
+Prefer same origin. Check actual cookies, CSRF, credentials and SPA fallback on split hosts. No keep-alive tricks, serverless worker or implicit sync. Migrate once before readiness. Keep test, local and production namespaces disjoint. Within one deployment share DB, Redis, secret versions and artifact backend.
+
+| Failure | Visible behavior and recovery |
+|---|---|
+| API sleeps or worker disappears | Show stale state, heartbeat and scheduler readiness separately. Worker reconciles without API. On return reclaim expired leases and bounded missed occurrences. |
+| DB missing or incompatible | Fail readiness, reject new work and provider reservations. No file fallback or reseed. Recover from encrypted backup and verify checksums and decryption. |
+| Redis lost | Keep intents pending, expose degraded state and recreate missing jobs from DB on startup and every 30 s. |
+| Provider throttled | Preserve attempts, continue eligible work, checkpoint waits, recover by scope or finalize at deadline. No billing guarantee across crashes. |
+| Storage full or artifact missing | Retain URLs, mark artifact unavailable, block delivery and regenerate from committed data when capacity returns. |
+| Mail uncertain | Keep outcome independent, reconcile before retry and warn of duplicate risk. |
+
+Keep historical URL identity and enough tombstones for dedup. Proposed DEC-010 windows require approval. Preserve active runs, pending artifacts and delivery, unresolved attempts and budget evidence. Separate DB, volume and secret backups. See [feasibility and risks](feasibility.md).

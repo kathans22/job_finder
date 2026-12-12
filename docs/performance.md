@@ -1,0 +1,42 @@
+# Performance evaluation plan
+
+PERF-001 through PERF-007 • TEST-004 is plan review only. All figures are provisional estimates or §33 targets. No measurements of the application exist.
+
+## Reference and capacity
+
+Reference LOCAL Windows machine reports 8 logical processors and 8,349,466,624 bytes physical RAM (7.78 GiB). Measure available headroom, Docker limits and storage before tests. One API and worker, proposed pool maxima 5 + 5 plus two administrative connections only if supported. Reserve capacity for leases, monitoring, migrations, OS, DB and Redis. Start CPU isolation pool at one. Reduce pools on constrained tiers.
+
+Assume 11 eligible fixture sites × 3 queries × 2 pages = 66 pages before retries. At 10 × 10 that becomes 1,100, clipped by 300 reservations including retries and ambiguous attempts. With 10% held for retries plan 270 initial attempts at cap. Illustrative 10 hits/page gives up to 3,000 observations in that fixture, valid yield unknown. Assuming 1 KiB/observation implies about 2.93 MiB before identities, indexes, WAL and snapshots. At one such run/day allow about 88 MiB/month just for observations.
+
+Throughput ≤ min(verified provider rate, concurrency / mean service seconds, DB page capacity). Assume 0.8 s mean, 1 s p95 external, 20 ms local parse and page commit for modeling only. Three slots at 0.82 s imply about 3.66 pages/s or 82 s for 300 calls before pacing and dependencies. At two parallel generation slots and hypothetical 1 s/site add six waves for 11 sources. Add actual waits, export and publication to time-to-workbook. Measure independent email acceptance separately. Compare first useful coverage to deeper yield.
+
+| Profile | Trial resource envelope, subject to actual limits | 30-day risk |
+|---|---|---|
+| LOCAL | Model 2 cores and 4 GiB combined service budget, ≤2.8 GiB steady RSS | Disk and Docker headroom, no jobs during sleep |
+| FREE_DEMO | Trial 256 MiB API and 512 MiB outbound local worker, reduce pools to 2 each where required | 10 MiB/blob × 30 = 300 MiB before DB overhead. Establish aggregate cap and retention dry run. |
+| FULL_VM | Model 2 cores, 4 GiB for stack, ≤2.8 GiB steady RSS | 1,440 core-hours and 2,880 GiB-hours plus volume, backups, egress and DNS |
+| MANAGED_ALWAYS_ON | Model 1 core and 1 GiB per Node process, DB and Redis separate | 720 h each plus managed compute, storage and transfer at approved price |
+
+At a continuous 0.25 CU a database consumes 180 CU-hours/month. One billed Redis command every 5 s alone is 518,400/month. Reconciliation every 30 s means 86,400 ticks, cron every minute 43,200. These are frequencies, not measured command counts. Count Lua, blocking clients, delayed work, pub/sub, reconnects and idle polling. See [plan limits](feasibility.md). Never slow required recovery to disguise a cost overrun.
+
+## Campaign and targets
+
+Use production build, isolated migrated PostgreSQL and Redis, synthetic data, deterministic mocks only. Record versions, commit, host, limits, topology, device/network, seeds, process counts, C, duration and samples. Separate cold/warm, client/server/provider, API/worker. UTC persistence and monotonic durations. Repeat matched baseline/candidate at least three times where practical. Report variability and flag weak percentile samples. No load against third parties. Optional approved live sample stays separate.
+
+| Scenario | Workload and acceptance |
+|---|---|
+| Idle/cold | Startup and 30 min idle, API asleep and worker reconnect. Measure readiness, lag and extrapolate idle cost. |
+| Functional | 3 × 2 × 2, correct hits and durable checkpoints. Warm 202 p95 ≤1 s. |
+| Normal scan | Up to 11 sites, 300 reservations, 0.5–1 s mocks with duplicates and empties. Compare C=1,3,5,10 within limits. First URL p50/p95, target ≤5 s from search on successful fixture. Pages/s, URLs/s, coverage time, new/reservation, total duration. |
+| Growth | 100k identities, 500k hits. Record scale downs. Hot reads p95 ≤100 ms, plans, buffers, locks, waits, write and storage cost. |
+| Interaction | Five authenticated clients, 50-row lists and progress during scan/export. p95 ≤300 ms, p99 ≤750 ms. UI LCP ≤2.5 s warm, refresh 2–5 s. |
+| Peak | Max allowed parse, 5k workbook plus upper-bound fixture. Verified publish ≤15 s for 5k excluding mail. Compare isolation. Include base64 expansion about 4/3. |
+| Outage | 429, failover, slow 5xx, timeout, shared quota, DB/Redis loss, crash, cancel and replay. Observe 30 s reconciliation, minute recovery and 10/60 s heartbeat/lease drift. |
+| Stress and soak | Increase synthetic demand under fixed caps to safe saturation, repeat 30–60 min. Drain on high waits or memory. No OOM, sustained growth or missed renewals. |
+| Adversarial | Combine [negative tests](security.md) with bounded authorized load. Zero unauthorized access, key leaks, lost committed pages, duplicate active runs and overshoot. |
+
+Measure perf_hooks delay resolution and utilization, API p95/p99 ≤20/100 ms and worker ≤50/200 ms, CPU, GC, heap, RSS, pool and queue wait, stage throughput, errors and Redis latency. Investigate repeated >15% p95 increase or throughput loss or >20% peak RSS increase. Invariants block release. Change targets only with evidence and owner approval. Plan separate npm run verify:performance outside noisy unit CI.
+
+| ID | Scenario | Env/fixture | Baseline | Candidate | p50/p95/p99 | Throughput | CPU/RSS/DB/Redis | Assertions | Result | Evidence | Next |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PERF-003 | Foundation | LOCAL | — | — | — | — | — | Startup, delay | NOT_RUN | No code | TEST-009 |
