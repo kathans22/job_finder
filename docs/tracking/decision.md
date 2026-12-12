@@ -203,3 +203,4 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-12 • SESSION-007 • DEC-021 ACCEPTED for Stage 3. GATE-020 remains NOT_PASSED. This approval does not supersede DEC-019 or DEC-020.
 
 2026-12-12 • SESSION-008 • DEC-022 ACCEPTED, DEC-019 unchanged. Stage 2 activation passed.
+2026-12-13 • SESSION-008 • DEC-021 and DEC-022 reconciled. NO_MATERIAL_DECISION_CHANGE. Stage 2 activation and Stage 3 synthetic pilot accepted by their technical checks. Product implementation remains unapproved. LESSON-002 in [the pilot report](../agentic/stage3.md) is a proposal only. No automatic policy promotion.

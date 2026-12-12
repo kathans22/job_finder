@@ -1,0 +1,53 @@
+{
+  "base": "5e9eb9b4c5ad76dbfdd19904cff0c30cabcac96f",
+  "model": "gpt-6-luna",
+  "initial": {
+    "status": "REJECTED",
+    "serialMs": 25044,
+    "serialTokens": [
+      17502,
+      17590
+    ],
+    "parallelMs": null,
+    "reason": "Projection contract rejected. Remaining runs stopped."
+  },
+  "repair": "One shared format clarification. Same projection assertions.",
+  "pairs": [
+    {
+      "parallel": false,
+      "live": true,
+      "ms": 14888,
+      "tokens": [
+        17492,
+        17463
+      ]
+    },
+    {
+      "parallel": true,
+      "live": true,
+      "ms": 8621,
+      "tokens": [
+        17471,
+        17498
+      ]
+    },
+    {
+      "parallel": true,
+      "live": true,
+      "ms": 8239,
+      "tokens": [
+        17481,
+        17094
+      ]
+    },
+    {
+      "parallel": false,
+      "live": true,
+      "ms": 14076,
+      "tokens": [
+        17461,
+        17491
+      ]
+    }
+  ]
+}

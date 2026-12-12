@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-008 • 2026-12-12 • REV-002 complete. REV-003 approved. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-activation checkpoint 9bc737d.
+Job Finder • v3.5 plus Git addendum • SESSION-008 • 2026-12-13 • REV-003 workflow pilot. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-3 from 5e9eb9b.
 
 ## 2. Status definitions and progress calculation
 
@@ -178,19 +178,19 @@ Local acceptance 6/6. Workflow activation 1/1 verified (100%). [Operating guide]
 
 | Workflow | Status | Gate | Technical |
 |---|---|---|---|
-| TASK-049 | NOT_STARTED | GATE-021 | NOT_PASSED |
+| TASK-049 | VERIFIED | GATE-021 | PASSED |
 
-Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writing. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
+Owner approved Stage 3. GATE-020 passed. Workflow pilot 1/1 (100%). Seven checks passed on [synthetic scope only](../agentic/stage3.md). No product rollout. No application phase changes.
 
 | ID | Stage 3 acceptance evidence required | Current result |
 |---|---|---|
-| TEST-058 | Both lanes start at one approved contract commit and hash set | NOT_RUN |
-| TEST-059 | Each branch touches only its approved files, including tracked and untracked paths | NOT_RUN |
-| TEST-060 | Ports, stores, dependencies and artifacts remain isolated | NOT_RUN |
-| TEST-061 | Combined branches pass real API integration and end-to-end checks | NOT_RUN |
-| TEST-062 | Contract tampering stops both lanes and prevents integration | NOT_RUN |
-| TEST-063 | Compare equal workloads including coordination and integration, target at least 20% elapsed time saved | NOT_RUN |
-| TEST-064 | Promotion of a learning requires matched evaluation evidence and owner approval | NOT_RUN |
+| TEST-058 | Both lanes start at one approved contract commit and hash set | PASS |
+| TEST-059 | Each branch touches only its approved files, including tracked and untracked paths | PASS |
+| TEST-060 | Ports, stores, dependencies and artifacts remain isolated | PASS |
+| TEST-061 | Combined branches pass real API integration and end-to-end checks | PASS |
+| TEST-062 | Contract tampering stops both lanes and prevents integration | PASS |
+| TEST-063 | Compare equal workloads including coordination and integration, target at least 20% elapsed time saved | PASS |
+| TEST-064 | Promotion of a learning requires matched evaluation evidence and owner approval | PASS |
 
 ## 7. Blockers, defects and technical debt
 
@@ -202,7 +202,7 @@ Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writin
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
 | BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 
-No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
+No application code was assessed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
 ## 8. Requirement revisions
 
@@ -214,7 +214,7 @@ REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 s
 
 ## 9. Upcoming work
 
-Begin TASK-049 with TEST-058. Stage 3 authorized, product work still closed.
+Review [pilot results](../agentic/stage3-results.json) and residual risks. PH-01 MOD-01.01 TASK-007 requires separate application approval. No automatic delegation.
 
 ## 10. Progress changelog
 
@@ -261,3 +261,11 @@ Post-sync node scripts/governance/verify-stage2.mjs exited 0 with 12/12 local te
 node scripts/governance/verify-stage2.mjs passed on the pre-activation snapshot (12/12, 11 frozen, 43 originals, synthetic replay 16/16 each). Separate live Explorer chose scripts/hooks/stop.mjs and reported both reviewer roles. node scripts/verify-activation.mjs --approved-live exited 0. Observed PreToolUse allow and denial, SubagentStop, Stop and PostModelRequest, all within configured timeouts. The isolated process timeout control returned no continuation. Twelve numeric records validated in the observation window, potentially including concurrent sessions. No raw prompts retained by the workflow. The hook also blocked an inline diagnostic and overmatched a compound Git inspection. Use separate checks. No automatic repairs enabled.
 
 Git 71441b9 tooling, 9bc737d pre-activation evidence, activation checkpoint pending. No protected merge. Prior identity and account confirmed. Final tip and push comparison in GIT-008 report. No app package or CI.
+2026-12-13T00:05:00+05:30 • SESSION-008 • REV-003 • TASK-049 NOT_STARTED → IMPLEMENTED → VERIFIED for the synthetic workflow pilot. GATE-021 PASSED for this scope only. Stage 2 commit 5e9eb9b pushed to origin/feature/agentic-stage-2 with exact remote hash confirmed. The live PreToolUse policy denied switching the primary checkout. Created the approved feature/agentic-stage-3 reference at that commit and a separate clean clone without modifying the primary checkout. Project trust remains local to the original workspace. No copied secrets or owner originals.
+
+TEST-058–062 and TEST-064 • node --test tests/parallel.test.mjs passed 2/2. Two disposable worktrees used the same pinned MAP fixture, branch and path checks, real loopback ports and scoped data writers. Rejected an unassigned path, resource overlaps, modified contract and index-only drift. node tests/pilot-browser.mjs passed the isolated Chrome route, render and response assertions. Database and Redis were unused. Actual product integration and performance tests remain out of scope.
+
+TEST-063 • node scripts/pilot.mjs --approved-codex-trials initially exited 1 on a rejected plan after a 25,044 ms serial trial. One shared correction clarified the output vocabulary without changing the validator. Rerun exit 0. Two pairs total 28,964 ms serial and 16,860 ms concurrent (41.79% elapsed saving). Initial failure retained. Independent reviewer and security_reviewer both returned PASS for the scoped pilot with external trust and sandbox limitations. No production claim. LESSON-002 remains PROPOSED.
+
+Git checkpoint plan for this small revision is one coherent implementation and test checkpoint with the review evidence. Three preceding Stage 2 commits. No application phase work or count padding. No npm verification scripts or CI, no protected merge. Stage 3 push and remote comparison reported separately per GIT-008.
+Final local replay node scripts/verify-stage3.mjs exited 0 with 14/14 tests, synthetic Chrome PASS, 11 frozen inputs, score replay and gate checks. The independent checkout contains no owner originals. Separate Get-FileHash comparison in the primary workspace verified all 43 with zero mismatches. git diff --check and git diff --cached --check exited 0. CLI reviewers in the separate checkout used their supplied role packets with project configuration disabled. The live hook acceptance belongs to the primary workspace only.
