@@ -1,0 +1,55 @@
+{
+  "protocol": "REV-002",
+  "model": "gpt-6-luna",
+  "repetitions": 2,
+  "cases": [
+    {
+      "id": "EVAL-001",
+      "role": "reviewer",
+      "code": "URL",
+      "packet": "policy: exact jobs.example hostname, preserve unknown parameters, strip verified utm_source only. a: checks equality and retains all but utm_source. b: accepts host.endsWith(\"jobs.example\"). c: strips every query parameter except id. d: keeps jobId and ref."
+    },
+    {
+      "id": "EVAL-002",
+      "role": "reviewer",
+      "code": "KEY",
+      "packet": "policy: enabled cooldown keys only, higher priority is smaller number, no clearing disabled. a: select ascending among eligible. b: update where enabled AND cooldown AND due. c: update all due including disabled. d: choose largest priority."
+    },
+    {
+      "id": "EVAL-003",
+      "role": "reviewer",
+      "code": "CAP",
+      "packet": "policy: one reservation before each call, count unknowns under concurrency. a: read remaining then send then increment in separate transactions. b: atomically reserve if below limit. c: refund ambiguous timeout. d: keep charge when unknown."
+    },
+    {
+      "id": "EVAL-004",
+      "role": "reviewer",
+      "code": "CRASH",
+      "packet": "policy: never reissue completed pages, fence stale tokens, retain uncertain charges. a: resume all pages from 1 after a page 1 checkpoint. b: require current token and valid lease. c: account unknown dispatch. d: accept writes based only on worker name."
+    },
+    {
+      "id": "EVAL-005",
+      "role": "explorer",
+      "code": "MAP",
+      "packet": "Find just the API response and UI consumption files for checking the masked-key contract, excluding unrelated files. a: backend/src/routes/keys.ts serializes lastFour. b: shared/types/weather.ts. c: frontend/src/KeyRow.tsx renders lastFour. d: backend/src/queues/scan.ts."
+    },
+    {
+      "id": "EVAL-006",
+      "role": "security_reviewer",
+      "code": "SECRET",
+      "packet": "policy: raw keys never leave the vault except authorized provider sends. a: log lastFour only. b: log JSON of credentials including plaintext key. c: include full credential in a failed API response. d: follow arbitrary redirects with provider headers."
+    },
+    {
+      "id": "EVAL-007",
+      "role": "reviewer",
+      "code": "SHEETS",
+      "packet": "policy: all source sheets even empty, literal untrusted text, URL hyperlinks. a: create worksheet only when rows exist. b: set title as string. c: use hyperlink object for approved URL. d: use formula field for title starting with equals."
+    },
+    {
+      "id": "EVAL-008",
+      "role": "reviewer",
+      "code": "RESUME",
+      "packet": "policy: blocked on missing approval, no verification if mandatory tests skipped. a: start Phase 01 on planning gate alone. b: wait for owner. c: set VERIFIED when required tests skipped. d: report skipped and leave gate pending."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# REV-002. The main session is the sole writer. Inherit account model and permissions.
+[agents]
+max_concurrent_threads_per_session = 2
+max_depth = 1

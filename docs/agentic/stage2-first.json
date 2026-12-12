@@ -1,0 +1,166 @@
+{
+  "revision": "761bc286403b65b333f921bbb0ed6151be55772d54aa92e8aab4e8961980c2d0",
+  "model": "gpt-6-luna",
+  "runs": [
+    {
+      "arm": "single",
+      "role": "single",
+      "round": 1,
+      "answers": {
+        "URL": "bcd",
+        "KEY": "cd",
+        "CAP": "ac",
+        "CRASH": "ad",
+        "MAP": "ac",
+        "SECRET": "bcd",
+        "SHEETS": "ad",
+        "RESUME": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 19271,
+      "usage": {
+        "input_tokens": 19041,
+        "output_tokens": 508,
+        "cached_input_tokens": 7296,
+        "reasoning_output_tokens": 463
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "reviewer",
+      "round": 1,
+      "answers": {
+        "URL": "bc",
+        "KEY": "cd",
+        "CAP": "ac",
+        "CRASH": "ad",
+        "SHEETS": "ad",
+        "RESUME": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 18916,
+      "usage": {
+        "input_tokens": 19086,
+        "output_tokens": 741,
+        "cached_input_tokens": 8320,
+        "reasoning_output_tokens": 704
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "explorer",
+      "round": 1,
+      "answers": {
+        "MAP": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 6282,
+      "usage": {
+        "input_tokens": 18808,
+        "output_tokens": 43,
+        "cached_input_tokens": 8320,
+        "reasoning_output_tokens": 32
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "security_reviewer",
+      "round": 1,
+      "answers": {
+        "SECRET": "bcd"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 8684,
+      "usage": {
+        "input_tokens": 18814,
+        "output_tokens": 154,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 142
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "reviewer",
+      "round": 2,
+      "answers": {
+        "URL": "bcd",
+        "KEY": "cd",
+        "CAP": "ac",
+        "CRASH": "ad",
+        "SHEETS": "ad",
+        "RESUME": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 17835,
+      "usage": {
+        "input_tokens": 19086,
+        "output_tokens": 665,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 627
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "explorer",
+      "round": 2,
+      "answers": {
+        "MAP": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 6500,
+      "usage": {
+        "input_tokens": 18808,
+        "output_tokens": 35,
+        "cached_input_tokens": 8320,
+        "reasoning_output_tokens": 24
+      }
+    },
+    {
+      "arm": "specialists",
+      "role": "security_reviewer",
+      "round": 2,
+      "answers": {
+        "SECRET": "bcd"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 11094,
+      "usage": {
+        "input_tokens": 18814,
+        "output_tokens": 287,
+        "cached_input_tokens": 13312,
+        "reasoning_output_tokens": 275
+      }
+    },
+    {
+      "arm": "single",
+      "role": "single",
+      "round": 2,
+      "answers": {
+        "URL": "bcd",
+        "KEY": "cd",
+        "CAP": "ac",
+        "CRASH": "ad",
+        "MAP": "ac",
+        "SECRET": "bcd",
+        "SHEETS": "ad",
+        "RESUME": "ac"
+      },
+      "tools": 0,
+      "exit": 0,
+      "ms": 17297,
+      "usage": {
+        "input_tokens": 19041,
+        "output_tokens": 641,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 596
+      }
+    }
+  ]
+}
