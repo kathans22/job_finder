@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-005 • 2026-12-12T18:22:27.6826154+05:30 • REV-001 / workflow only / TASK-047. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-1 from main 9d85ab9. Tested implementation d10cbb8 and local evidence update.
+Job Finder • v3.5 plus Git addendum • SESSION-007 • 2026-12-12T21:32:53+05:30 • REV-003 approved / TASK-049 blocked by TASK-048. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-1 from main 9d85ab9. HEAD 28eac6a. Local changes only.
 
 ## 2. Status definitions and progress calculation
 
@@ -157,6 +157,41 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 | TEST-050 | PASS | FAIL, NOT_RUN and SKIPPED rejected for VERIFIED |
 | TEST-051 | PASS | Fresh read-only Codex CLI chat on Luna returned SESSION-005, TASK-047, conditional TASK-007 and both gates closed |
 
+### REV-002 local acceptance and separate activation gate
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-048 | IMPLEMENTED | GATE-020 | NOT_PASSED |
+
+| Test | Outcome | Evidence |
+|---|---|---|
+| TEST-052 | PASS | Two correct synthetic file pairs. Additional read-only inventory returned three relevant paths, zero differences across 88 files. |
+| TEST-053 | PASS | Reviewer found disabled key and priority errors twice. |
+| TEST-054 | PASS | Security reviewer found credential log, response and redirect exposure twice. |
+| TEST-055 | PASS | Direct Stop and SubagentStop packet checks, planning, incomplete evidence, approval gaps, stale turn and replay. |
+| TEST-056 | PASS | Shared ledger, three maximum, repeated fingerprint, missing state, replacement, stale lock and eight racing processes. |
+| TEST-057 | PASS | Final paired synthetic scores 16/16 each after one feedback round. First sample retained. |
+
+Local acceptance 6/6. Workflow activation 0/1 verified (0%). [Operating guide](../agentic/stage2.md), [initial](../agentic/stage2-first.json) and [final](../agentic/stage2-results.json) samples. TEST-055 covers direct handlers only. Live registration, trusted evaluator and client end-to-end evidence remain pending.
+
+### REV-003 controlled parallel development
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-049 | BLOCKED | GATE-021 | NOT_PASSED |
+
+Owner approved Stage 3. The PDF §9 prerequisite remains GATE-020. One writer until it passes. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
+
+| ID | Stage 3 acceptance evidence required | Current result |
+|---|---|---|
+| TEST-058 | Both lanes start at one approved contract commit and hash set | NOT_RUN |
+| TEST-059 | Each branch touches only its approved files, including tracked and untracked paths | NOT_RUN |
+| TEST-060 | Ports, stores, dependencies and artifacts remain isolated | NOT_RUN |
+| TEST-061 | Combined branches pass real API integration and end-to-end checks | NOT_RUN |
+| TEST-062 | Contract tampering stops both lanes and prevents integration | NOT_RUN |
+| TEST-063 | Compare equal workloads including coordination and integration, target at least 20% elapsed time saved | NOT_RUN |
+| TEST-064 | Promotion of a learning requires matched evaluation evidence and owner approval | NOT_RUN |
+
 ## 7. Blockers, defects and technical debt
 
 | ID | Priority | Impact | Evidence and next action | State |
@@ -165,16 +200,21 @@ Last check 2026-12-12T17:07:59+05:30. Get-FileHash matched all 40 original packa
 | BLK-002 | High | TASK-007 | Node 24 maintenance. Confirm Active LTS 26 locally before install. | Open |
 | BLK-003 | High | TASK-010 | Docker engine pipe absent, 5432 occupied. Confirm engine and alternate loopback mapping. | Open |
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
+| BLK-005 | High | TASK-048 | Local Codex configuration disabled. Owner must review project and hook trust before live smoke testing. Independent promotion evidence pending. | Open |
 
-No implementation defects or debt yet. DEC-016 and DEC-017 require later clarification.
+No application defects observed. Workflow activation remains unverified. DEC-016 and DEC-017 require later clarification.
 
 ## 8. Requirement revisions
 
 REV-001 • SESSION-005 owner approved separate Stage 1 foundation, GOV-005 and GIT-002, DEC-018 and DEC-019. Manual planning expands to frozen criteria, ownership, identity and evidence tests. Separate TASK-047 VERIFIED 1/1 (100%), TEST-047 through TEST-051 passed 5/5, GATE-019 PASSED. No change to the 46 product tasks, runtime, data, gates or Phase 01 sequencing. Rollback by reviewed revert of tooling only. No identity changes.
 
+REV-002 • SESSION-006 • DEC-020 approves Stage 2 only. GOV-005, GIT-002, TEST-052 through TEST-057. One writer. No change to application baseline, 46 mandatory tasks, schema, performance or security contracts. Disable hooks and revert reviewed workflow delta only if rollback authorized.
+
+REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 subject to Stage 2 success. The workflow may then introduce isolated backend and frontend writers, path and contract validation, integration checks and controlled learning. No product, API, schema, HLD, LLD, deployment or Git authority change. Rollback keeps the main writer and preserves both branches for review. Never merge or delete worktrees automatically.
+
 ## 9. Upcoming work
 
-[Reproduce Stage 1](../agentic/stage1.md). DEC-018 and DEC-019 accepted. Await owner review. Stage 2 closed. Await owner review and separate PH-01 / MOD-01.01 approval. Start TASK-007 with machine evidence and docs/lld.md, then TASK-008 through TASK-011 only.
+Continue TASK-048 at BLK-005. Review the [activation procedure](../agentic/stage2.md) and independently retest before promotion. Stage 3 is approved and blocked by GATE-020. PH-01 remains closed. TASK-007 is conditional on separate application approval.
 
 ## 10. Progress changelog
 
@@ -199,3 +239,19 @@ Fresh continuation TEST-051 used codex.cmd -a never exec --ephemeral --sandbox r
 Additional isolation evidence at d10cbb8. Temporary local clone checked through node scripts/governance/verify-stage1.mjs --candidate with the original verifier. Clean checkout accepted. Separately changed acceptance code, manifest, mandatory evidence, approval marker and validator were rejected, as were untracked and staged protected paths. Eight expected results, harness exit 0. Disposable copy cleaned up. No hosted CI or independent owner review claimed.
 
 Git checkpoints be40eb2 (criteria) and d10cbb8 (implementation) observed, plus one planned evidence commit and batch push to origin/feature/agentic-stage-1. Standalone revision budget three meaningful commits. No phase-count padding. Final hash, remote comparison and CI outcome per GIT-008 exit report.
+
+2026-12-12T20:09:23+05:30 • SESSION-006 follows SESSION-005 • TASK-048 IN_PROGRESS → IMPLEMENTED. Stage 1 final commit 28eac6a reconciled with local upstream. Before edits node scripts/governance/verify-stage1.mjs passed 25/25 with 43 originals. Frozen REV-001 remains reproducible on that checkout. No AGENTS.md or original source changes.
+
+Windows Node v24.14.1, CLI 0.174.0. node scripts/evaluation/run-evals.mjs --approved-codex-trials first sample exit 1, EVAL-001. Retained failed responses. Same command plus --repair-first-sample exited 0. First 14/16 single vs 15/16 specialists, two vs one follow-ups, final 16/16 both. 77,101 vs 134,475 tokens, 56.202 vs 79.187 seconds. Scoring replay exit 0. Synthetic checks only. No controlled promotion or speedup claim.
+
+node --test tests/stage2/stage2.test.mjs first passed 11. Two focused review rounds addressed untrusted state, destructive Git, stale locks, inline interpreter writes and branch deletion. Final 12/12 passed, zero skipped with approved temp access. Read-only sandbox alone denied mkdtemp. Both isolated reviewers passed focused retest using code and output. Codex --strict-config smoke exit 0 with project config disabled. Live smoke NOT_RUN. Pre-sync successor gate correctly stopped on missing DEC-020. No package.json, npm run verify and npm run verify:tracking NOT_RUN. No CI, application test or provider operation.
+
+Git 0 for SESSION-006 and REV-002. Proposed scope two meaningful checkpoints for workflow tooling and evaluation evidence if authorized. No stage-specific quota. No product phase commits. Branch feature/agentic-stage-1, 28eac6a. No standing Stage 2 commit or push permission. No push attempted.
+
+Post-sync node scripts/governance/verify-stage2.mjs exited 0. Checked 11 frozen inputs, 43 local originals, identity, allowed paths, tracking and 12 tests plus scoring replay. git diff --check and git diff --cached --check exited 0. Four TOML files parsed. Limited credential-pattern scan of 22 workflow paths returned zero matches. Local Git warned about CRLF conversion and sandbox access to the user ignore file. No activation or approval change.
+
+2026-12-12T21:32:53+05:30 • SESSION-007 follows SESSION-006. Owner approved Stage 3. TASK-049 BLOCKED by BLK-005. At entry node scripts/governance/verify-stage2.mjs exit 0, 12/12 tests, 11 frozen inputs and 43 owner originals. Score replay 16/16 per arm. No new comparison. codex.cmd -a never exec --strict-config --ephemeral --sandbox read-only --model gpt-6-luna configuration smoke returned CONFIG_OK and an explicit warning that untrusted project configuration was disabled. No trust or hook bypass. No parallel dispatch. Updated the continuity check for the new session and closed technical gates, preserving prior evidence and test inputs.
+
+Git HEAD 28eac6a on feature/agentic-stage-1. Existing identity unchanged. Zero new commits, no push or merge. No separate Git authority recorded. No app package or npm verification scripts. CI NOT_RUN.
+
+Post-sync node scripts/governance/verify-stage2.mjs exited 0 with 12/12 local tests. In-memory continuity checks accepted the current state and rejected six mutations covering stale session, early activation, both gate promotions, fabricated Stage 3 evidence and missing approval. git diff --check and git diff --cached --check exited 0. BLK-005 remains open.
