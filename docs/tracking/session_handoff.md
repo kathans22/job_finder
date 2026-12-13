@@ -2,46 +2,48 @@
 
 ## 1. Session metadata
 
-SESSION-008 follows SESSION-007 • 2026-12-12 • Codex GPT-6 • workflow only. Branch feature/agentic-stage-2. Previous HEAD 9bc737d.
+SESSION-011 follows SESSION-010 • 2026-12-13 • Codex GPT-6 • workflow-only REV-004 TASK-050. feature/agentic-stage-2 at 5e9eb9b before the verification checkpoint. Separate Stage 3 pilot at 8ed55a2.
 
 ## 2. Assigned objective and relevant context
 
-Complete approved activation, workflow checkpoints and Stage 3. Read AGENTS.md, master links, tracking, approved design docs, workflow PDF §§5–9 and docs/agentic guides. DEC-019 through DEC-022. No application work.
+Owner approved the Stop correction and verified feature-branch push under DEC-022 and DEC-023. Follow AGENTS.md, the canonical planning and tracking files, docs/agentic/stage2.md and the governance references. No application authorization.
 
 ## 3. Work completed and current state
 
-Stage 2 TASK-048 VERIFIED 1/1, GATE-020 PASSED. Stage 3 TASK-049 approved and ready for its scoped packet. Product PH-00 6/6, overall 6/46. No database or API change.
+Both owner patches applied. TASK-050 VERIFIED, GATE-022 PASSED locally. TEST-065 through TEST-067 passed. Normal questions and recognized read-only inspections finished quietly. Denied activity still reported a warning. Unknown tools and implementation without evidence can still trigger diagnostics. Product PH-00 remains 6/6, total 6/46.
 
 ## 4. Files changed
 
-Stage 2 roles, scripts, hooks, fixtures and evidence committed in 71441b9 and 9bc737d. Added scripts/verify-activation.mjs and scripts/verify-workflow.mjs, refreshed docs/agentic/stage2.md and the three trackers.
+Modified scripts/hooks/events.mjs for turn activity and tests/turn-activity.test.mjs (new) for regressions. Updated scripts/verify-activation.mjs for independent live turns, scripts/verify-workflow.mjs for the new checkpoint and docs/agentic/stage2.md for operation. Updated docs/tracking/progress.md, docs/tracking/decision.md and docs/tracking/session_handoff.md.
 
 ## 5. Tests actually executed
 
-Stage 2 local suite 12/12, 43 originals and 11 frozen inputs. Separate live Explorer succeeded. node scripts/verify-activation.mjs --approved-live exited 0 with all four events and the expected denial. See SESSION-008 progress evidence. No CI or application npm scripts.
+Windows, Node 24.14.1, Codex CLI 0.177.3, Git 2.56.1. Hook 869d422, tests ea769e2, live smoke 7ed37c5. git apply --reverse --check stop-hook-review.patch exited 0 without changing files. node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exited 0 with 33/33. node scripts/verify-activation.mjs --approved-live initially exited 1 when no SubagentStop event appeared. One unchanged repeat exited 0. Four trusted hooks, silent question and Git status PR request, separate denied tool warning and Explorer completion. Thirteen numeric records validated in the observation window. No package.json or hosted CI results.
+
+node scripts/verify-workflow.mjs exited 0. Confirmed 11 frozen files, 43 local originals, 33 tests and both 16/16 stored evaluations.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-BLK-005 resolved. The advisory filter can overmatch compound commands. Preserve owner changes. BLK-002 through BLK-004 are product-only.
+BLK-006 resolved. Reapplying an installed patch gives a context mismatch. Never reapply either patch. Check installed blobs and reverse applicability before diagnosing a failed installation. Explorer dispatch can vary between runs. Preserve missing events as failures. No further hook edits or repair rounds in this session.
 
 ## 7. Decisions, assumptions and revisions
 
-DEC-022 limits trust and Git authorization to this workflow. No merge or application approval.
+NO_MATERIAL_DECISION_CHANGE. Existing approval, evidence, identity and retry requirements remain. A quiet Stop never grants permission.
 
 ## 8. Uncommitted and incomplete work
 
-Activation evidence pending final checkpoint at time of writing. Reconcile actual Git state and push receipts. Keep 43 owner files local.
+Pre-checkpoint state includes eight workflow files. Both local patches and 43 owner reference files remain outside Git. Last observed local and remote Stage 2 tip 5e9eb9b. See the GIT-008 exit report for the actual checkpoint and push. No protected merge.
 
 ## 9. Exact resume point
 
-Resume SESSION-008 TASK-049 approval=GRANTED gate=GATE-021 stage3=READY
+Resume SESSION-011 TASK-050 gate=GATE-022 activation=PASSED
 
-Run node scripts/verify-workflow.mjs on Stage 2. Use docs/agentic/ownership.md to freeze the workflow-only packet for TEST-058. Require isolated write paths and common revision.
+At next contact reconcile git status -sb, git log -1 and the actual origin/feature/agentic-stage-2 tip with the exit report. Review docs/agentic/stage2.md and run node scripts/verify-workflow.mjs at the matching checkpoint. A fresh paid live check needs explicit scope. No further implementation is authorized.
 
 ## 10. Remaining work and constraints
 
-TEST-058–064 remain pending. PH-01 MOD-01.01 TASK-007 is separate and unapproved. No application or provider credentials.
+Keep Stage 3 separate. Do not repeat the pilot or start PH-01. Require owner review for any integration and fresh approval before PH-01 MOD-01.01 TASK-007. Preserve all owner originals.
 
 ## 11. Documentation synchronization and exit
 
-Updated progress and decisions and replaced handoff. Check the latest GIT-008 report. Keep Stage 3 independent from product development.
+Current progress, decisions and handoff synchronized. Reconcile the published tip on the next authorized prompt. No phase advancement.

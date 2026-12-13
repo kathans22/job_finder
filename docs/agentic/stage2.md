@@ -15,6 +15,14 @@ SESSION-008 resolved the earlier trust warning. Codex 0.177.3 listed all four pr
 
 Use node scripts/verify-workflow.mjs at this activation checkpoint. For a separately authorized live repeat with the Windows npm Codex installation, run node scripts/verify-activation.mjs --approved-live from the project root. This consumes Codex usage. The earlier verifier below targets historical commit 9bc737d only.
 
+## Turn diagnostics under REV-004
+
+Run `node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs` for the offline cases. The opt-in live check separates a conversational question, a PR title using Git status, one harmless denied command and Explorer delegation into four turns. Check the actual event results before reporting activation. The updated workflow verifier pins the reviewed sources and expects completed SESSION-011 evidence. The prior verifier remains available at 5e9eb9b.
+
+An ordinary completed turn without a bound task can finish quietly when it only used recognized inspection commands. Examples include `git status --short` and `git diff --stat`. Unknown arguments, denied calls, edits and test commands require verification. A reviewer needs its own completed request with no flagged activity. The ignored turn-activity directory stores empty markers keyed by hashed identifiers. No prompt wording is used to classify work.
+
+A warning means the workflow lacks verified evidence for the observed work. Check approval, test results and scope before continuing. Silence grants no permissions. Keep the project protections enabled and never commit local installation patches.
+
 ## Activation boundary
 
 Start from the repository root. Inspect .codex/config.toml, .codex/hooks.json and commands in scripts/hooks/ before trusting any project configuration. Do not bypass or silently change project trust. Verify [Codex hooks](https://developers.openai.com/codex/hooks/) and [agent configuration](https://developers.openai.com/codex/subagents/) against the installed client. The CLI smoke on Windows returned CONFIG_OK but explicitly disabled project configuration. Review project trust and /hooks locally before use. In a disposable trusted session, verify the role list, concurrency, actual matchers, shell and patch denials, planning no-op, no malformed continuation, timeouts, event identity and counter fields. Keep automatic repair off until confirmed. Hook failures invalidate evidence. Reconcile through independent checks and owner review.

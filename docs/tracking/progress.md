@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-008 • 2026-12-12 • REV-002 complete. REV-003 approved. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-activation checkpoint 9bc737d.
+Job Finder • v3.5 plus Git addendum • SESSION-011 • 2026-12-13 • REV-004 • TASK-050. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-checkpoint HEAD 5e9eb9b. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -180,7 +180,7 @@ Local acceptance 6/6. Workflow activation 1/1 verified (100%). [Operating guide]
 |---|---|---|---|
 | TASK-049 | NOT_STARTED | GATE-021 | NOT_PASSED |
 
-Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writing. Stage 3 tasks verified 0/1 (0%). Acceptance 0/7 executed. No application phase changes.
+These rows are the historical Stage 2 snapshot. The separate Stage 3 branch at 8ed55a2 reports 1/1 and 7/7 for the synthetic pilot. No product phase change.
 
 | ID | Stage 3 acceptance evidence required | Current result |
 |---|---|---|
@@ -192,6 +192,20 @@ Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writin
 | TEST-063 | Compare equal workloads including coordination and integration, target at least 20% elapsed time saved | NOT_RUN |
 | TEST-064 | Promotion of a learning requires matched evaluation evidence and owner approval | NOT_RUN |
 
+### REV-004 Stop diagnostics
+
+| Workflow | Status | Gate | Technical |
+|---|---|---|---|
+| TASK-050 | VERIFIED | GATE-022 | PASSED |
+
+Active revision 1/1 verified. Acceptance 3/3 on the installed correction. See SESSION-011.
+
+| ID | Coverage | Result | Evidence |
+|---|---|---|---|
+| TEST-065 | Quiet questions, PR text and planning | PASS | Installed turn tests plus live question and Git status inspection |
+| TEST-066 | Edits, missing approvals, failed checks and reader isolation | PASS | Installed regression suite and separate live denial |
+| TEST-067 | Live activation | PASS | Four trusted events on unchanged repeat after missing Explorer event |
+
 ## 7. Blockers, defects and technical debt
 
 | ID | Priority | Impact | Evidence and next action | State |
@@ -201,6 +215,7 @@ Owner approved Stage 3. GATE-020 passed. Require the scoped packet before writin
 | BLK-003 | High | TASK-010 | Docker engine pipe absent, 5432 occupied. Confirm engine and alternate loopback mapping. | Open |
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
 | BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
+| BLK-006 | High | TASK-050 | Owner applied both patches. Reviewed hook blob 869d422 and live verification confirmed. | Resolved SESSION-011 |
 
 No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
@@ -212,9 +227,11 @@ REV-002 • SESSION-006 • DEC-020 approves Stage 2 only. GOV-005, GIT-002, TES
 
 REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 subject to Stage 2 success. The workflow may then introduce isolated backend and frontend writers, path and contract validation, integration checks and controlled learning. No product, API, schema, HLD, LLD, deployment or Git authority change. Rollback keeps the main writer and preserves both branches for review. Never merge or delete worktrees automatically.
 
+REV-004 • SESSION-009 • DEC-023, GOV-005. Avoid irrelevant Stop diagnostics on read-only turns. Keep implementation approvals, mandatory evidence and retry accounting. No product contract, DB, API or performance target change. Rollback before activation means retaining the current hooks.
+
 ## 9. Upcoming work
 
-Begin TASK-049 with TEST-058. Stage 3 authorized, product work still closed.
+Await owner review of the Stage 2 checkpoint. Keep Stage 3 separate. Product work remains closed.
 
 ## 10. Progress changelog
 
@@ -261,3 +278,25 @@ Post-sync node scripts/governance/verify-stage2.mjs exited 0 with 12/12 local te
 node scripts/governance/verify-stage2.mjs passed on the pre-activation snapshot (12/12, 11 frozen, 43 originals, synthetic replay 16/16 each). Separate live Explorer chose scripts/hooks/stop.mjs and reported both reviewer roles. node scripts/verify-activation.mjs --approved-live exited 0. Observed PreToolUse allow and denial, SubagentStop, Stop and PostModelRequest, all within configured timeouts. The isolated process timeout control returned no continuation. Twelve numeric records validated in the observation window, potentially including concurrent sessions. No raw prompts retained by the workflow. The hook also blocked an inline diagnostic and overmatched a compound Git inspection. Use separate checks. No automatic repairs enabled.
 
 Git 71441b9 tooling, 9bc737d pre-activation evidence, activation checkpoint pending. No protected merge. Prior identity and account confirmed. Final tip and push comparison in GIT-008 report. No app package or CI.
+
+2026-12-13T00:57:27+05:30 • SESSION-009 follows SESSION-008. DEC-023 accepted. TASK-050 BLOCKED at BLK-006. Candidate file stop-hook-revision.patch applies cleanly to 5e9eb9b per git apply --check. PreToolUse refused the approved active file edit. No changes to trust, hook registration, Git identity or the protected live source. The current branch still uses the old warning.
+
+Before the proposed change node scripts/verify-workflow.mjs passed 12/12 with 11 frozen and 43 original files. It pins SESSION-008 and the original file list. Validate that historical baseline at 5e9eb9b. The current checkpoint additionally checks the patch, tracker relationships and originals separately.
+
+TEST-065 and TEST-066 passed in a disposable clone. The first candidate passed 26/26. Two read-only reviewers identified sensitive reads and configured Git helpers. Tightened inspection matching, added two regressions and retested. Final node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exit 0, 28/28. Separate CLI event sequences returned {} for a completed read-only turn and a diagnostic without retry after an unapproved edit. No user messages read or persisted. The candidate uses hashed turn flags and treats unknown commands conservatively. TEST-067 NOT_RUN on the active installation. No application tests or CI.
+
+Git 0 this prompt. No publishable verified revision or push. Local feature/agentic-stage-2 5e9eb9b and separate feature/agentic-stage-3 8ed55a2 matched their GitHub tips. main remote advanced to c1bb74f, no integration assumed. If later authorized and verified, one workflow checkpoint covers the fix, tests and evidence.
+
+2026-12-13 • SESSION-010 follows SESSION-009. Owner applied stop-hook-revision.patch. Reverse check exit 0, installed hook b685b28. Initial 28/28 passed. Two-turn live check exit 0 on Windows, Node 24.14.1 and Codex CLI 0.177.3. Four commands trusted, question silent, harmless denial observed, combined delegation turn ended with one warning. No new app phase, identity, hook registration or trust change.
+
+Review found that quoted Git output arguments and denied reader edits could evade warnings. PreToolUse refused the protected correction. Owner patch stop-hook-review.patch passed git apply --check. New smoke isolates four turns. In a disposable clone the initial 31/32 exposed an incorrect test expectation for a sensitive read denied before execution. Corrected that assertion and added an ordinary revision-path case. Final node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exit 0, 33/33 on 869d422 with ea769e2. Reviewer and security reviewer independently passed the supplied corrective changes and smoke 7ed37c5 by static review. Three changes counted conservatively across sessions including the initial inspection hardening. No automatic repair.
+
+Current installation still b685b28. node scripts/verify-workflow.mjs exited 1 at the reviewed source comparison. BLK-006 open. One planned checkpoint, zero commits, no push. GitHub feature/agentic-stage-2 matched local 5e9eb9b at preflight. No CI evidence. NO_MATERIAL_DECISION_CHANGE.
+
+2026-12-13 • SESSION-011 follows SESSION-010. Owner installed stop-hook-review.patch. Reverse applicability exit 0. The subsequent duplicate attempt left the reviewed hook 869d422 intact. BLK-006 resolved. TASK-050 VERIFIED and GATE-022 PASSED locally. NO_MATERIAL_DECISION_CHANGE.
+
+Windows, Node 24.14.1, Git 2.56.1, Codex CLI 0.177.3. Installed node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exited 0 with 33/33. node scripts/verify-activation.mjs --approved-live exited 1 for a missing Explorer completion. One unchanged repeat exited 0 with all four trusted callbacks. No Stop entries for the question or PR inspection. The harmless denied command triggered one warning in its own turn. SubagentStop completed in 371 ms. Thirteen numeric records validated during the second run. No new repairs, app tests or CI.
+
+One meaningful workflow checkpoint planned for eight paths. Three Stage 2 checkpoints before this revision. Owner account, identity, branch and remote tip 5e9eb9b confirmed before staging. Final commit count and push comparison in the GIT-008 report. No changes to main, Stage 3, originals or project trust.
+
+node scripts/verify-workflow.mjs exited 0 on the synchronized working tree. Checked 11 frozen inputs, 43 original documents, 33/33 tests and stored comparison results of 16/16 in each arm.

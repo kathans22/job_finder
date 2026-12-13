@@ -28,6 +28,7 @@
 | DEC-020 | Independent exploration and review | ACCEPTED | Owner Stage 2 approval, PDF §9 | GOV-005 | — | TEST-052–057 |
 | DEC-021 | Controlled parallel writers and learning | ACCEPTED | Owner Stage 3 approval, PDF §9 | GOV-005 | — | TEST-058–064 |
 | DEC-022 | Project trust and workflow Git operations | ACCEPTED | Owner confirmation SESSION-008 | GIT-002 | — | TEST-055 |
+| DEC-023 | Turn-specific Stop diagnostics | ACCEPTED | Owner approval SESSION-009 | GOV-005 | — | TEST-065–067 |
 
 ## 2. Decision records
 
@@ -161,6 +162,10 @@ At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md
 
 2026-12-12 • SESSION-008. Owner approved the outstanding activation, Git and Stage 3 items together. Trust this Job_finder project and the four reviewed commands in .codex/hooks.json. This approval permits verified workflow checkpoints and normal pushes on origin/feature/agentic-stage-2 and origin/feature/agentic-stage-3 using the existing owner identity. No automatic merger, history rewrite, protected branch update or application authorization. Prior identity restriction retained. Trust changes persist locally. Review changed commands again and stop if configuration drifts. Rollback through owner-reviewed hook settings and reviewed reverts only.
 
+### DEC-023 • Turn-specific Stop diagnostics
+
+2026-12-13 • SESSION-009. Owner approved suppressing verification noise for conversation, questions, PR text and planning while preserving implementation safeguards. REV-004 changes diagnostic applicability only. Classify by observed activity and task binding. Avoid inspecting prompts or assistant wording. A quiet return cannot authorize work, count as a passing check or consume a repair. Keep untrusted approvals, missing evidence and failed checks visible. Keep previous hooks until a reviewed change can be installed and verified.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -203,3 +208,9 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-12 • SESSION-007 • DEC-021 ACCEPTED for Stage 3. GATE-020 remains NOT_PASSED. This approval does not supersede DEC-019 or DEC-020.
 
 2026-12-12 • SESSION-008 • DEC-022 ACCEPTED, DEC-019 unchanged. Stage 2 activation passed.
+
+2026-12-13 • SESSION-009 • DEC-023 ACCEPTED for TASK-050. No change to DEC-019 or protected merge authority.
+
+2026-12-13 • SESSION-010 • NO_MATERIAL_DECISION_CHANGE. Owner installation and verification fall under DEC-022 and DEC-023. No permission to bypass project protections.
+
+2026-12-13 • SESSION-011 • NO_MATERIAL_DECISION_CHANGE. Verified the owner-installed correction under DEC-023. DEC-022 still limits publication to approved workflow branches.
