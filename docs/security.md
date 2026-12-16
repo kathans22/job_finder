@@ -20,3 +20,17 @@ SEC-001, SEC-002, SEC-003 • §§7.2E,15.1–2,29,33. TEST-004 reviews this des
 Only explicitly fixed operator-approved local gateway exceptions under §15.2.4. Destination edits require fresh authorization and credentials. Keep aggregate telemetry labels bounded, protect audits and cap logs. Revocation blocks new reservations. On leak stop outbound use and pushing, notify owner without values and rotate with approval. Back up versions separately, re-encrypt in controlled batches and verify restore before retiring old key.
 
 Run deterministic security invariants in ordinary verification, separate isolated npm run verify:security campaign and npm audit, secret and image scans when supported. Exercise under load with synthetic data only, record reproducible commands, sanitized evidence, fixes and residual owner decisions. No public release before access gate and security review. Unresolved exploitable high/critical issues or broken invariants block release.
+
+## REV-005 search threat extensions
+
+[§15.3 Search Providers](../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) applies before transport, including tests. For each abuse case use synthetic secrets and capture sanitized negative evidence in PH-15 and PH-16.
+
+| Threat | Control and test |
+|---|---|
+| Unauthorized edits, race or probe abuse | Session, owner, CSRF, expected revision, throttling and one-use scoped authorization. Race disablement and stale updates. TEST-075, 098, 110, 115 |
+| Cross-route theft and replay | AES-256-GCM and composite binding including credential version. Mask output, rotate and fence, reject unrelated origins. TEST-071, 076, 113 |
+| SSRF, DNS rebinding and redirects | Fixed methods, endpoint allowlist in DB and deployment, validated socket and TLS, no redirects. Deny metadata and private addresses except one approved internal service identity. TEST-112 |
+| Hostile response and context leakage | Bound compressed and expanded input, parse schema, validate URL, minimize terms and redact errors. No full resume, response logging or cache without rights. TEST-101, 111, 114 |
+| Cost abuse and outage amplification | Shared atomic windows, fail closed on stale evidence or uncertain cost, disable auto-charge, isolate queues and probes. TEST-088–098, 116–118 |
+
+If compromised, disable binding and tests, fence outstanding work, revoke and rotate, preserve sanitized audit and uncertain debits, reverify rights and destination before controlled recovery. No relaxation of §29 retention or §33 security.

@@ -1,4 +1,4 @@
-# Personal Job Finder • v3.5 acceptance baseline
+# Personal Job Finder • v3.5 + REV-005 acceptance baseline
 
 Use the [approved vision](../MASTER_DEVELOPMENT/requirements.md), [contracts](../MASTER_DEVELOPMENT/README.md) and §28. Repeated portal visits miss title variants and indexed employer boards. One owner should configure preferences once, inspect a manual preview or schedule daily discovery, and receive an organized workbook. Measure time saved and incremental valid-pattern URLs. A URL says nothing conclusive about availability, eligibility or hiring odds. Never scrape Google, fetch jobs, fabricate links, rank candidates, match descriptions, score skills or apply. LLMs only generate queries. Labels may use returned titles and snippets.
 
@@ -86,6 +86,25 @@ Phase numbers identify cross-cutting owners. Tasks are focal checks. All tasks o
 | GIT-007 | §7 authorized batch, exact tip and separate CI | all | Every checkpoint |
 | GIT-008 | §8 reconcile and report each prompt | all | TASK-013 |
 
+## Search management and discovery
+
+[§15.3 Search Providers](../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) extends SEARCH-001/002. All eight presets are disabled initially. No integration is confirmed by this planning revision. Search UI and management are MVP. Focal implementation tasks follow. Revalidate end to end at TASK-044 using §15.3.10, TEST-068–119.
+
+| ID | Acceptance criterion | Phases | Focal tasks |
+|---|---|---|---|
+| SP-001 | Live settings and deterministic routing | 6,8 | TASK-025, TASK-029 |
+| SP-002 | Typed ownership, keyless auth and origin binding | 2,6,15 | TASK-016, TASK-025, TASK-042 |
+| SP-003 | Qualified versioned capability intersection | 4,6,8 | TASK-020, TASK-025, TASK-029 |
+| SP-004 | FREE_ONLY and shared exact windows | 2,6,8 | TASK-016, TASK-026, TASK-029 |
+| SP-005 | Immutable intent and verified translation | 5,7,8,12 | TASK-022, TASK-027, TASK-029, TASK-036 |
+| SP-006 | Scoped failure and cancellation-safe admission | 6,8,12 | TASK-026, TASK-029, TASK-037 |
+| SP-007 | Fenced atomic accounting and settlement | 2,3,6,8,12 | TASK-016, TASK-018, TASK-026, TASK-029, TASK-037 |
+| SP-008 | Circuit probes and bounded durable waits | 3,6,12,14 | TASK-018, TASK-026, TASK-037, TASK-041 |
+| SP-009 | Native continuation and async checkpoints | 2,3,8,12 | TASK-016, TASK-018, TASK-029, TASK-037 |
+| SP-010 | Validated provenance and independent outputs | 9,10,11,16 | TASK-031, TASK-033, TASK-035, TASK-044 |
+| SP-011 | Protected management and confirmed tests | 1,6,8,13 | TASK-014, TASK-025, TASK-029, TASK-040 |
+| SP-012 | Egress isolation, diagnostics and capacity | 1,8,13,15,17 | TASK-009, TASK-029, TASK-040, TASK-042, TASK-043, TASK-046 |
+
 ## Deferred scope
 
 | ID | Enhancement and owning phases | Scope |
@@ -98,4 +117,4 @@ Phase numbers identify cross-cutting owners. Tasks are focal checks. All tasks o
 | FUT-006 | Pinned and suppressed queries • 7,8,12,13 | DEFERRED |
 | FUT-007 | Editable DB search/output defaults • 2,5,8,10,12 | DEFERRED |
 
-Preserve provenance, single owner, effective snapshots, offline validation and existing export modes only. [Part L](../MASTER_DEVELOPMENT/future_requirements.md) retains future acceptance. After MVP consider 007 then 003, 005 and 006, independent 004 and 001 when ready, 002 last. Require individual approval. Also exclude accounts, additional search and notification providers, arbitrary export customization, website result quotas, link checks and advanced retention UI.
+Preserve provenance, single owner, effective snapshots, offline validation and existing export modes only. [Part L](../MASTER_DEVELOPMENT/future_requirements.md) retains future acceptance. After MVP consider 007 then 003, 005 and 006, independent 004 and 001 when ready, 002 last. Require individual approval. Also exclude accounts, search providers beyond the eight approved presets, additional notification providers, direct ATS integrations and AI routing optimization, arbitrary export customization, website result quotas, link checks and advanced retention UI.

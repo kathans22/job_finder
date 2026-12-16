@@ -2,48 +2,46 @@
 
 ## 1. Session metadata
 
-SESSION-011 follows SESSION-010 • 2026-12-13 • Codex GPT-6 • workflow-only REV-004 TASK-050. feature/agentic-stage-2 at 5e9eb9b before the verification checkpoint. Separate Stage 3 pilot at 8ed55a2.
+SESSION-013 follows SESSION-012 • 2026-12-16 • Codex GPT-6 • PH-00 REV-005. Windows PowerShell. Branch feature/agentic-stage-2 started and remains at dd86e921c7adfb74268ca50a4b93a4c5b8ce954c.
 
 ## 2. Assigned objective and relevant context
 
-Owner approved the Stop correction and verified feature-branch push under DEC-022 and DEC-023. Follow AGENTS.md, the canonical planning and tracking files, docs/agentic/stage2.md and the governance references. No application authorization.
+Verify owner installation of the approved documentation-only revision. [§15.3](../../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) governs eight disabled presets, PostgreSQL configuration, scoped failover, free-only admission, atomic quota and recovery. Read AGENTS.md, both navigation documents, the applicable phase and all referenced sections recursively. See the [report and starter](../rev-005-review.md).
 
 ## 3. Work completed and current state
 
-Both owner patches applied. TASK-050 VERIFIED, GATE-022 PASSED locally. TEST-065 through TEST-067 passed. Normal questions and recognized read-only inspections finished quietly. Denied activity still reported a warning. Unknown tools and implementation without evidence can still trigger diagnostics. Product PH-00 remains 6/6, total 6/46.
+Owner applied REV-005-specification.patch once. BLK-007 resolved. TEST-001 inventory retained, TEST-002–006 revalidated. GATE-001 PASSED for documentation. PH-00 6/6, product 6/46 (13.04%), implementation modules 0/25. No application or provider integration. PH-01 remains NOT_STARTED and unapproved.
 
 ## 4. Files changed
 
-Modified scripts/hooks/events.mjs for turn activity and tests/turn-activity.test.mjs (new) for regressions. Updated scripts/verify-activation.mjs for independent live turns, scripts/verify-workflow.mjs for the new checkpoint and docs/agentic/stage2.md for operation. Updated docs/tracking/progress.md, docs/tracking/decision.md and docs/tracking/session_handoff.md.
+The report lists all 44 installed targets and 11 project documents. This closeout links seven planning documents to §15.3 and synchronizes the report and three canonical trackers. No scripts, agents, hooks, evaluator policy, packages, migrations or services changed.
 
 ## 5. Tests actually executed
 
-Windows, Node 24.14.1, Codex CLI 0.177.3, Git 2.56.1. Hook 869d422, tests ea769e2, live smoke 7ed37c5. git apply --reverse --check stop-hook-review.patch exited 0 without changing files. node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exited 0 with 33/33. node scripts/verify-activation.mjs --approved-live initially exited 1 when no SubagentStop event appeared. One unchanged repeat exited 0. Four trusted hooks, silent question and Git status PR request, separate denied tool warning and Explorer completion. Thirteen numeric records validated in the observation window. No package.json or hosted CI results.
-
-node scripts/verify-workflow.mjs exited 0. Confirmed 11 frozen files, 43 local originals, 33 tests and both 16/16 stored evaluations.
+git apply --reverse --check REV-005-specification.patch returned 0 without reversing. Get-FileHash matched each master and guide pair. File readback matched the 44 expected outputs. Manual and in-memory consistency checks are in [progress §6](progress.md). git diff --check passed. Offline node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exited 0, 33/33. node scripts/verify-workflow.mjs exited 1, Frozen contract changed. No package verification scripts, hosted CI, provider calls, application tests or benchmarks. TEST-068–119 are NOT_RUN.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-BLK-006 resolved. Reapplying an installed patch gives a context mismatch. Never reapply either patch. Check installed blobs and reverse applicability before diagnosing a failed installation. Explorer dispatch can vary between runs. Preserve missing events as failures. No further hook edits or repair rounds in this session.
+BLK-008 remains open. The separate workflow activation check requires historic hashes and SESSION-011. It passed at dd86e92 before revision. Preserve that evaluator and report the failure. No workflow requalification or waiver. Review DEC-027 separately. BLK-002–004 concern PH-01 toolchain, Docker and port availability, and DEC-015 sequencing. Recheck current facts before relying on old observations.
 
 ## 7. Decisions, assumptions and revisions
 
-NO_MATERIAL_DECISION_CHANGE. Existing approval, evidence, identity and retry requirements remain. A quiet Stop never grants permission.
+NO_MATERIAL_DECISION_CHANGE. DEC-024–026 accepted for REV-005. DEC-010, 012, 015–017 and 027 remain proposed. All presets require current eligibility, billing safety, rights and adapter evidence. Resolve Brave retention and SerpApi transport before use. No removal or deferral. Explicit bounded live approval required separately.
 
 ## 8. Uncommitted and incomplete work
 
-Pre-checkpoint state includes eight workflow files. Both local patches and 43 owner reference files remain outside Git. Last observed local and remote Stage 2 tip 5e9eb9b. See the GIT-008 exit report for the actual checkpoint and push. No protected merge.
+No staged files, commit or push. Existing identity and origin matched. Remote Stage 2 dd86e92, Stage 3 8ed55a2 and main c1bb74f. Unstaged AGENTS.md, .env.example, seven planning documents and the three trackers. Untracked docs/rev-005-review.md, local master tree and root originals, Analyze Two Documents.pdf and three local patches. Preserve them. Never stage local owner files. DEC-014 bootstrap and DEC-022 workflow grants do not cover publishing REV-005. No branch change authorized.
 
 ## 9. Exact resume point
 
-Resume SESSION-011 TASK-050 gate=GATE-022 activation=PASSED
+Resume SESSION-013 PH-00 TASK-006 gate=GATE-001 revision=REV-005 installation=VERIFIED
 
-At next contact reconcile git status -sb, git log -1 and the actual origin/feature/agentic-stage-2 tip with the exit report. Review docs/agentic/stage2.md and run node scripts/verify-workflow.mjs at the matching checkpoint. A fresh paid live check needs explicit scope. No further implementation is authorized.
+Stop for owner review of docs/rev-005-review.md. No further execution authorized. Reconcile live Git and local-only files before any new work. Never apply this patch twice. If separately approved in a new PH-01 chat, start MASTER_DEVELOPMENT/development/phases/phase_01_foundation.md MOD-01.01 TASK-007 with TEST-007 toolchain preflight.
 
 ## 10. Remaining work and constraints
 
-Keep Stage 3 separate. Do not repeat the pilot or start PH-01. Require owner review for any integration and fresh approval before PH-01 MOD-01.01 TASK-007. Preserve all owner originals.
+Obtain separate direction on DEC-027 and publication before changing workflow or publishing. Preserve workflow protections. No application, migration, provisioning, paid service, live probe, or automatic advancement. Include §15.3 and its dependencies in all future starters.
 
 ## 11. Documentation synchronization and exit
 
-Current progress, decisions and handoff synchronized. Reconcile the published tip on the next authorized prompt. No phase advancement.
+Progress, decision log and this handoff agree. Review actual local sources, authorization and previous gates against the report at session start. The next-chat starter conveys no owner approval.

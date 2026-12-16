@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-011 • 2026-12-13 • REV-004 • TASK-050. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. Pre-checkpoint HEAD 5e9eb9b. Stage 3 pilot separately at 8ed55a2.
+Job Finder • v3.5 plus Git addendum • SESSION-013 • 2026-12-16 • REV-005 • PH-00. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. HEAD dd86e92. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -12,7 +12,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 
 | Phase | Status | Verified/mandatory | Percent | Gate | Technical | Owner | Dependency |
 |---|---|---|---|---|---|---|---|
-| PH-00 | VERIFIED | 6/6 | 100% | GATE-001 | PASSED | Discovery authorized, exit awaiting review | Owner scope |
+| PH-00 | VERIFIED | 6/6 | 100% | GATE-001 | PASSED | REV-005 planning only, awaiting owner review | Owner scope |
 | PH-01 | NOT_STARTED | 0/8 | 0% | GATE-002 | NOT_PASSED | Not approved | GATE-001 |
 | PH-02 | NOT_STARTED | 0/3 | 0% | GATE-003 | NOT_PASSED | Not approved | GATE-002 |
 | PH-03 | NOT_STARTED | 0/2 | 0% | GATE-004 | NOT_PASSED | Not approved | GATE-003 |
@@ -31,7 +31,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-16 | NOT_STARTED | 0/1 | 0% | GATE-017 | NOT_PASSED | Not approved | GATE-016 |
 | PH-17 | NOT_STARTED | 0/2 | 0% | GATE-018 | NOT_PASSED | Not approved | GATE-017 |
 
-Overall 6/46 (13.04%). Technical phases 1/18. Implementation modules 0/25. Full-lifecycle requirements 0/63 verified. No owner authorization for PH-01.
+Overall 6/46 (13.04%). Technical phases 1/18. Implementation modules 0/25. Full-lifecycle requirements 0/75 verified. No owner authorization for PH-01.
 
 | Module | Verified/mandatory | Percent | Gate |
 |---|---|---|---|
@@ -75,48 +75,48 @@ Join TASK and TEST to the [registry](../development_plan.md) for objective, laye
 | PH-00 | — | Continuity | TASK-006 | D | GOV-001 GOV-003 GOV-004 GOV-005 GIT-001 | DEC-014 | Yes | VERIFIED | TEST-006 | — |
 | PH-01 | MOD-01.01 | Toolchain | TASK-007 | I | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-007 | BLK-002 |
 | PH-01 | MOD-01.01 | Shell | TASK-008 | F | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-008 | — |
-| PH-01 | MOD-01.01 | HTTP | TASK-009 | B | REQ-001 PERF-003 | DEC-001 | Yes | NOT_STARTED | TEST-009 | — |
+| PH-01 | MOD-01.01 | HTTP | TASK-009 | B | REQ-001 PERF-003 SP-012 | DEC-001 | Yes | NOT_STARTED | TEST-009 | — |
 | PH-01 | MOD-01.01 | Local services | TASK-010 | BIQ | DEPLOY-001 PERF-004 | DEC-002 | Yes | NOT_STARTED | TEST-010 | BLK-003 |
 | PH-01 | MOD-01.01 | Foundation smoke | TASK-011 | FBIQ | REQ-001 | DEC-015 | Yes | NOT_STARTED | TEST-011 | BLK-004 |
 | PH-01 | MOD-01.02 | Standards | TASK-012 | FBI | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-012 | — |
 | PH-01 | MOD-01.02 | Governance | TASK-013 | BI | GOV-005 GIT-008 | DEC-014 | Yes | NOT_STARTED | TEST-013 | — |
-| PH-01 | MOD-01.03 | Access | TASK-014 | FB | SEC-001 | DEC-007 | Yes | NOT_STARTED | TEST-014 | — |
+| PH-01 | MOD-01.03 | Access | TASK-014 | FB | SEC-001 SP-011 | DEC-007 | Yes | NOT_STARTED | TEST-014 | — |
 | PH-02 | MOD-02.01 | Entities | TASK-015 | Q | REQ-002 SOURCE-001 SOURCE-002 | DEC-002 | Yes | NOT_STARTED | TEST-015 | — |
-| PH-02 | MOD-02.01 | Accounting | TASK-016 | Q | KEY-005 LLM-001 PIPE-005 | DEC-008 | Yes | NOT_STARTED | TEST-016 | — |
+| PH-02 | MOD-02.01 | Accounting | TASK-016 | Q | KEY-005 LLM-001 PIPE-005 SP-002 SP-004 SP-007 SP-009 | DEC-008 | Yes | NOT_STARTED | TEST-016 | — |
 | PH-02 | MOD-02.02 | Repositories | TASK-017 | BQ | REQ-002 PERF-004 | DEC-002 | Yes | NOT_STARTED | TEST-017 | — |
-| PH-03 | MOD-03.01 | Worker | TASK-018 | BIQ | PIPE-005 PIPE-006 PIPE-007 DEPLOY-002 PERF-002 PERF-003 | DEC-003 | Yes | NOT_STARTED | TEST-018 | — |
+| PH-03 | MOD-03.01 | Worker | TASK-018 | BIQ | PIPE-005 PIPE-006 PIPE-007 DEPLOY-002 PERF-002 PERF-003 SP-007 SP-008 SP-009 | DEC-003 | Yes | NOT_STARTED | TEST-018 | — |
 | PH-03 | MOD-03.01 | Readiness | TASK-019 | FB | DEPLOY-002 | DEC-003 | Yes | NOT_STARTED | TEST-019 | — |
-| PH-04 | MOD-04.01 | Sources | TASK-020 | BQ | SOURCE-001 SOURCE-002 SOURCE-003 PERF-004 | DEC-006 | Yes | NOT_STARTED | TEST-020 | — |
+| PH-04 | MOD-04.01 | Sources | TASK-020 | BQ | SOURCE-001 SOURCE-002 SOURCE-003 PERF-004 SP-003 | DEC-006 | Yes | NOT_STARTED | TEST-020 | — |
 | PH-04 | MOD-04.01 | Websites | TASK-021 | F | SOURCE-002 SOURCE-003 | DEC-006 | Yes | NOT_STARTED | TEST-021 | — |
-| PH-05 | MOD-05.01 | Preferences | TASK-022 | FBQ | REQ-003 PRIV-001 | DEC-004 | Yes | NOT_STARTED | TEST-022 | — |
+| PH-05 | MOD-05.01 | Preferences | TASK-022 | FBQ | REQ-003 PRIV-001 SP-005 | DEC-004 | Yes | NOT_STARTED | TEST-022 | — |
 | PH-05 | MOD-05.02 | Extraction | TASK-023 | FBQ | PRIV-001 PERF-003 PERF-005 | DEC-007 | Yes | NOT_STARTED | TEST-023 | — |
 | PH-05 | MOD-05.03 | Preview | TASK-024 | FBQ | PRIV-001 | DEC-004 | Yes | NOT_STARTED | TEST-024 | — |
-| PH-06 | MOD-06.01 | Settings | TASK-025 | FBQ | KEY-001 KEY-005 LLM-001 LLM-004 | DEC-008 | Yes | NOT_STARTED | TEST-025 | — |
-| PH-06 | MOD-06.01 | Admission | TASK-026 | BIQ | KEY-002 KEY-003 KEY-004 KEY-006 PERF-004 | DEC-011 | Yes | NOT_STARTED | TEST-026 | — |
-| PH-07 | MOD-07.01 | Generation | TASK-027 | BIQ | LLM-002 LLM-003 LLM-004 QUERY-001 QUERY-002 PERF-002 | DEC-004 | Yes | NOT_STARTED | TEST-027 | — |
+| PH-06 | MOD-06.01 | Settings | TASK-025 | FBQ | KEY-001 KEY-005 LLM-001 LLM-004 SP-001 SP-002 SP-003 SP-011 | DEC-008 | Yes | NOT_STARTED | TEST-025 | — |
+| PH-06 | MOD-06.01 | Admission | TASK-026 | BIQ | KEY-002 KEY-003 KEY-004 KEY-006 PERF-004 SP-004 SP-006 SP-007 SP-008 | DEC-011 | Yes | NOT_STARTED | TEST-026 | — |
+| PH-07 | MOD-07.01 | Generation | TASK-027 | BIQ | LLM-002 LLM-003 LLM-004 QUERY-001 QUERY-002 PERF-002 SP-005 | DEC-004 | Yes | NOT_STARTED | TEST-027 | — |
 | PH-07 | MOD-07.01 | Draft | TASK-028 | FBQ | QUERY-003 PIPE-002 | DEC-006 | Yes | NOT_STARTED | TEST-028 | — |
-| PH-08 | MOD-08.01 | Search | TASK-029 | BIQ | SEARCH-001 SEARCH-002 PERF-002 PERF-004 | DEC-009 | Yes | NOT_STARTED | TEST-029 | — |
+| PH-08 | MOD-08.01 | Search | TASK-029 | BIQ | SEARCH-001 SEARCH-002 PERF-002 PERF-004 SP-001 SP-003 SP-004 SP-005 SP-006 SP-007 SP-009 SP-011 SP-012 | DEC-009 | Yes | NOT_STARTED | TEST-029 | — |
 | PH-08 | MOD-08.01 | Scan UI | TASK-030 | FB | SEARCH-002 | DEC-009 | Yes | NOT_STARTED | TEST-030 | — |
-| PH-09 | MOD-09.01 | Identity | TASK-031 | BQ | REQ-004 SOURCE-003 PERF-004 PERF-005 | DEC-002 | Yes | NOT_STARTED | TEST-031 | — |
+| PH-09 | MOD-09.01 | Identity | TASK-031 | BQ | REQ-004 SOURCE-003 PERF-004 PERF-005 SP-010 | DEC-002 | Yes | NOT_STARTED | TEST-031 | — |
 | PH-09 | MOD-09.01 | Results | TASK-032 | FBI | REQ-004 SOURCE-003 | DEC-006 | Yes | NOT_STARTED | TEST-032 | — |
-| PH-10 | MOD-10.01 | Workbook | TASK-033 | BIQ | EXPORT-001 PERF-003 PERF-005 | DEC-013 | Yes | NOT_STARTED | TEST-033 | — |
+| PH-10 | MOD-10.01 | Workbook | TASK-033 | BIQ | EXPORT-001 PERF-003 PERF-005 SP-010 | DEC-013 | Yes | NOT_STARTED | TEST-033 | — |
 | PH-10 | MOD-10.01 | Publication | TASK-034 | FBIQ | EXPORT-001 DEPLOY-003 | DEC-013 | Yes | NOT_STARTED | TEST-034 | — |
-| PH-11 | MOD-11.01 | Delivery | TASK-035 | FBIQ | EMAIL-001 PERF-005 | DEC-005 | Yes | NOT_STARTED | TEST-035 | — |
-| PH-12 | MOD-12.01 | Submission | TASK-036 | FBQ | PIPE-001 PIPE-002 SOURCE-001 LLM-001 | DEC-006 | Yes | NOT_STARTED | TEST-036 | — |
-| PH-12 | MOD-12.01 | Runner | TASK-037 | BIQ | PIPE-003 PIPE-004 PIPE-005 PIPE-006 PIPE-007 PIPE-008 LLM-003 PERF-002 PERF-003 | DEC-009 | Yes | NOT_STARTED | TEST-037 | — |
+| PH-11 | MOD-11.01 | Delivery | TASK-035 | FBIQ | EMAIL-001 PERF-005 SP-010 | DEC-005 | Yes | NOT_STARTED | TEST-035 | — |
+| PH-12 | MOD-12.01 | Submission | TASK-036 | FBQ | PIPE-001 PIPE-002 SOURCE-001 LLM-001 SP-005 | DEC-006 | Yes | NOT_STARTED | TEST-036 | — |
+| PH-12 | MOD-12.01 | Runner | TASK-037 | BIQ | PIPE-003 PIPE-004 PIPE-005 PIPE-006 PIPE-007 PIPE-008 LLM-003 PERF-002 PERF-003 SP-006 SP-007 SP-008 SP-009 | DEC-009 | Yes | NOT_STARTED | TEST-037 | — |
 | PH-12 | MOD-12.01 | Controls | TASK-038 | FBQ | PIPE-003 PIPE-004 SEARCH-001 | DEC-009 | Yes | NOT_STARTED | TEST-038 | — |
 | PH-13 | MOD-13.01 | History | TASK-039 | FBQ | REQ-005 PERF-004 PERF-006 | DEC-002 | Yes | NOT_STARTED | TEST-039 | — |
-| PH-13 | MOD-13.02 | Dashboard | TASK-040 | FBQ | REQ-005 PERF-006 | DEC-001 | Yes | NOT_STARTED | TEST-040 | — |
-| PH-14 | MOD-14.01 | Schedule | TASK-041 | FBIQ | SCHED-001 DEPLOY-002 | DEC-003 | Yes | NOT_STARTED | TEST-041 | — |
-| PH-15 | MOD-15.01 | Hardening | TASK-042 | FBIQ | SEC-001 SEC-002 SEC-003 LLM-004 | DEC-007 | Yes | NOT_STARTED | TEST-042 | — |
-| PH-15 | MOD-15.02 | Recovery | TASK-043 | BIQ | OPS-001 PERF-007 | DEC-010 | Yes | NOT_STARTED | TEST-043 | — |
-| PH-16 | MOD-16.01 | Journeys | TASK-044 | FBIQ | REQ-006 PERF-007 | DEC-001 | Yes | NOT_STARTED | TEST-044 | — |
+| PH-13 | MOD-13.02 | Dashboard | TASK-040 | FBQ | REQ-005 PERF-006 SP-011 SP-012 | DEC-001 | Yes | NOT_STARTED | TEST-040 | — |
+| PH-14 | MOD-14.01 | Schedule | TASK-041 | FBIQ | SCHED-001 DEPLOY-002 SP-008 | DEC-003 | Yes | NOT_STARTED | TEST-041 | — |
+| PH-15 | MOD-15.01 | Hardening | TASK-042 | FBIQ | SEC-001 SEC-002 SEC-003 LLM-004 SP-002 SP-012 | DEC-007 | Yes | NOT_STARTED | TEST-042 | — |
+| PH-15 | MOD-15.02 | Recovery | TASK-043 | BIQ | OPS-001 PERF-007 SP-012 | DEC-010 | Yes | NOT_STARTED | TEST-043 | — |
+| PH-16 | MOD-16.01 | Journeys | TASK-044 | FBIQ | REQ-006 PERF-007 SP-010 | DEC-001 | Yes | NOT_STARTED | TEST-044 | — |
 | PH-17 | MOD-17.01 | Containers | TASK-045 | FBIQH | DEPLOY-001 DEPLOY-003 | DEC-013 | Yes | NOT_STARTED | TEST-045 | — |
-| PH-17 | MOD-17.02 | Operations | TASK-046 | FBIQH | DEPLOY-001 DEPLOY-002 DEPLOY-003 SOURCE-003 OPS-001 PERF-001 PERF-007 | DEC-012 | Yes | NOT_STARTED | TEST-046 | — |
+| PH-17 | MOD-17.02 | Operations | TASK-046 | FBIQH | DEPLOY-001 DEPLOY-002 DEPLOY-003 SOURCE-003 OPS-001 PERF-001 PERF-007 SP-012 | DEC-012 | Yes | NOT_STARTED | TEST-046 | — |
 
 ## 5. Requirement traceability
 
-[Acceptance register](../requirements.md) → [BR and DEC](decision.md) → tasks and tests above → evidence below. Revision v3.5. All MVP requirements retain future checks. Phase 00 passes only planning obligations.
+[Acceptance register](../requirements.md) → [BR and DEC](decision.md) → tasks and tests above → evidence below. Revision v3.5 + REV-005. All MVP requirements retain future checks. Phase 00 passes only planning obligations.
 
 | ID | Deferred scope | Status |
 |---|---|---|
@@ -128,9 +128,28 @@ Join TASK and TEST to the [registry](../development_plan.md) for objective, laye
 | FUT-006 | Pinned and suppressed queries • 7,8,12,13 | DEFERRED |
 | FUT-007 | Editable DB search/output defaults • 2,5,8,10,12 | DEFERRED |
 
+### REV-005 crosswalk
+
+See [review](../rev-005-review.md) and [module responsibilities](../development_plan.md). PH-00 revalidated TASK-002–006. No execution authority follows. MOD-08.01 is Multi-Search Provider Integration and Execution. TASK-029.1–7 remain within the counted parent, all NOT_STARTED. Preserve the original TEST-029 four capped Google probes and all existing test IDs. Broaden scope because one mandatory provider no longer meets the approved requirement.
+
+| ID | Phases | Implementation tasks | Acceptance cases | Execution |
+|---|---|---|---|---|
+| SP-001 | 6,8 | TASK-025, TASK-029 | TEST-068, TEST-069, TEST-074, TEST-075 | NOT_RUN |
+| SP-002 | 2,6,15 | TASK-016, TASK-025, TASK-042 | TEST-070, TEST-071, TEST-072, TEST-113 | NOT_RUN |
+| SP-003 | 4,6,8 | TASK-020, TASK-025, TASK-029 | TEST-073 | NOT_RUN |
+| SP-004 | 2,6,8 | TASK-016, TASK-026, TASK-029 | TEST-077, TEST-089, TEST-090, TEST-091, TEST-096, TEST-097, TEST-118 | NOT_RUN |
+| SP-005 | 5,7,8,12 | TASK-022, TASK-027, TASK-029, TASK-036 | TEST-099, TEST-100, TEST-109 | NOT_RUN |
+| SP-006 | 6,8,12 | TASK-026, TASK-029, TASK-037 | TEST-076, TEST-078, TEST-079, TEST-080, TEST-115 | NOT_RUN |
+| SP-007 | 2,3,6,8,12 | TASK-016, TASK-018, TASK-026, TASK-029, TASK-037 | TEST-088, TEST-092, TEST-093, TEST-094, TEST-095, TEST-098 | NOT_RUN |
+| SP-008 | 3,6,12,14 | TASK-018, TASK-026, TASK-037, TASK-041 | TEST-081, TEST-082, TEST-083, TEST-084, TEST-085, TEST-086, TEST-087 | NOT_RUN |
+| SP-009 | 2,3,8,12 | TASK-016, TASK-018, TASK-029, TASK-037 | TEST-102, TEST-103, TEST-104, TEST-105, TEST-106, TEST-107 | NOT_RUN |
+| SP-010 | 9,10,11,16 | TASK-031, TASK-033, TASK-035, TASK-044 | TEST-101, TEST-108, TEST-119 | NOT_RUN |
+| SP-011 | 1,6,8,13 | TASK-014, TASK-025, TASK-029, TASK-040 | TEST-110 | NOT_RUN |
+| SP-012 | 1,8,13,15,17 | TASK-009, TASK-029, TASK-040, TASK-042, TASK-043, TASK-046 | TEST-111, TEST-112, TEST-114, TEST-116, TEST-117 | NOT_RUN |
+
 ## 6. Verification and quality gates
 
-SESSION-001 • Windows, local planning paths in handoff. Manual reviews have no process exit code. GATE-001 requires all six planning checks.
+Historical evidence only for the prior baseline where superseded. SESSION-001 • Windows, local planning paths in handoff. Manual reviews have no process exit code. GATE-001 requires all six planning checks.
 
 | ID | Check and evidence | Outcome |
 |---|---|---|
@@ -206,6 +225,20 @@ Active revision 1/1 verified. Acceptance 3/3 on the installed correction. See SE
 | TEST-066 | Edits, missing approvals, failed checks and reader isolation | PASS | Installed regression suite and separate live denial |
 | TEST-067 | Live activation | PASS | Four trusted events on unchanged repeat after missing Explorer event |
 
+### REV-005 installation and verification
+
+SESSION-013 • GATE-001 PASSED on installed documentation. Prior TEST-001 inventory retained. TEST-002–006 moved from NEEDS_REVISION through restored planning deliverables and revalidation to VERIFIED.
+
+| Check | Revalidation | Result |
+|---|---|---|
+| TEST-002 | Both master copies match. 2,880 nonblank content lines agree with modular order after navigation and separate Git instructions. All 18 phases, 25 modules, 75 active and seven deferred requirements accounted for. | PASS |
+| TEST-003 | Traced intent, typed credentials, atomic admission, duplicate observations, wait, crash, cancellation and independent delivery against §15.3 and HLD/LLD. | PASS |
+| TEST-004 | Compared §33 with resource, amplification, contention and outage workloads, threat controls, fail-closed cost limits and negative cases. | PASS planning |
+| TEST-005 | Eight dated research rows, unverified account restrictions, no search secrets in template, unchanged 300 ceiling and bounded validation plan. Original Google examples preserved. | PASS feasibility record |
+| TEST-006 | 44 protected targets matched patch replay. Local links, table shape, 46 task/test pairs, 12 SP mappings, decision states, next action and Git authority reconciled. | PASS continuity |
+
+Phase 00 uses documentation acceptance per [exit rules](../development_plan.md). The [Stage 2 activation checkpoint](../agentic/stage2.md) pins SESSION-011 and TASK-050. Its failure stays open as BLK-008 outside GATE-001. No workflow promotion. Prior GATE-019, GATE-020 and GATE-022 receipts are historical and do not validate REV-005. No new application tests executed. TEST-068–119 NOT_RUN.
+
 ## 7. Blockers, defects and technical debt
 
 | ID | Priority | Impact | Evidence and next action | State |
@@ -216,6 +249,8 @@ Active revision 1/1 verified. Acceptance 3/3 on the installed correction. See SE
 | BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
 | BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 | BLK-006 | High | TASK-050 | Owner applied both patches. Reviewed hook blob 869d422 and live verification confirmed. | Resolved SESSION-011 |
+| BLK-007 | High | TASK-002–006 | Owner installed the protected delta. Reverse check and all 44 file comparisons passed. | Resolved SESSION-013 |
+| BLK-008 | High | Governance | Prior validator rejects approved baseline changes. Preserve it and seek DEC-027 disposition. | Open |
 
 No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
@@ -229,9 +264,11 @@ REV-003 • SESSION-007 • DEC-021, GOV-005, TASK-049. Owner approved Stage 3 s
 
 REV-004 • SESSION-009 • DEC-023, GOV-005. Avoid irrelevant Stop diagnostics on read-only turns. Keep implementation approvals, mandatory evidence and retry accounting. No product contract, DB, API or performance target change. Rollback before activation means retaining the current hooks.
 
+REV-005 • 2026-12-16 • SESSION-012 • DEC-024–026. Owner approved database-backed, capability-aware search across eight presets in the MVP. Changes apply to PH-00 through PH-17 within existing modules. No product implementation. Preserve staged workflow controls, unrelated deferred features and prior decisions. Reversible protected patch and Git baseline dd86e92. See DEC-027 for the separate proposal.
+
 ## 9. Upcoming work
 
-Await owner review of the Stage 2 checkpoint. Keep Stage 3 separate. Product work remains closed.
+Stop for owner review. Discuss DEC-027 and Git publication scope separately. Only with fresh approval in a new chat, PH-01 MOD-01.01 begins at TASK-007 / TEST-007. Resolve BLK-002–004 before their respective checks. See the [starter](../rev-005-review.md).
 
 ## 10. Progress changelog
 
@@ -300,3 +337,9 @@ Windows, Node 24.14.1, Git 2.56.1, Codex CLI 0.177.3. Installed node --test test
 One meaningful workflow checkpoint planned for eight paths. Three Stage 2 checkpoints before this revision. Owner account, identity, branch and remote tip 5e9eb9b confirmed before staging. Final commit count and push comparison in the GIT-008 report. No changes to main, Stage 3, originals or project trust.
 
 node scripts/verify-workflow.mjs exited 0 on the synchronized working tree. Checked 11 frozen inputs, 43 original documents, 33/33 tests and stored comparison results of 16/16 in each arm.
+
+2026-12-16 • SESSION-012 follows SESSION-011. Reconciled dd86e92 against GitHub. Reopened TASK-002–006 and GATE-001 under approved REV-005. All five remain NEEDS_REVISION pending installation and revalidation. No change to TASK-001 or workflow history. Prepared 44 protected document changes and updated 11 project documents. Two independent readers passed the corrected scoped review. See [evidence and continuation](../rev-005-review.md).
+
+Windows PowerShell. Initial node scripts/verify-workflow.mjs exit 0 (33/33 workflow tests). After planning changes exit 1, Frozen contract changed. git apply --check REV-005-specification.patch exit 0, 44 file deltas replayed against originals in memory. Both masters match, 18 phases, 25 modules, 46 task rows, 75 active requirements, seven deferred and 52 new test cases. No npm verification package, live provider checks or CI. One potential documentation checkpoint after approval and verification, actual zero commits, no push. DEC-022 covers workflow only. No identity or branch changes.
+
+2026-12-16 • SESSION-013 follows SESSION-012. Owner applied REV-005. BLK-007 resolved, GATE-001 PASSED for planning only, 6/46. NO_MATERIAL_DECISION_CHANGE. Windows PowerShell, git apply --reverse --check REV-005-specification.patch exit 0, matching Get-FileHash pairs, installed file readback and TEST-002–006 above. git diff --check exit 0. node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exit 0, 33/33. node scripts/verify-workflow.mjs exit 1, Frozen contract changed, BLK-008 open. No npm verification scripts, application execution or CI. Origin and existing identity verified, remote branch dd86e92 equals HEAD. Zero staged, zero commits, no push. Documentation publication needs separate branch and scope approval. No PH-01 authority.

@@ -8,7 +8,7 @@ Design only • §§7–10,27–33 • [decisions](tracking/decision.md) • [ca
 flowchart LR
  Owner[Single owner] -->|Profile, optional resume, approval| J[Job Finder]
  J -->|Consented vocabulary only| L[Approved LLM destinations]
- J -->|Validated queries and locale| S[Serper]
+ J -->|Validated queries and locale| S[Eligible search connections]
  S -->|Untrusted titles, links, snippets| J
  J -->|Verified attachment and confirmed address| R[Resend]
  J -->|Private history and workbook| Owner
@@ -37,6 +37,25 @@ flowchart TD
 ```
 
 DEC-001–009 and DEC-011–013. One TypeScript modular monolith, separate HTTP and worker processes sharing services. PostgreSQL owns settings, versions, credentials, snapshots, history, active slot, attempts, leases, delivery and schedule. Redis transports repeatable jobs and non-secret invalidation. Browser refreshes committed projections. Filesystem or PostgreSQL owns verified bytes. See [critical sequences](lld.md).
+
+## REV-005 search boundary
+
+Read [§15.3 Search Providers](../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) and DEC-024. Settings commits configuration and evidence to PostgreSQL. Worker admission reads live policy for each action and reuses existing credential, quota, dispatch and recovery services. The application composition root binds typed adapters. No provider imports in the orchestrator.
+
+```mermaid
+flowchart LR
+ P[Preferences + source snapshot] --> I[Immutable intent and logical operation]
+ I --> R[Capability and priority router]
+ R --> D[(PostgreSQL admission and shared quotas)]
+ D -->|Fenced reservation| T[Single HTTP action]
+ T -->|Normalized batch| V[Registry and URL validation]
+ V --> H[(History and checkpoint)]
+ H --> X[Verified workbook] --> M[Independent Resend delivery]
+ T -->|Temporary failure or pending job| Q[Durable delayed wake]
+ Q --> R
+```
+
+Freeze approved scope, strategy, generated text, limits and output. Live safety, verification, credential revocation and priority govern subsequent attempts. Provider replacements restart at their own initial position unless continuity is proven. Preserve coverage provenance. Redis is advisory for cache invalidation. Keep API, worker, maintenance and delivery capacity independent. Share concurrency and billing constraints across replicas. Optional isolated SearXNG is never required for startup.
 
 ## Planned workspace
 

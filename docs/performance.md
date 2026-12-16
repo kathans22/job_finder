@@ -40,3 +40,9 @@ Measure perf_hooks delay resolution and utilization, API p95/p99 ≤20/100 ms an
 | ID | Scenario | Env/fixture | Baseline | Candidate | p50/p95/p99 | Throughput | CPU/RSS/DB/Redis | Assertions | Result | Evidence | Next |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | PERF-003 | Foundation | LOCAL | — | — | — | — | — | Startup, delay | NOT_RUN | No code | TEST-009 |
+
+## REV-005 provider experiments
+
+[§15.3 Search Providers](../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) §§15.3.5–8 extend the baselines. Page estimates above assume one synchronous action per page before amplification. Compare identical frozen plans at allowed concurrency 1/3/5/10 with one, several and all routes disabled, shared-account contention, cold and warm pools, delayed polls, slow primaries, fallback overlap and a Redis interruption. Hold HTTP cap 300 and resource limits fixed. Test two workers against one shared permit. Run simultaneous API edits and independent maintenance and delivery.
+
+Record p50/p95/p99 request, operation, queue, run, reservation, lock, failover and recovery times, event-loop delay, memory, CPU, socket reuse, permitted cache hits, query plans, worker saturation and delayed queue depth. Report valid and distinct URLs per HTTP attempt, duplicates per observation, HTTP actions per completed operation and unknowns per dispatch. Break out tokens, credits, records and confirmed, estimated and uncertain costs in native units. Use existing §33 thresholds, no cap overshoot, stale dispatch or lost observation. Profile optional SearXNG separately with bounded CPU and RAM. No assumed minimum or benchmark result. Keep live evidence separately authorized and labeled.

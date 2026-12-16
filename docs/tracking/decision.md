@@ -29,6 +29,10 @@
 | DEC-021 | Controlled parallel writers and learning | ACCEPTED | Owner Stage 3 approval, PDF §9 | GOV-005 | — | TEST-058–064 |
 | DEC-022 | Project trust and workflow Git operations | ACCEPTED | Owner confirmation SESSION-008 | GIT-002 | — | TEST-055 |
 | DEC-023 | Turn-specific Stop diagnostics | ACCEPTED | Owner approval SESSION-009 | GOV-005 | — | TEST-065–067 |
+| DEC-024 | Capability-aware search routing | ACCEPTED | Owner REV-005 §§1–19 | SP-001 | MOD-08.01 | TEST-068–109 |
+| DEC-025 | Shared typed ownership and accounting | ACCEPTED | Owner REV-005 §§6–8,14,18 | SP-007 | MOD-02.01 | TEST-088–098 |
+| DEC-026 | Provider management and qualification | ACCEPTED | Owner REV-005 §§4–5,19–22 | SP-011 | MOD-06.01 | TEST-110–119 |
+| DEC-027 | Future workflow baseline | PROPOSED | SESSION-012 source comparison | GOV-005 | MOD-01.02 | TEST-013 |
 
 ## 2. Decision records
 
@@ -166,6 +170,22 @@ At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md
 
 2026-12-13 • SESSION-009. Owner approved suppressing verification noise for conversation, questions, PR text and planning while preserving implementation safeguards. REV-004 changes diagnostic applicability only. Classify by observed activity and task binding. Avoid inspecting prompts or assistant wording. A quiet return cannot authorize work, count as a passing check or consume a repair. Keep untrusted approvals, missing evidence and failed checks visible. Keep previous hooks until a reviewed change can be installed and verified.
 
+### DEC-024 • Search is a routed MVP operation
+
+2026-12-16 • SESSION-012 • REV-005. The owner explicitly approved the multi-search revision for documentation only. The prior plan selected Serper initially and deferred alternatives. That risked quota lockout, outages and dependence on one query grammar. Keep Serper as an optional preset alongside seven peers. Select by capability and live eligibility before priority. Keep immutable intent, Google projections, independent native streams, a single operation budget, provenance and final local validation. Decline blind broadcast and implicit relaxation. Keep all eight in scope, disabled until verified. Reconsider on incompatible terms, changing APIs or lost mandatory semantics. Any deferral requires an owner decision.
+
+### DEC-025 • Shared substrate with fenced spending
+
+REV-005 extends DEC-002, DEC-008 and DEC-009. Reuse the pool, encrypted keys, scoped windows, fenced ledger and durable dispatch. Distinct category owners and immutable credential versions prevent leakage. Avoid duplicate schedulers, independent retry counters, loose polymorphic references and mixed-unit balances. The search HTTP ceiling remains 300 across routes. Unknown outcomes remain charged conservatively, including cleanup. Contention and delayed reconciliation can reduce throughput. Measure before scaling. No paid fallback or credit purchases.
+
+### DEC-026 • Database configuration and evidence
+
+REV-005 extends DEC-005 and keeps DEC-011 for LLMs. Reject per-provider runtime environment defaults, arbitrary proxy settings and automatic tests on add. Versioned protected Settings plus infrastructure ceilings constrain live routing. PH-06 manages configuration, PH-08 qualifies one adapter at a time. Standard Brave storage terms and SerpApi URL credential risk require resolution before use. No account or adapter has been verified. Recheck every contract and plan change. Only separately approved legacy import may encrypt legitimate Serper credentials into a disabled connection. Roll back by disabling affected modes and fencing work while retaining audit and uncertain use. Never revive an environment fallback. For document rollback preserve the versioned patch and prior local hashes, inspect drift and restore only with owner review.
+
+### DEC-027 • Prior snapshot verification
+
+PROPOSED only. The Stage 2 verifier pins earlier task receipts, file scope, Stage 1 hashes and local-only originals. Preserve those historical gates at dd86e92. Consider a separately authorized successor evidence manifest and evaluator for the new approved documentation baseline. Do not modify existing validators, hooks or acceptance fixtures to get a pass. No additional Git authority inferred.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -178,6 +198,10 @@ At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md
 | BR-006 | EXPORT-001 | DEC-013 | 17 | Verified durable workbook before download or mail. | ACCEPTED |
 | BR-007 | EMAIL-001 | DEC-005 | 18 | Confirm recipient on every change, no blind resend. | ACCEPTED |
 | BR-008 | SCHED-001 | DEC-009 | 19 | One occurrence and one active owner slot. | ACCEPTED |
+| BR-009 | SP-005 | DEC-024 | 15.3.3 | Never silently weaken mandatory source scope. | ACCEPTED |
+| BR-010 | SP-004 | DEC-025 | 15.3.4 | No dispatch if free entitlement, upper cost or no-overage protection is uncertain. | ACCEPTED |
+| BR-011 | SP-008 | DEC-024 | 15.3.6 | Exhaust eligible alternatives within budget before bounded waiting. | ACCEPTED |
+| BR-012 | SP-011 | DEC-026 | 15.3.8 | Confirmed tests remain separate from discovery and delivery. | ACCEPTED |
 
 ## 4. Pending decisions
 
@@ -188,6 +212,7 @@ At entry to TASK-049 use [ownership and contract review](../agentic/ownership.md
 | DEC-015 | Verification sequencing | Module 1.1 gate | PROPOSED |
 | DEC-016 | Discovery timestamp | Module 2.1 schema | PROPOSED |
 | DEC-017 | Validation fixtures | Module 7.1 validation | PROPOSED |
+| DEC-027 | Separate workflow verification baseline | Before promoting revised automation | PROPOSED |
 
 ## 5. Superseded, rejected or deprecated decisions and revision history
 
@@ -214,3 +239,7 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-13 • SESSION-010 • NO_MATERIAL_DECISION_CHANGE. Owner installation and verification fall under DEC-022 and DEC-023. No permission to bypass project protections.
 
 2026-12-13 • SESSION-011 • NO_MATERIAL_DECISION_CHANGE. Verified the owner-installed correction under DEC-023. DEC-022 still limits publication to approved workflow branches.
+
+2026-12-16 • SESSION-012 • REV-005 owner-approved documentation scope. DEC-024–026 accepted within this revision. DEC-027 remains proposed. DEC-014, DEC-019 and DEC-022 unchanged. No application approval.
+
+2026-12-16 • SESSION-013 • NO_MATERIAL_DECISION_CHANGE. Owner installation of REV-005 verified against all 44 protected targets. DEC-024–026 stand. The historical Stage 2 activation check rejects the revised baseline. DEC-027 remains PROPOSED and no evaluator change, product publication or PH-01 approval follows. DEC-014 and DEC-022 unchanged.

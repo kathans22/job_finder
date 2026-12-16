@@ -16,6 +16,8 @@
 - Load actual sections on demand. Never substitute filenames, prior context or summaries.
 - Report missing references and conflicts. Stop affected work and use §21.4–6. Part L stays deferred.
 
+- REV-005 requires MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md §15.3 in every phase starter and applicable module preflight. Load its dependencies before execution. No implied live approval.
+
 ## Before every prompt
 
 - Read docs/tracking/session_handoff.md, progress.md and decision.md in that folder.
