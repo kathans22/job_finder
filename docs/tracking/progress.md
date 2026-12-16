@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-013 • 2026-12-16 • REV-005 • PH-00. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/agentic-stage-2 from 28eac6a. HEAD dd86e92. Stage 3 pilot separately at 8ed55a2.
+Job Finder • v3.5 plus Git addendum • SESSION-014 • 2026-12-17 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch docs/search-providers from dd86e92. Preceding HEAD 4e6195a. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -237,7 +237,21 @@ SESSION-013 • GATE-001 PASSED on installed documentation. Prior TEST-001 inven
 | TEST-005 | Eight dated research rows, unverified account restrictions, no search secrets in template, unchanged 300 ceiling and bounded validation plan. Original Google examples preserved. | PASS feasibility record |
 | TEST-006 | 44 protected targets matched patch replay. Local links, table shape, 46 task/test pairs, 12 SP mappings, decision states, next action and Git authority reconciled. | PASS continuity |
 
-Phase 00 uses documentation acceptance per [exit rules](../development_plan.md). The [Stage 2 activation checkpoint](../agentic/stage2.md) pins SESSION-011 and TASK-050. Its failure stays open as BLK-008 outside GATE-001. No workflow promotion. Prior GATE-019, GATE-020 and GATE-022 receipts are historical and do not validate REV-005. No new application tests executed. TEST-068–119 NOT_RUN.
+Phase 00 uses documentation acceptance per [exit rules](../development_plan.md). The [Stage 2 activation checkpoint](../agentic/stage2.md) pins SESSION-011 and TASK-050. Its original failure is recorded under BLK-008 outside GATE-001. No workflow promotion. Prior GATE-019, GATE-020 and GATE-022 receipts are historical and do not validate REV-005. No new application tests executed. TEST-068–119 NOT_RUN.
+
+### REV-006 separate workflow release
+
+[Release procedure](../agentic/rev-006.md) • main writer only • two Git checkpoints • no product progress change.
+
+| Task | Status | Gate | Result |
+|---|---|---|---|
+| TASK-051 | VERIFIED | GATE-023 | PASSED |
+
+| Case | Assertion | Result |
+|---|---|---|
+| TEST-120 | Mandatory local originals and optional patch integrity | PASS |
+| TEST-121 | Path, ownership, approved Git lineage, index and mode checks | PASS |
+| TEST-122 | Frozen product rows, history, decisions and handoff consistency | PASS |
 
 ## 7. Blockers, defects and technical debt
 
@@ -250,7 +264,7 @@ Phase 00 uses documentation acceptance per [exit rules](../development_plan.md).
 | BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 | BLK-006 | High | TASK-050 | Owner applied both patches. Reviewed hook blob 869d422 and live verification confirmed. | Resolved SESSION-011 |
 | BLK-007 | High | TASK-002–006 | Owner installed the protected delta. Reverse check and all 44 file comparisons passed. | Resolved SESSION-013 |
-| BLK-008 | High | Governance | Prior validator rejects approved baseline changes. Preserve it and seek DEC-027 disposition. | Open |
+| BLK-008 | High | Governance | DEC-027 approved. Successor passed staged checks. SESSION-011 activation remains historical. | Resolved SESSION-014 |
 
 No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
@@ -266,9 +280,11 @@ REV-004 • SESSION-009 • DEC-023, GOV-005. Avoid irrelevant Stop diagnostics 
 
 REV-005 • 2026-12-16 • SESSION-012 • DEC-024–026. Owner approved database-backed, capability-aware search across eight presets in the MVP. Changes apply to PH-00 through PH-17 within existing modules. No product implementation. Preserve staged workflow controls, unrelated deferred features and prior decisions. Reversible protected patch and Git baseline dd86e92. See DEC-027 for the separate proposal.
 
+REV-006 • 2026-12-17 • SESSION-014. DEC-027 and DEC-028 approved. Successor verification for the revised baseline, TASK-051 only. Previous gate evidence stays at its original revision. No change to 46 product tasks or TEST-068–119.
+
 ## 9. Upcoming work
 
-Stop for owner review. Discuss DEC-027 and Git publication scope separately. Only with fresh approval in a new chat, PH-01 MOD-01.01 begins at TASK-007 / TEST-007. Resolve BLK-002–004 before their respective checks. See the [starter](../rev-005-review.md).
+Finish authorized publication and stop for owner review. Only with fresh approval in a new chat, PH-01 MOD-01.01 begins at TASK-007 / TEST-007. Resolve BLK-002–004 before their respective checks. See the [starter](../rev-005-review.md).
 
 ## 10. Progress changelog
 
@@ -343,3 +359,7 @@ node scripts/verify-workflow.mjs exited 0 on the synchronized working tree. Chec
 Windows PowerShell. Initial node scripts/verify-workflow.mjs exit 0 (33/33 workflow tests). After planning changes exit 1, Frozen contract changed. git apply --check REV-005-specification.patch exit 0, 44 file deltas replayed against originals in memory. Both masters match, 18 phases, 25 modules, 46 task rows, 75 active requirements, seven deferred and 52 new test cases. No npm verification package, live provider checks or CI. One potential documentation checkpoint after approval and verification, actual zero commits, no push. DEC-022 covers workflow only. No identity or branch changes.
 
 2026-12-16 • SESSION-013 follows SESSION-012. Owner applied REV-005. BLK-007 resolved, GATE-001 PASSED for planning only, 6/46. NO_MATERIAL_DECISION_CHANGE. Windows PowerShell, git apply --reverse --check REV-005-specification.patch exit 0, matching Get-FileHash pairs, installed file readback and TEST-002–006 above. git diff --check exit 0. node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exit 0, 33/33. node scripts/verify-workflow.mjs exit 1, Frozen contract changed, BLK-008 open. No npm verification scripts, application execution or CI. Origin and existing identity verified, remote branch dd86e92 equals HEAD. Zero staged, zero commits, no push. Documentation publication needs separate branch and scope approval. No PH-01 authority.
+
+2026-12-17 • SESSION-014 follows SESSION-013. Owner created docs/search-providers at dd86e92. TASK-051 IMPLEMENTED. Checkpoint 4e6195a froze 13 planning files, policy and regression cases. Plan two meaningful commits, then one push. Phase 00 discovery stays 6/6. Earlier two bootstrap commits and one revision documentation checkpoint are below the advisory 150–200 range because work is documentation only. Separate governance work excluded from PH-00 totals. No application or CI run.
+
+SESSION-014 • TASK-051 VERIFIED, GATE-023 PASSED for staged verification. Two independent readers cleared the release and security corrections in one review round. node --test tests/revision.test.mjs exit 0 (3/3). node scripts/verify-revision.mjs --staged exit 0 (36/36 including 33 historic regression cases, 44 source hashes, 55 tracked files, stored comparison 16/16 per group). No fresh model trials. git diff --cached --check exit 0, explicit scope and secret pattern review passed. Publication and clean committed-tree recheck follow this evidence checkpoint. GIT-008 report owns exact final hash, remote result and CI status.

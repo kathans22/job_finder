@@ -32,7 +32,8 @@
 | DEC-024 | Capability-aware search routing | ACCEPTED | Owner REV-005 §§1–19 | SP-001 | MOD-08.01 | TEST-068–109 |
 | DEC-025 | Shared typed ownership and accounting | ACCEPTED | Owner REV-005 §§6–8,14,18 | SP-007 | MOD-02.01 | TEST-088–098 |
 | DEC-026 | Provider management and qualification | ACCEPTED | Owner REV-005 §§4–5,19–22 | SP-011 | MOD-06.01 | TEST-110–119 |
-| DEC-027 | Future workflow baseline | PROPOSED | SESSION-012 source comparison | GOV-005 | MOD-01.02 | TEST-013 |
+| DEC-027 | Future workflow baseline | ACCEPTED | SESSION-014 owner instruction | GOV-005 | — | TEST-120–122 |
+| DEC-028 | Revision publication | ACCEPTED | SESSION-014 owner instruction | GIT-002 | — | TEST-121 |
 
 ## 2. Decision records
 
@@ -184,7 +185,13 @@ REV-005 extends DEC-005 and keeps DEC-011 for LLMs. Reject per-provider runtime 
 
 ### DEC-027 • Prior snapshot verification
 
-PROPOSED only. The Stage 2 verifier pins earlier task receipts, file scope, Stage 1 hashes and local-only originals. Preserve those historical gates at dd86e92. Consider a separately authorized successor evidence manifest and evaluator for the new approved documentation baseline. Do not modify existing validators, hooks or acceptance fixtures to get a pass. No additional Git authority inferred.
+Original proposal, SESSION-012. The Stage 2 verifier pins earlier task receipts, file scope, Stage 1 hashes and local-only originals. Preserve those historical gates at dd86e92. Consider a separately authorized successor evidence manifest and evaluator for the new approved documentation baseline. Do not modify existing validators, hooks or acceptance fixtures to get a pass. No additional Git authority inferred.
+
+2026-12-17 • SESSION-014. The owner requested both pending actions after the explicit DEC-027 and dedicated branch proposal. ACCEPTED as REV-006, TASK-051. A separate [offline checkpoint](../agentic/rev-006.md) retains SESSION-011 and its frozen checks. Updating the old evaluator in place would invalidate earlier evidence. The new checks cost a full local file comparison and require the owner originals. Reconsider if another baseline or portable CI is approved. Preserve old commits and use an approved corrective change for rollback. No workflow role or app promotion.
+
+### DEC-028 • Revision publication
+
+2026-12-17 • SESSION-014. The owner requested Git commit and push with the proposed dedicated branch and created docs/search-providers at dd86e92. Authorize the REV-005 planning and REV-006 baseline checkpoints only on that origin branch with the unchanged approved identity. Keep local master files, guides, PDF and patch files private. No Stage 2 branch publication, main change, merge, force, identity mutation or standing feature authority. Stop on scope, identity or remote drift. Verify the remote tip after a normal push and record it in the owner report.
 
 ## 3. Business rules register
 
@@ -212,7 +219,6 @@ PROPOSED only. The Stage 2 verifier pins earlier task receipts, file scope, Stag
 | DEC-015 | Verification sequencing | Module 1.1 gate | PROPOSED |
 | DEC-016 | Discovery timestamp | Module 2.1 schema | PROPOSED |
 | DEC-017 | Validation fixtures | Module 7.1 validation | PROPOSED |
-| DEC-027 | Separate workflow verification baseline | Before promoting revised automation | PROPOSED |
 
 ## 5. Superseded, rejected or deprecated decisions and revision history
 
@@ -243,3 +249,5 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-16 • SESSION-012 • REV-005 owner-approved documentation scope. DEC-024–026 accepted within this revision. DEC-027 remains proposed. DEC-014, DEC-019 and DEC-022 unchanged. No application approval.
 
 2026-12-16 • SESSION-013 • NO_MATERIAL_DECISION_CHANGE. Owner installation of REV-005 verified against all 44 protected targets. DEC-024–026 stand. The historical Stage 2 activation check rejects the revised baseline. DEC-027 remains PROPOSED and no evaluator change, product publication or PH-01 approval follows. DEC-014 and DEC-022 unchanged.
+
+2026-12-17 • SESSION-014 • DEC-027 and DEC-028 ACCEPTED, REV-006. Owner requested resolution of both pending items and made the dedicated branch. Prior grants and historical activation constraints remain unchanged. No approval for PH-01.
