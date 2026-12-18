@@ -20,7 +20,7 @@
 | DEC-012 | Hosting choice | PROPOSED | §32 options | DEPLOY-001 | MOD-17.02 | TEST-046 |
 | DEC-013 | Artifact storage | ACCEPTED | §§17,32 | EXPORT-001 | MOD-10.01 | TEST-034 |
 | DEC-014 | Git authorization | ACCEPTED | GIT-002 | GIT-001 | — | TEST-006 |
-| DEC-015 | Verification sequencing | PROPOSED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
+| DEC-015 | Verification sequencing | ACCEPTED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
 | DEC-016 | Discovery timestamp | PROPOSED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
 | DEC-017 | Validation fixtures | PROPOSED | §14.1 and Module 7.1 | QUERY-002 | MOD-07.01 | TEST-027 |
 | DEC-018 | Staged coding workflow | ACCEPTED | Owner PDF §§5–11 | GOV-005 | MOD-01.02 | TEST-013 |
@@ -123,6 +123,8 @@ Review GIT-001 with TEST-006 against GIT-002. This authorization does not extend
 
 ### DEC-015 • Verification sequencing
 
+2026-12-18 • SESSION-018 • ACCEPTED. Owner requested resolution after the early verifier recommendation. Main introduces root npm run verify in 1.1 and extends and repeats it in 1.2. Require workspace, type, build, tests, governance regression, offline smoke and isolated Compose integration including ledger replay. Missing evidence fails closed. Docker and free test ports are required. Reject a temporary waiver. Reopen affected gates on failure. Revert sequencing only by approved revision. Original proposal follows.
+
 §23 requires npm run verify for implementation modules but 1.2 creates it. Seek approval for explicit equivalent 1.1 checks and full rerun in 1.2, or approved earlier script placement. Until resolved do not waive verification or move work forward. Reopen affected gate on failure.
 
 Review REQ-001 with TEST-011 against §23 and Modules 1.1–1.2. No implementation authority.
@@ -216,7 +218,7 @@ Original proposal, SESSION-012. The Stage 2 verifier pins earlier task receipts,
 |---|---|---|---|
 | DEC-010 | Retention windows | Retention activation | PROPOSED |
 | DEC-012 | Hosting choice | Host selection | PROPOSED |
-| DEC-015 | Verification sequencing | Module 1.1 gate | PROPOSED |
+| DEC-015 | Verification sequencing | Module 1.1 gate | ACCEPTED |
 | DEC-016 | Discovery timestamp | Module 2.1 schema | PROPOSED |
 | DEC-017 | Validation fixtures | Module 7.1 validation | PROPOSED |
 
@@ -251,3 +253,15 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-16 • SESSION-013 • NO_MATERIAL_DECISION_CHANGE. Owner installation of REV-005 verified against all 44 protected targets. DEC-024–026 stand. The historical Stage 2 activation check rejects the revised baseline. DEC-027 remains PROPOSED and no evaluator change, product publication or PH-01 approval follows. DEC-014 and DEC-022 unchanged.
 
 2026-12-17 • SESSION-014 • DEC-027 and DEC-028 ACCEPTED, REV-006. Owner requested resolution of both pending items and made the dedicated branch. Prior grants and historical activation constraints remain unchanged. No approval for PH-01.
+
+2026-12-18 • SESSION-015 • NO_MATERIAL_DECISION_CHANGE. DEC-015 remains PROPOSED. Recommend placing the root verify entry point in MOD-01.01 to satisfy §23, then extending and rerunning in MOD-01.02. No approval inferred. DEC-027 and DEC-028 stand.
+
+2026-12-18 • SESSION-016 • NO_MATERIAL_DECISION_CHANGE. Owner requested implementation of MOD-01.01. DEC-015 and separate publication authority remain pending. Preserve historical branch and hook policy.
+
+2026-12-18 • SESSION-017 • NO_MATERIAL_DECISION_CHANGE. DEC-015 remains proposed. Local Redis port 6380 avoids occupied 6379. No authorization inferred for Git publication or hook changes.
+
+2026-12-18 • SESSION-018 • DEC-015 ACCEPTED per owner request to resolve the proposed sequence. Root verification runs in MOD-01.01. Extend with verify:tracking in 1.2. No hook exception, gate waiver, Git publication or next module approval.
+
+2026-12-18 • SESSION-019 • NO_MATERIAL_DECISION_CHANGE. Owner applied the five-file foundation patch. DEC-015 fulfilled for 1.1. Preserve extension and rerun in 1.2. No hook exception or further authority inferred.
+
+2026-12-18 • SESSION-020 • DEC-014 scope. Owner authorizes only MOD-01.01 commits and push to feature/ph01-initialize. No protected merge or identity change. NO_MATERIAL_DECISION_CHANGE.

@@ -1,6 +1,8 @@
 # Job Finder high-level design
 
-Design only • §§7–10,27–33 • [decisions](tracking/decision.md) • [capacity](performance.md) • [threats](security.md)
+SESSION-019 • MOD-01.01. The frontend and Express workspaces consume @job/shared 0.1.0 for HTTP envelopes. Express probes PostgreSQL on 5433 and Redis on 6380. Both run in Compose with persistent volumes. Administrative migrations own the ledger. Readiness reports connectivity only. No queue, worker or external provider traffic.
+
+Design beyond the local foundation remains planned • §§7–10,27–33 • [decisions](tracking/decision.md) • [capacity](performance.md) • [threats](security.md)
 
 ## Context and trust boundaries
 

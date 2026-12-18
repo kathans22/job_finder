@@ -78,7 +78,7 @@ Each named function is stable within its module and owns one mandatory task with
 
 ## Exit rules
 
-Per module require all linked tasks, original checks including manual/live gates where mandated, §23, §31 failures as applicable, §33.4 and §21 tracking. Each phase gate requires all constituent modules. Phase 00 uses documentation acceptance only. Resolve DEC-015 before closing 1.1. Missing mandatory evidence keeps gate open. Approval is separate. Record Git variance and go no farther. Keep future work outside counts.
+Per module require all linked tasks, original checks including manual/live gates where mandated, §23, §31 failures as applicable, §33.4 and §21 tracking. Each phase gate requires all constituent modules. Phase 00 uses documentation acceptance only. DEC-015 requires npm run verify in 1.1, then extension and rerun in 1.2. Missing mandatory evidence keeps the gate open. Approval is separate. Record Git variance and go no farther. Keep future work outside counts.
 
 Phase 08 uses fixture persistence until Phase 09 observations integrate in Phase 12. Coordinate the read-only status dependency on §10 with the owner before Phase 08 if the Phase 12 route is absent. No early production page completion. Reserve approval for model checks in 07, four single-page checks in 08, per-source real verification in 09 and a confirmed live send in 11. No fixture substitutes for mandatory live results.
 

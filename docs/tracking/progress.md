@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-014 • 2026-12-17 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch docs/search-providers from dd86e92. Preceding HEAD 4e6195a. Stage 3 pilot separately at 8ed55a2.
+Job Finder • v3.5 plus Git addendum • SESSION-019 • 2026-12-18 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/ph01-initialize. Preceding HEAD 1a40c8efbd6ecea48c69e4deaf98c61c50e3e1f2. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -13,7 +13,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | Phase | Status | Verified/mandatory | Percent | Gate | Technical | Owner | Dependency |
 |---|---|---|---|---|---|---|---|
 | PH-00 | VERIFIED | 6/6 | 100% | GATE-001 | PASSED | REV-005 planning only, awaiting owner review | Owner scope |
-| PH-01 | NOT_STARTED | 0/8 | 0% | GATE-002 | NOT_PASSED | Not approved | GATE-001 |
+| PH-01 | IN_PROGRESS | 5/8 | 62.50% | GATE-002 | NOT_PASSED | 1.1 only, awaiting 1.2 approval | GATE-001 |
 | PH-02 | NOT_STARTED | 0/3 | 0% | GATE-003 | NOT_PASSED | Not approved | GATE-002 |
 | PH-03 | NOT_STARTED | 0/2 | 0% | GATE-004 | NOT_PASSED | Not approved | GATE-003 |
 | PH-04 | NOT_STARTED | 0/2 | 0% | GATE-005 | NOT_PASSED | Not approved | GATE-004 |
@@ -31,11 +31,11 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-16 | NOT_STARTED | 0/1 | 0% | GATE-017 | NOT_PASSED | Not approved | GATE-016 |
 | PH-17 | NOT_STARTED | 0/2 | 0% | GATE-018 | NOT_PASSED | Not approved | GATE-017 |
 
-Overall 6/46 (13.04%). Technical phases 1/18. Implementation modules 0/25. Full-lifecycle requirements 0/75 verified. No owner authorization for PH-01.
+Overall 11/46 (23.91%). Technical phases 1/18. Implementation modules 1/25. Full-lifecycle requirements 0/75 verified. PH-01 authorized through MOD-01.01 only.
 
 | Module | Verified/mandatory | Percent | Gate |
 |---|---|---|---|
-| MOD-01.01 | 0/5 | 0% | NOT_PASSED |
+| MOD-01.01 | 5/5 | 100% | PASSED |
 | MOD-01.02 | 0/2 | 0% | NOT_PASSED |
 | MOD-01.03 | 0/1 | 0% | NOT_PASSED |
 | MOD-02.01 | 0/2 | 0% | NOT_PASSED |
@@ -73,11 +73,11 @@ Join TASK and TEST to the [registry](../development_plan.md) for objective, laye
 | PH-00 | — | Evaluation | TASK-004 | D | PERF-007 SEC-003 | DEC-001 | Yes | VERIFIED | TEST-004 | — |
 | PH-00 | — | Feasibility | TASK-005 | D | DEPLOY-001 QUERY-001 | DEC-012 | Yes | VERIFIED | TEST-005 | — |
 | PH-00 | — | Continuity | TASK-006 | D | GOV-001 GOV-003 GOV-004 GOV-005 GIT-001 | DEC-014 | Yes | VERIFIED | TEST-006 | — |
-| PH-01 | MOD-01.01 | Toolchain | TASK-007 | I | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-007 | BLK-002 |
-| PH-01 | MOD-01.01 | Shell | TASK-008 | F | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-008 | — |
-| PH-01 | MOD-01.01 | HTTP | TASK-009 | B | REQ-001 PERF-003 SP-012 | DEC-001 | Yes | NOT_STARTED | TEST-009 | — |
-| PH-01 | MOD-01.01 | Local services | TASK-010 | BIQ | DEPLOY-001 PERF-004 | DEC-002 | Yes | NOT_STARTED | TEST-010 | BLK-003 |
-| PH-01 | MOD-01.01 | Foundation smoke | TASK-011 | FBIQ | REQ-001 | DEC-015 | Yes | NOT_STARTED | TEST-011 | BLK-004 |
+| PH-01 | MOD-01.01 | Toolchain | TASK-007 | I | REQ-001 | DEC-001 | Yes | VERIFIED | TEST-007 | — |
+| PH-01 | MOD-01.01 | Shell | TASK-008 | F | REQ-001 | DEC-001 | Yes | VERIFIED | TEST-008 | — |
+| PH-01 | MOD-01.01 | HTTP | TASK-009 | B | REQ-001 PERF-003 SP-012 | DEC-001 | Yes | VERIFIED | TEST-009 | — |
+| PH-01 | MOD-01.01 | Local services | TASK-010 | BIQ | DEPLOY-001 PERF-004 | DEC-002 | Yes | VERIFIED | TEST-010 | — |
+| PH-01 | MOD-01.01 | Foundation smoke | TASK-011 | FBIQ | REQ-001 | DEC-015 | Yes | VERIFIED | TEST-011 | — |
 | PH-01 | MOD-01.02 | Standards | TASK-012 | FBI | REQ-001 | DEC-001 | Yes | NOT_STARTED | TEST-012 | — |
 | PH-01 | MOD-01.02 | Governance | TASK-013 | BI | GOV-005 GIT-008 | DEC-014 | Yes | NOT_STARTED | TEST-013 | — |
 | PH-01 | MOD-01.03 | Access | TASK-014 | FB | SEC-001 SP-011 | DEC-007 | Yes | NOT_STARTED | TEST-014 | — |
@@ -148,6 +148,17 @@ See [review](../rev-005-review.md) and [module responsibilities](../development_
 | SP-012 | 1,8,13,15,17 | TASK-009, TASK-029, TASK-040, TASK-042, TASK-043, TASK-046 | TEST-111, TEST-112, TEST-114, TEST-116, TEST-117 | NOT_RUN |
 
 ## 6. Verification and quality gates
+
+SESSION-019 • MOD-01.01 • Local Windows PowerShell, Node 26.15.1, npm 11.21.3, Docker Desktop. Root npm run verify exit 0. Independent reviewer and security reviewer accepted local scope on supplied evidence. No hosted CI or provider calls.
+
+| ID | Check and evidence | Outcome |
+|---|---|---|
+| TEST-007 | Owner patch digest and reverse check, npm ci --ignore-scripts, engine and lock checks, shared resolution | PASS |
+| TEST-008 | Vite startup, seven routes in jsdom, safe Axios error translation | PASS |
+| TEST-009 | Invalid env, zero providers, TCP guard, request IDs, limits, headers, sanitized logs, readiness and measured loop delay | PASS |
+| TEST-010 | Isolated Compose health, Redis and PostgreSQL recovery, transactional DDL rollback, replay, runtime denial, checksum drift | PASS |
+| TEST-011 | ESLint, three workspace type checks, 10 application tests, 33 governance cases, real Axios/Express, builds, smoke and shared contract checks | PASS |
+
 
 Historical evidence only for the prior baseline where superseded. SESSION-001 • Windows, local planning paths in handoff. Manual reviews have no process exit code. GATE-001 requires all six planning checks.
 
@@ -258,13 +269,15 @@ Phase 00 uses documentation acceptance per [exit rules](../development_plan.md).
 | ID | Priority | Impact | Evidence and next action | State |
 |---|---|---|---|---|
 | BLK-001 | High | Git only | DEC-014 approved existing identity and preflight matched. | Resolved for Phase 00 |
-| BLK-002 | High | TASK-007 | Node 24 maintenance. Confirm Active LTS 26 locally before install. | Open |
-| BLK-003 | High | TASK-010 | Docker engine pipe absent, 5432 occupied. Confirm engine and alternate loopback mapping. | Open |
-| BLK-004 | High | TASK-011 | DEC-015 owner to resolve verification sequence before 1.1 gate. | Open |
+| BLK-002 | High | TASK-007 | Portable Node 26.15.1 and npm 11.21.3 verified. Select process PATH before installation. | Resolved SESSION-016 |
+| BLK-003 | High | TASK-010 | Compose PostgreSQL 5433 and Redis 6380 healthy on loopback. | Resolved SESSION-017 |
+| BLK-004 | High | TASK-011 | DEC-015 accepted. Root npm run verify implemented. | Resolved SESSION-018 |
 | BLK-005 | High | TASK-048 | Four trusted project hooks exercised with live callbacks. | Resolved SESSION-008 |
 | BLK-006 | High | TASK-050 | Owner applied both patches. Reviewed hook blob 869d422 and live verification confirmed. | Resolved SESSION-011 |
 | BLK-007 | High | TASK-002–006 | Owner installed the protected delta. Reverse check and all 44 file comparisons passed. | Resolved SESSION-013 |
 | BLK-008 | High | Governance | DEC-027 approved. Successor passed staged checks. SESSION-011 activation remains historical. | Resolved SESSION-014 |
+| BLK-009 | High | TASK-007 | Owner selected feature/ph01-initialize from 1a40c8e. | Resolved SESSION-017 |
+| BLK-010 | High | TASK-007, TASK-010, TASK-011 | Owner patch verified. Hook protections unchanged. Workspace and ledger tests passed. | Resolved SESSION-019 |
 
 No application defects observed. Hook activation checked on Windows. DEC-016 and DEC-017 require later clarification.
 
@@ -284,7 +297,7 @@ REV-006 • 2026-12-17 • SESSION-014. DEC-027 and DEC-028 approved. Successor 
 
 ## 9. Upcoming work
 
-Finish authorized publication and stop for owner review. Only with fresh approval in a new chat, PH-01 MOD-01.01 begins at TASK-007 / TEST-007. Resolve BLK-002–004 before their respective checks. See the [starter](../rev-005-review.md).
+Wait for explicit owner approval of PH-01 MOD-01.02. First task TASK-012 / TEST-012, review development standards and the existing DEC-015 verifier against the module instructions before editing. Git publication requires separate authority.
 
 ## 10. Progress changelog
 
@@ -363,3 +376,15 @@ Windows PowerShell. Initial node scripts/verify-workflow.mjs exit 0 (33/33 workf
 2026-12-17 • SESSION-014 follows SESSION-013. Owner created docs/search-providers at dd86e92. TASK-051 IMPLEMENTED. Checkpoint 4e6195a froze 13 planning files, policy and regression cases. Plan two meaningful commits, then one push. Phase 00 discovery stays 6/6. Earlier two bootstrap commits and one revision documentation checkpoint are below the advisory 150–200 range because work is documentation only. Separate governance work excluded from PH-00 totals. No application or CI run.
 
 SESSION-014 • TASK-051 VERIFIED, GATE-023 PASSED for staged verification. Two independent readers cleared the release and security corrections in one review round. node --test tests/revision.test.mjs exit 0 (3/3). node scripts/verify-revision.mjs --staged exit 0 (36/36 including 33 historic regression cases, 44 source hashes, 55 tracked files, stored comparison 16/16 per group). No fresh model trials. git diff --cached --check exit 0, explicit scope and secret pattern review passed. Publication and clean committed-tree recheck follow this evidence checkpoint. GIT-008 report owns exact final hash, remote result and CI status.
+
+2026-12-18 • SESSION-015 follows SESSION-014. PH-01 planning only. HEAD and origin/docs/search-providers 1a40c8efbd6ecea48c69e4deaf98c61c50e3e1f2. Windows PowerShell, node scripts/verify-revision.mjs exit 0 before tracking, 36/36, 44 originals, 55 tracked files. 933 local paths resolved. PH-00 GATE-001 6/6, GATE-023 PASSED. Product 6/46, modules 0/25, PH-01 0/8. No npm scripts or CI evidence. BLK-002–004 open, Node 24.14.1, Docker Linux engine unreachable, 5432 occupied, 5433 available at inspection. DEC-015 pending. NO_MATERIAL_DECISION_CHANGE. No application, staging, commit or push. Await plan and Git authority for TASK-007.
+
+2026-12-18 • SESSION-016 follows SESSION-015. Owner requested implementation of MOD-01.01. Windows PowerShell portable Node archive SHA-256 matched official v26.15.1 list. node --version and npm.cmd --version succeeded. node --test tests/stage2/stage2.test.mjs tests/turn-activity.test.mjs exit 0, 33/33 on Node 26. TEST-007 partial, no workspace or npm gates. BLK-009 open. Product 6/46, PH-01 0/8, modules 0/25. No commit or push.
+
+2026-12-18 • SESSION-017 • PH-01 MOD-01.01 partial. TEST-007 two-workspace lock, TEST-008 navigation, TEST-009 HTTP, TEST-010 isolated connectivity and TEST-011 smoke exercised. Node 26.15.1 Windows npm ci --ignore-scripts, build, typecheck, test, smoke exit 0. Docker offline 503 and connected 200. Governance 33/33 exit 0. BLK-004 and BLK-010 open. No gate advancement, 6/46. See handoff for review gaps.
+
+2026-12-18 • SESSION-018 • PH-01 MOD-01.01. DEC-015 resolved. Node 26.15.1 npm 11.21.3 Windows. npm ci --ignore-scripts, lint and test exit 0, 2 Node and 7 Vitest checks. Builds, typecheck, 33 regressions, offline smoke, isolated Redis and PostgreSQL recovery, restricted API and timing sample passed. npm run verify exit 1 missing backend/migrations/001_schema_migrations.sql. BLK-010 open. Shared wiring and migration checks pending. No advancement, 6/46, 0/25, 0/8 for PH-01.
+
+2026-12-18 • SESSION-019 • PH-01 MOD-01.01 verified 5/5. BLK-010 resolved. npm run verify passed twice including the final real-client test run. Isolated fixtures cleaned. Product 11/46, modules 1/25, PH-01 5/8. GATE-002 remains open. No staging, commit, push or CI.
+
+2026-12-18 • SESSION-020 • MOD-01.01 publication. Owner authorized committing and pushing this module to feature/ph01-initialize. npm run verify exit 0, 10 application checks, 33 governance cases, Docker recovery, replay and rollback. Source checkpoint 337d830, 36 files. Documentation checkpoint follows. No owner originals or patches staged. GIT-008 receipt follows publication. Counts unchanged.

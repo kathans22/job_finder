@@ -4,6 +4,28 @@ Planning outline only. [Task index](development_plan.md) and [original design](.
 
 ## 1.1–3.1 • Foundation, storage and dispatch
 
+### SESSION-019 • MOD-01.01 integration
+
+The owner installed .node-version, shared/package.json, shared/tsconfig.json, shared/types/index.ts and backend/migrations/001_schema_migrations.sql. Reverse check and SHA-256 matched SESSION-018. Both applications depend on @job/shared 0.1.0 and parse health and error envelopes with the same Zod schemas. The API also validates readiness. The browser uses a loopback API origin and a fixed safe message for transport failures. TEST-011 exercises both outcomes against a real ephemeral listener. The runtime cannot access the migration ledger. See [verification](testing.md).
+
+### SESSION-018 • DEC-015 verification
+
+Main owns the root script and tests/foundation additions for TEST-007–011. Base 1a40c8e plus SESSION-017 local work. Preserve the hooks, frozen checks and original sources. Owner installation is required for the five new protected files in module-1.1-owner-review.patch. Withdraw that proposal if rejected. No policy or HLD change. Only approved owner edits can replace protected contracts.
+
+Use a unique Compose project, local 5433/6380, random fixture passwords and a restricted job_runtime login distinct from the ledger owner. Never use production credentials. Test replay, checksum rejection, transaction rollback, dependency failure and recovery. Allow only expected socket destinations in the API smoke process. Measure loop lag p95/p99 and memory on a bounded local sample. Revert unverified changes by reviewed file diff. Keep Git publication separate.
+
+### SESSION-017 • MOD-01.01 • TASK-007–011 / TEST-007–011
+
+Main owns the three npm workspaces, root lock, Compose, tests and documentation on feature/ph01-initialize from 1a40c8e. REQ-001, PERF-003/004, DEPLOY-001, SP-001/012. HLD unchanged. Only the foundation paths in the SESSION-015 plan are eligible. Exclude worker, provider implementations, business schema, access features and governance. Rollback by reviewed reversal of foundation changes, retaining volumes and owner documents.
+
+Node 26 ESM, shared types, React shell and Express API start independently. Browser GET /api/health via Axios with a 3 s timeout and no retry. Validate success/message/data or success=false/message/errorCode with Zod. Show fixed safe text on failure. No persisted client cache. Seven routes share navigation. Local loopback only until access control. No search connections, secrets or dispatch on startup.
+
+createApp(ready) returns Express. Generate request UUID, allow exact local origin, throttle 120 requests/minute/IP, limit JSON to 16 KiB. Log only ID, method, status and duration. GET /api/health returns 200 with status ok. GET /api/health/ready runs SELECT 1 then PING, returns 200 ready or generic 503 NOT_READY. Never cache health. Other errors include 400, 403, 404, 413, 429 and sanitized 500. Measure event loop delay in bounded windows. Reject invalid local URLs, ports and unsafe limits before binding. Close server and clients on termination.
+
+pg pool max 4, 2 s acquisition and statement limits. One Redis client with bounded connect/command and no offline queue. Constant work per probe. Migrations use a dedicated transaction, advisory lock before ledger creation, filename primary key and SHA-256 digest. Read sorted numbered SQL once per file, skip matching entries, abort drift or SQL failure, rollback then release. Linear in script bytes. No automatic migration at API startup.
+
+Verify workspace engines and clean npm ci, navigation, safe errors, failed startup, headers, rate and body limits, dependency outage, real isolated migration replay, builds and independent smoke. Record observed timings separately. No live provider calls. Require independent reviews before verification.
+
 Use shared DTOs and HTTP status with success/message/data or failure success=false, message, errorCode, optional safe details and request ID. GET /api/health minimal, /api/health/ready checks DB then Redis as introduced. Protect /api/system/status, return safe setup counts, no keys. Validate env names only. Use loopback until protected. §1.3 fixed-length constant-time verification, revocable expiring cookie, exact origin and CSRF. Confirm session design before implementation.
 
 Numbered transactional forward SQL and schema_migrations. Create registry parents before dependent FKs. Enforce profile ownership, single active resume and partial unique PENDING/RUNNING run per profile. Use timestamptz, stable history cursor (profile_id, started_at DESC, id DESC), event (run_id, at, id), selective due and eligibility indexes, logical slot, native generation, batch and observation uniqueness. Seed test DB, compare EXPLAIN (ANALYZE, BUFFERS) before and after indexes, include write cost. No N+1 or secret list projections.

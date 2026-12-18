@@ -1,5 +1,11 @@
 # Threat model and verification matrix
 
+SESSION-019 • The real runner rolled back DDL after an injected insert failure. Replay preserved the ledger, runtime SELECT failed with 42501 and altered checksums stopped the runner. The API and client passed shared contract checks. Independent read-only code and security reviews found no outstanding material blockers for the trusted loopback scope. Reviewers inspected supplied code and evidence. Main executed the tests. Keep the service private. Authentication and CSRF remain outside this module.
+
+SESSION-018 • API requires job_runtime. Isolated fixture denied CREATE TABLE with 42501. TCP guard in the synthetic child observed only expected loopback DB and Redis destinations. Docker lifecycle pinned to a checked local endpoint, remote context and override tests passed. Administrative ledger access separation still requires the SQL fixture. Reviewer requests for rollback and endpoint checks implemented, rollback execution and final review remain open.
+
+SESSION-017 • Local-only partial evidence. Foreign Host and Origin, oversized JSON, invalid configuration, rate limit and synthetic log marker tests added. Loopback Redis assumes a trusted host. No public exposure, user data or production secrets allowed. Independent initial reviews identified validation, Host and smoke isolation issues. Changes require final review at integration. Access and CSRF remain MOD-01.03.
+
 SEC-001, SEC-002, SEC-003 • §§7.2E,15.1–2,29,33. TEST-004 reviews this design. No deployed controls, residual acceptance or security test success is implied. Treat browser input, file contents, provider responses, model text, job metadata, queues and persisted snapshots as untrusted at use.
 
 | Asset and boundary | Threat | Required control | Owner | Negative check | Result | Residual risk | Approval |
