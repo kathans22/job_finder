@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict'
-import { randomBytes } from 'node:crypto'
-import { spawnSync } from 'node:child_process'
+import { createHash, randomBytes } from 'node:crypto'
+import { execFile, spawnSync } from 'node:child_process'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { promisify } from 'node:util'
 import { readFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Client } from 'pg'
 import { dependencies } from '../../backend/src/services/readiness.ts'
 import { localEndpoint } from './local-docker.mjs'
+import { entities } from './entities.mjs'
+import { ownership } from './ownership.mjs'
+import { accounting } from './accounting.mjs'
+import { plans } from './plans.mjs'
 
 const endpoint = localEndpoint(process.env.DOCKER_HOST, () =>
   spawnSync('docker',['context','inspect','--format','{{.Endpoints.docker.Host}}'],
@@ -54,6 +62,110 @@ async function checkRecovery() {
   } finally { await services.close() }
 }
 
+// TEST-015. Keep these pins independent of the runner and candidate directory.
+const first = '001_schema_migrations.sql'
+const lf = '995005d3d5db8e2c0273f80cd26f4a80ab9caafdc6b786daeaa2eed88931726e'
+const crlf = 'c66ea306fa5fd5be70536e27590ab2523dcfa006e11969212de3e3f6460819f5'
+const manifest = [
+  [first, lf],
+  ['002_core.sql', '43d6f74c787f96764fcc8fad86bb823f9222da71593143e06d40ebab1491773d'],
+  ['003_registry_seed.sql', 'f5e6ec7bec58d101fe8bcd761a6dee611083b33066411e91e6a874db4af0b233'],
+  ['004_provider_ownership.sql', '77d0006b8d693d969ad7b5228e12952a08ee575df0b669f214ba50426ee2ff64'],
+  ['005_accounting.sql', '581319f9fb27ab92d56fad0bc4f945c2e73bbb42f58042cceec77616f10812ab'],
+  ['006_delivery.sql', 'aa8b773f9a83448e99ecae2dee6bede17e5123025bcb5d8d0e6d0dd4402b571f']
+]
+const sha = data => createHash('sha256').update(data).digest('hex')
+const execute = promisify(execFile)
+
+async function runMigration(databaseUrl, cwd, expected = 0) {
+  const status = await execute(process.execPath, [resolve('backend/src/db/migrate.ts')], {
+    cwd, timeout: 15000, env: {...base, DATABASE_URL: databaseUrl, REDIS_URL: redis}
+  }).then(() => 0, err => {
+    if (err.killed || err.signal) return -1
+    if (err.code === 1 && err.stderr.trim() === 'Migration lock unavailable.') return 'locked'
+    return err.code
+  })
+  assert.equal(status, expected, 'migration process status')
+}
+
+async function checkPortability(dbClient) {
+  assert.equal((await dbClient.query('SELECT current_database() AS db')).rows[0].db, 'job_finder_test')
+  const cwd = await mkdtemp(join(tmpdir(), 'jf-ledger-'))
+  const dir = join(cwd, 'migrations')
+  const write = (name, value) => writeFile(join(dir, name), value)
+  const run = (expected = 0) => runMigration(ownerUrl, cwd, expected)
+  const ledger = async () => (await dbClient.query(
+    'SELECT filename, checksum, applied_at FROM public.schema_migrations ORDER BY filename'
+  )).rows
+  try {
+    await mkdir(dir)
+    const unix = readFileSync('backend/migrations/' + first, 'utf8').replaceAll('\r\n', '\n')
+    const windows = unix.replaceAll('\n', '\r\n')
+    assert.equal(sha(unix), lf)
+    assert.equal(sha(windows), crlf)
+    await write(first, unix + '-- changed')
+    await run(1)
+    assert.equal((await dbClient.query("SELECT to_regclass('public.schema_migrations') AS t")).rows[0].t, null)
+    await write(first, windows)
+    await run()
+    const fresh = await ledger()
+    assert.deepEqual(fresh.map(r => [r.filename, r.checksum]), [[first, lf]])
+    await write(first, unix)
+    await run()
+    assert.deepEqual(await ledger(), fresh)
+    // Reproduce a pre-upgrade Windows ledger in this synthetic DB only.
+    await dbClient.query('UPDATE public.schema_migrations SET checksum=$1 WHERE filename=$2', [crlf, first])
+    const legacy = await ledger()
+    await run()
+    await write(first, windows)
+    await run()
+    assert.deepEqual(await ledger(), legacy)
+    await write(first, windows + ' ')
+    await run(1)
+    await write(first, unix)
+    const second = '002_fixture.sql'
+    const third = '003_fixture.sql'
+    const ddl = 'CREATE TABLE public.fixture_upgrade(id integer PRIMARY KEY);\n'
+    await write(third, 'SELECT 1;')
+    await run(1) // missing 002
+    await write(second, Buffer.concat([Buffer.from('--'), Buffer.from([255]), Buffer.from('\nSELECT 1;')]))
+    await run(1) // invalid UTF-8 would otherwise decode as a harmless SQL comment
+    await write(third, 'SELECT 1 / 0;')
+    await write(second, ddl)
+    await run(1) // failure after 002
+    assert.deepEqual(await ledger(), legacy)
+    assert.equal((await dbClient.query("SELECT to_regclass('public.fixture_upgrade') AS t")).rows[0].t, null)
+    const insert = 'INSERT INTO public.fixture_upgrade VALUES (1);'
+    await write(third, insert)
+    await Promise.all([run(), run()])
+    const upgraded = await ledger()
+    assert.deepEqual(upgraded.map(r => [r.filename, r.checksum]),
+      [[first, crlf], [second, sha(ddl)], [third, sha(insert)]])
+    assert.deepEqual(upgraded[0], legacy[0])
+    assert.deepEqual((await dbClient.query('SELECT id FROM public.fixture_upgrade')).rows, [{id:1}])
+    await write(second, ddl.replaceAll('\n', '\r\n'))
+    await run(1)
+    assert.deepEqual(await ledger(), upgraded)
+    await write(second, ddl)
+    await dbClient.query('BEGIN')
+    try {
+      await dbClient.query('SELECT pg_advisory_xact_lock(41001)')
+      const start = performance.now()
+      await run('locked')
+      assert.ok(performance.now() - start >= 1900, 'lock not held')
+    } finally { await dbClient.query('ROLLBACK') }
+    await run()
+    assert.deepEqual(await ledger(), upgraded)
+    // Preserve the synthetic ledger separately so the real install starts empty.
+    await dbClient.query('CREATE SCHEMA fixture_only')
+    await dbClient.query('ALTER TABLE public.fixture_upgrade SET SCHEMA fixture_only')
+    await dbClient.query('ALTER TABLE public.schema_migrations SET SCHEMA fixture_only')
+    console.log('TEST-015 historical 001 digests, tamper, gap, atomic suffix, concurrency and strict later bytes passed')
+  } finally {
+    await rm(cwd, {recursive:true, force:true})
+  }
+}
+
 async function checkLedger() {
   const file = 'backend/migrations/001_schema_migrations.sql'
   assert.ok(readFileSync(file,'utf8').trim())
@@ -87,15 +199,31 @@ async function checkLedger() {
       assert.equal((await owner.query('SELECT is_called FROM fixture_attempt')).rows[0].is_called,true)
     } finally { await owner.query('DROP EVENT TRIGGER fixture_ddl') }
     assert.equal((await owner.query("SELECT to_regclass('public.schema_migrations') AS ledger")).rows[0].ledger,null)
+    await checkPortability(owner)
+    assert.equal((await owner.query("SELECT to_regclass('public.schema_migrations') AS ledger")).rows[0].ledger,null)
+    if (process.argv.includes('--legacy-upgrade')) {
+      await owner.query(readFileSync(file,'utf8'))
+      await owner.query('INSERT INTO public.schema_migrations(filename,checksum) VALUES($1,$2)',[first,crlf])
+      manifest[0][1] = crlf
+    }
+    console.log('Checking application migration sequence')
     run(0)
     const ledger = async () => (await owner.query('SELECT * FROM public.schema_migrations ORDER BY filename')).rows
     const before = await ledger()
-    assert.equal(before.length,1)
+    assert.deepEqual(before.map(row => [row.filename, row.checksum]), manifest)
     assert.equal(before[0].filename,'001_schema_migrations.sql')
     run(0)
     assert.deepEqual(await ledger(),before)
     await reader.connect()
     await assert.rejects(reader.query('SELECT * FROM public.schema_migrations'),{code:'42501'})
+    const peer = client(ownerUrl)
+    await peer.connect()
+    try {
+      const records = await entities(owner,peer,()=>run(0))
+      const bindings = await ownership(owner,reader)
+      const ledgerIds = await accounting(owner,peer,{...records,...bindings})
+      if (process.argv.includes('--plans')) await plans(ownerUrl,{...records,...ledgerIds})
+    } finally { await peer.end() }
     await owner.query("UPDATE public.schema_migrations SET checksum = repeat('0',64)")
     run(1)
     console.log('ledger rollback, replay, runtime denial and drift rejection passed')
@@ -118,6 +246,10 @@ async function main() {
     try {
       await assert.rejects(reader.query('CREATE TABLE public.forbidden(id int)'),{code:'42501'})
     } finally { await reader.end() }
+    if (process.argv.includes('--database-only')) {
+      await checkLedger()
+      return
+    }
     await checkRecovery()
     const smoke = spawnSync(process.execPath,['tests/foundation/smoke.test.mjs','--local-test'],
       {env:{...base,JF_RUNTIME_FIXTURE:runtime},stdio:'inherit',timeout:75000})
@@ -129,6 +261,8 @@ async function main() {
   }
 }
 main().catch(error => {
+  const line = error.stack?.match(/(entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
+  if (line) console.error('Fixture location',line)
   console.error('Isolated verification failed:',error.code ?? 'check',error.code === 'ENOENT' ? error.path :
     error.code === 'ERR_ASSERTION' ? error.message.split('\n')[0] : '')
   process.exitCode = 1
