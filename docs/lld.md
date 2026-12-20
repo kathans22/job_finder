@@ -4,6 +4,12 @@ Planning outline only. [Task index](development_plan.md) and [original design](.
 
 ## 1.1–3.1 • Foundation, storage and dispatch
 
+### SESSION-020 • MOD-01.02 • TASK-012–013
+
+Owner approved local implementation. Main only, risky due to CI and governance. Trusted base 817756b338f8bf3799984504316596d541a54a83. Scope covers formatting, package scripts and lock, test fixtures, README, docs, trackers and an owner-reviewed patch for .gitignore, .github/workflows/ci.yml, new scripts/governance and tests/governance files. Preserve existing evaluator files, historical checks, hooks, originals and shared contracts. No further Git publication. Roll back only local Module 1.2 diffs after review.
+
+HLD unchanged. TEST-012 retains strict TypeScript, ESLint, shared Zod envelopes, clean installs and builds. Test mask display and transport failure with synthetic bounded data only. TEST-013 reads canonical UTF-8 Markdown and approved planning tables, checks references and active evidence, computes distinct task totals, and rejects inconsistent gates and stale handoff. Reject malformed rows rather than silently skipping a task. No mutation, network or application runtime in tracking validation. Use bounded inputs and deterministic diagnostics. Use isolated local Docker Compose on an ephemeral CI runner for the existing PostgreSQL and Redis recovery tests. Grant read-only repository access and no deployment credentials. Review independently before promotion.
+
 ### SESSION-019 • MOD-01.01 integration
 
 The owner installed .node-version, shared/package.json, shared/tsconfig.json, shared/types/index.ts and backend/migrations/001_schema_migrations.sql. Reverse check and SHA-256 matched SESSION-018. Both applications depend on @job/shared 0.1.0 and parse health and error envelopes with the same Zod schemas. The API also validates readiness. The browser uses a loopback API origin and a fixed safe message for transport failures. TEST-011 exercises both outcomes against a real ephemeral listener. The runtime cannot access the migration ledger. See [verification](testing.md).

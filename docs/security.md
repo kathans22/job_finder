@@ -1,5 +1,7 @@
 # Threat model and verification matrix
 
+SESSION-021 • MOD-01.02. TEST-012 checks that synthetic secret markers stay out of the rendered shell, API response and response headers. The CI definition uses pinned actions, read-only contents, no persisted checkout token and no provider credentials. Tracker input is local Markdown, never executed. Treat the resulting report as structural evidence only.
+
 SESSION-019 • The real runner rolled back DDL after an injected insert failure. Replay preserved the ledger, runtime SELECT failed with 42501 and altered checksums stopped the runner. The API and client passed shared contract checks. Independent read-only code and security reviews found no outstanding material blockers for the trusted loopback scope. Reviewers inspected supplied code and evidence. Main executed the tests. Keep the service private. Authentication and CSRF remain outside this module.
 
 SESSION-018 • API requires job_runtime. Isolated fixture denied CREATE TABLE with 42501. TCP guard in the synthetic child observed only expected loopback DB and Redis destinations. Docker lifecycle pinned to a checked local endpoint, remote context and override tests passed. Administrative ledger access separation still requires the SQL fixture. Reviewer requests for rollback and endpoint checks implemented, rollback execution and final review remain open.

@@ -265,3 +265,14 @@ SESSION-001 opened the index. No approved revisions or prior decisions replaced.
 2026-12-18 • SESSION-019 • NO_MATERIAL_DECISION_CHANGE. Owner applied the five-file foundation patch. DEC-015 fulfilled for 1.1. Preserve extension and rerun in 1.2. No hook exception or further authority inferred.
 
 2026-12-18 • SESSION-020 • DEC-014 scope. Owner authorizes only MOD-01.01 commits and push to feature/ph01-initialize. No protected merge or identity change. NO_MATERIAL_DECISION_CHANGE.
+
+2026-12-18 • SESSION-021 • NO_MATERIAL_DECISION_CHANGE. Record implementation scope separately from publication. Historical grants are transcribed below. Signed-off scope is checked by the owner independently of automated validation.
+
+Authority | SESSION-016 | Owner | MOD-01.01 | APPROVED
+Authority | SESSION-020 | Owner | MOD-01.02 | APPROVED
+
+2026-12-18 • SESSION-022 • NO_MATERIAL_DECISION_CHANGE. DEC-015 extension complete. Owner installation of the reviewed tracking correction closes BLK-011. No Module 1.2 publication or Module 1.3 authorization inferred.
+
+2026-12-20 • SESSION-023 follows SESSION-022. NO_MATERIAL_DECISION_CHANGE. Verified local MOD-01.02 after resumption. Git scope and next module approval remain separate.
+
+2026-12-20 • SESSION-024 • DEC-014 owner explicitly authorized Module 1.2 commits and publication on feature/ph01-initialize only. No merge or later module publication.

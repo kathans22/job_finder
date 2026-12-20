@@ -1,5 +1,15 @@
 # Foundation checks
 
+## Module 1.2
+
+TEST-012 uses locked installs, ESLint, Prettier, strict TypeScript, shared schemas and production builds. The UI mock rejects with a synthetic canary. Only the offline retry action may be displayed. An injected failing transport returns a sanitized 503 under a bounded request deadline. No HTTP provider traffic is allowed.
+
+TEST-013 runs `npm run verify:tracking` standalone and at the end of `npm run verify`. The entry point scripts/governance/check-tracking-gates.mjs reads the three canonical records, requirements and development plan. Add `--functions` to that Node entry point for a per-task report. It does not modify the ledger. A valid structural report is not proof of business acceptance or human approval.
+
+Use one Markdown row per task and escape literal pipes with a backslash. Sections are numbered. Keep the active test evidence in progress §6 and preserve separately labeled historical results. Keep approval records in progress §10 and decision §5 in the form `Authority | SESSION-nnn | Owner | MOD-nn.nn | APPROVED`. A later REVOKED record removes authority. Main must confirm the actual owner instruction independently. Record an active invalidation in progress §8 as `Invalidate TASK-nnn under REV-nnn` and set NEEDS_REVISION until revalidated. Handoff §9 identifies the first open task with the exact row status. Revisions to the approved scope need corresponding reviewed inventory updates.
+
+The CI job uses the local Docker socket on an ephemeral Ubuntu runner, no deployment credentials, read-only checkout permissions and a 15 minute timeout. The test fixture lifecycle is isolated from any developer Compose project. Hosted status requires a real run after authorized publication.
+
 SESSION-019 • TEST-007–011 use Node 26.15.1 and npm 11.21.3. The owner-installed ledger and @job/shared workspace are present. A clean install resolves the lock. Tests include real Axios against Express on an ephemeral loopback port, sanitized disconnected-client handling, all seven shell routes, real infrastructure recovery, rollback injection, replay and drift. This suite does not claim browser automation, provider qualification or hosted CI.
 
 Use Node 26 from the root. Run npm ci --ignore-scripts, npm run typecheck, npm run build and npm test. Build outputs are under node_modules/.cache/job-api and job-web until the ignore policy can be updated. A clean install removes these generated outputs.
