@@ -1,5 +1,23 @@
 # Job Finder high-level design
 
+## PH-02 • MOD-02.01 storage boundary
+
+The migration owner controls DDL and the private schema ledger. The restricted runtime consumes explicit projections. The API still authenticates one owner in memory. PostgreSQL enforces relationships and owns committed history, quota liabilities, schedules and durable intents. Redis carries notifications and jobs only. A failed migration stops promotion. Do not switch to a file registry, fall back to a key from another category or accept traffic on an incompatible schema. No change to application topology or readiness in this module.
+
+```mermaid
+flowchart LR
+  A[Administrative runner] --> L[Ledger and schema]
+  P[Profile and registry] --> S[Run snapshot and lease]
+  S --> Q[Query and logical slot]
+  Q --> B[Native batch and observations]
+  B --> U[Owner URL history]
+  S --> I[Outbox and delivery]
+  E[Bound credential version or qualified keyless route] --> R[Attempt and fence]
+  Q --> R
+  R --> W[Shared windows and permit]
+  R --> B
+```
+
 MOD-01.03 uses one loopback API instance as the owner authentication boundary. The API gates private requests independently of the React route guard. Only minimal health, readiness and sign-in bootstrap are public. Authentication state is volatile and separate from PostgreSQL business records and Redis queues. No provider configuration is required.
 
 MOD-01.02 tooling runs outside the application. Node reads the existing planning and tracking documents. The CI job uses disposable Compose services on a Linux runner. No application runtime dependency, live provider connection or new persistent service is added.

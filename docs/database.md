@@ -1,5 +1,22 @@
 # Development storage
 
+## MOD-02.01 migration contract
+
+Use the existing administrator command only on an explicitly selected database. The test harness uses a disposable local job_finder_test database, never a working copy of user data. Application startup never runs migrations. The deployment owner must inventory prior ledger filenames and checksums, verify a backup and test restoration in isolation before any persistent rollout.
+
+| Migration | Responsibility |
+|---|---|
+| 001_schema_migrations.sql | Existing private migration ledger |
+| 002_core.sql | Profile, resume, website registry, run and URL ownership |
+| 003_registry_seed.sql | Insert-only §13.3 data and initial revision |
+| 004_provider_ownership.sql | Search and LLM settings, immutable bindings, credential versions and safe projections |
+| 005_accounting.sql | Operations, attempts, scope windows, debits, leases and observations |
+| 006_delivery.sql | Artifact, delivery, occurrence and dispatch relationships |
+
+The foundation had only 001. SESSION-028 installed 002–006 locally and verified the ordered ledger in disposable PostgreSQL 18. Never change an applied SQL file. Keep the LF policy in .gitattributes. The approved 001 digests are 995005d3d5db8e2c0273f80cd26f4a80ab9caafdc6b786daeaa2eed88931726e (Git LF) and c66ea306fa5fd5be70536e27590ab2523dcfa006e11969212de3e3f6460819f5 (original Windows CRLF). Compare both disk and recorded digests to independent pins for this filename alone. Refuse any other value. Never rewrite the ledger to match a changed script. Stop on drift, collect only filenames and digests, preserve the database, verify against trusted Git objects and seek a reviewed forward correction.
+
+DEC-016 stores the UTC discovery instant once in discovered_urls.first_seen_at. Reports select first_seen_at AS first_discovered_at. Repeated observations can change last_seen_at and counts only. Preserve identity and first-run provenance during retention. Replaced resume text and extracted addresses require removal under §29, without removing live references or unresolved evidence. DEC-010 retention periods are not yet active.
+
 Start local infrastructure with `docker compose up -d --wait` in the Compose terminal. For a new development volume, open `docker compose exec postgres psql -U job_finder -d job_finder`. Create a restricted login with `CREATE ROLE job_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;` and set a fresh URL-safe password through the interactive `\password job_runtime` prompt. Never paste secrets into SQL history. Exit with `\q`.
 
 Use a separate runtime terminal with DATABASE_URL set privately for job_runtime at 127.0.0.1 port 5433, database job_finder, scheme postgresql. Set REDIS_URL to `redis://127.0.0.1:6380`. Do not pass POSTGRES_PASSWORD to the API. Reserve job_finder for isolated administration. The verification harness provisions its own disposable users and database.
