@@ -125,3 +125,109 @@ h2 {
     padding: 8px 12px;
   }
 }
+.session-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.logout {
+  background: #133e35;
+  color: white;
+}
+.owner-page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+  background: #eff2e9;
+}
+.owner-panel {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  width: min(880px, 100%);
+  overflow: hidden;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 20px 70px #18362812;
+}
+.owner-art {
+  background: #133e35;
+  color: #d4fa88;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.owner-art .brand {
+  color: white;
+  padding: 0;
+}
+.owner-art p {
+  font-size: 14px;
+  color: #d8e7db;
+}
+.owner-form {
+  padding: clamp(28px, 6vw, 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.owner-form h1 {
+  font-size: 44px;
+  margin: 6px 0 30px;
+}
+.owner-form label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.owner-form input {
+  border: 1px solid #80958b;
+  background: #fafcf9;
+  padding: 13px 16px;
+  margin: 8px 0 20px;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.owner-form button {
+  background: #133e35;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 650;
+}
+.owner-form button:hover {
+  background: #22584b;
+}
+.owner-form button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.owner-form [role='status'] {
+  min-height: 44px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+@media (max-width: 650px) {
+  .owner-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .owner-art {
+    padding: 20px 28px;
+  }
+  .owner-art svg,
+  .owner-art p,
+  .owner-form .eyebrow {
+    display: none;
+  }
+  .owner-form h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  header {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}

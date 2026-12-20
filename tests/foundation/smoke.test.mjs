@@ -15,6 +15,10 @@ const password = live ? process.env.JF_RUNTIME_FIXTURE : randomUUID()
 if (!password) throw Error('Missing isolated fixture')
 const env = {...base, PORT:'13001', DATABASE_URL:'postgresql://job_runtime:'+encodeURIComponent(password)+'@127.0.0.1:5433/job_finder_test',
   REDIS_URL:'redis://127.0.0.1:6380'}
+const noOwner = spawnSync(process.execPath,['backend/src/server.ts'],{env,encoding:'utf8',timeout:10000})
+assert.equal(noOwner.status,1)
+assert.match(noOwner.stderr,/JOB_FINDER_PASSCODE/)
+env.JOB_FINDER_PASSCODE = randomUUID()
 async function check(file,args,url,extra,verify) {
   const start = performance.now()
   const child = spawn(process.execPath,['--import','./tests/foundation/egress.mjs',file,...args],{env:extra,stdio:['ignore','pipe','pipe']})
@@ -33,6 +37,31 @@ async function check(file,args,url,extra,verify) {
         assert.equal(res.status,200)
         console.log(file,'startup ms',Math.round(performance.now()-start))
         await verify(res)
+        const sensitive = [env.JOB_FINDER_PASSCODE,randomUUID(),randomUUID()]
+        const origin='http://127.0.0.1:5173'
+        for(const [index,status] of [[1,401],[2,400],[0,200]]) {
+          const challenge=await fetch(new URL('/api/auth/challenge',url),{headers:{origin}})
+          assert.equal(challenge.status,200)
+          const cookie=challenge.headers.get('set-cookie').split(';')[0]
+          const csrf=(await challenge.json()).data.csrfToken
+          sensitive.push(cookie.split('=')[1],csrf)
+          const login=await fetch(new URL('/api/auth/login',url),{
+            method:'POST',headers:{origin,cookie,'Content-Type':'application/json','X-CSRF-Token':csrf},
+            body:JSON.stringify({passcode:index===2?[sensitive[index]]:sensitive[index]})
+          })
+          assert.equal(login.status,status)
+          if(status===200){
+            const session=login.headers.getSetCookie().find(v=>v.startsWith('jf_session=')).split(';')[0]
+            const proof=(await login.json()).data.csrfToken
+            sensitive.push(session.split('=')[1],proof)
+            const logout=await fetch(new URL('/api/auth/logout',url),{
+              method:'POST',headers:{origin,cookie:session,'X-CSRF-Token':proof}
+            })
+            assert.equal(logout.status,200)
+          }
+        }
+        await delay(100)
+        assert.ok(sensitive.every(value=>!output.includes(value)))
         assert.ok(output.includes('fixture-guard-active'))
         assert.ok(!output.includes('unexpected-egress'))
         if (live) {
@@ -58,6 +87,7 @@ async function check(file,args,url,extra,verify) {
         await delay(100)
         assert.ok(!output.includes('unexpected-egress'))
         assert.ok(!output.includes(password) && !output.includes('fixture-private'))
+        assert.ok(!output.includes(env.JOB_FINDER_PASSCODE))
         return
       }
       await delay(100)
@@ -75,6 +105,8 @@ if (!live) {
 try {
 await check(live ? 'node_modules/.cache/job-api/server.js' : 'backend/src/server.ts',[],'http://127.0.0.1:13001/api/health',env,async res=>{
   assert.equal((await res.json()).data.status,'ok')
+  const privateUrl = new URL('/api/settings',res.url)
+  assert.equal((await fetch(privateUrl)).status,401)
   await fetch(res.url + '?q=fixture-private',{headers:{Authorization:'Bearer fixture-private'}})
   const ready = await fetch(res.url+'/ready',{signal:AbortSignal.timeout(8000)})
   assert.equal(ready.status,live?200:503)

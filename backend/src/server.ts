@@ -2,14 +2,17 @@ import { monitorEventLoopDelay } from 'node:perf_hooks'
 import { parseEnv } from './config/env.ts'
 import { createApp } from './app.ts'
 import { dependencies } from './services/readiness.ts'
+import { ownerVerifier } from './access.ts'
 
 function start() {
   const env = parseEnv(process.env)
   if (new URL(env.DATABASE_URL).username !== 'job_runtime') {
     throw new Error('Invalid configuration: DATABASE_URL requires job_runtime')
   }
+  const verify = ownerVerifier(process.env.JOB_FINDER_PASSCODE)
+  delete process.env.JOB_FINDER_PASSCODE
   const clients = dependencies(env.DATABASE_URL, env.REDIS_URL)
-  const app = createApp(clients.ready, env.ALLOWED_ORIGIN, false, env.PORT)
+  const app = createApp(clients.ready, env.ALLOWED_ORIGIN, false, env.PORT, verify)
   const lag = monitorEventLoopDelay({ resolution: 10 })
   lag.enable()
   const interval = setInterval(() => {

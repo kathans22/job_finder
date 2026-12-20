@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { z } from 'zod'
-import { failure, health } from '@job/shared'
+import { accessSession, failure, health, loginChallenge, signedOut } from '@job/shared'
 
 const origin = z
   .url()
@@ -10,7 +10,14 @@ const origin = z
     return url.protocol === 'http:' && url.hostname === '127.0.0.1' && value === url.origin
   })
   .parse(import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:3000')
-const api = axios.create({ baseURL: origin, timeout: 3000 })
+const api = axios.create({ baseURL: origin, timeout: 3000, withCredentials: true })
+export class AccessError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
 export function safeError(body: unknown) {
   const error = failure.safeParse(body)
   return new Error(
@@ -21,8 +28,31 @@ export function safeError(body: unknown) {
 }
 api.interceptors.response.use(
   (res) => res,
-  (err: unknown) => Promise.reject(safeError(axios.isAxiosError(err) ? err.response?.data : undefined))
+  (err: unknown) => {
+    const response = axios.isAxiosError(err) ? err.response : undefined
+    const status = response?.status ?? 0
+    if (status === 401 && typeof window !== 'undefined' && response?.config.url !== '/api/auth/login') {
+      window.dispatchEvent(new Event('jf:unauthorized'))
+    }
+    return Promise.reject(new AccessError(status, safeError(response?.data).message))
+  }
 )
+export async function currentSession() {
+  return accessSession.parse((await api.get('/api/auth/session')).data).data
+}
+export async function signIn(passcode: string) {
+  const { csrfToken } = loginChallenge.parse((await api.get('/api/auth/challenge')).data).data
+  const response = await api.post(
+    '/api/auth/login',
+    { passcode },
+    { headers: { 'X-CSRF-Token': csrfToken } }
+  )
+  return accessSession.parse(response.data).data
+}
+export async function signOut(csrfToken: string) {
+  const response = await api.post('/api/auth/logout', {}, { headers: { 'X-CSRF-Token': csrfToken } })
+  signedOut.parse(response.data)
+}
 export async function checkHealth() {
   return health.parse((await api.get('/api/health')).data).data.status
 }

@@ -35,7 +35,7 @@ function Dashboard() {
   )
 }
 
-export function App() {
+export function App({ onLogout }: { onLogout?: () => void }) {
   const health = useQuery({ queryKey: ['health'], queryFn: checkHealth, retry: false })
   return (
     <div className="min-h-screen md:flex">
@@ -57,19 +57,26 @@ export function App() {
       <main className="flex-1 min-w-0">
         <header>
           <span>Local workspace</span>
-          <button
-            onClick={() => void health.refetch()}
-            disabled={health.isFetching}
-            title="Check API again"
-          >
-            <span aria-live="polite">
-              {health.isFetching
-                ? 'Checking API…'
-                : health.isError
-                  ? 'API offline · Retry'
-                  : 'API online'}
-            </span>
-          </button>
+          <div className="session-actions">
+            <button
+              onClick={() => void health.refetch()}
+              disabled={health.isFetching}
+              title="Check API again"
+            >
+              <span aria-live="polite">
+                {health.isFetching
+                  ? 'Checking API…'
+                  : health.isError
+                    ? 'API offline · Retry'
+                    : 'API online'}
+              </span>
+            </button>
+            {onLogout && (
+              <button type="button" className="logout" onClick={onLogout}>
+                Sign out
+              </button>
+            )}
+          </div>
         </header>
         <section>
           <Routes>

@@ -5,8 +5,15 @@ import helmet from 'helmet'
 import cors from 'cors'
 import { rateLimit } from 'express-rate-limit'
 import { pinoHttp } from 'pino-http'
+import { accessRouter, type ownerVerifier } from './access.ts'
 
-export function createApp(ready: () => Promise<boolean>, origin: string, quiet = false, port?: number) {
+export function createApp(
+  ready: () => Promise<boolean>,
+  origin: string,
+  quiet = false,
+  port?: number,
+  verify?: ReturnType<typeof ownerVerifier>
+) {
   const app = express()
   app.disable('x-powered-by')
   app.use(helmet())
@@ -37,6 +44,10 @@ export function createApp(ready: () => Promise<boolean>, origin: string, quiet =
       (req.headers.origin && req.headers.origin !== origin)
     )
       return next({ status: 403 })
+    // Direct loopback only. No trusted forwarding proxy.
+    delete req.headers['x-forwarded-for']
+    delete req.headers.forwarded
+    delete req.headers['x-forwarded-proto']
     next()
   })
   app.use(
@@ -48,7 +59,14 @@ export function createApp(ready: () => Promise<boolean>, origin: string, quiet =
       handler: (_req, _res, next) => next({ status: 429 })
     })
   )
-  app.use(cors({ origin, methods: ['GET'] }))
+  app.use(
+    cors({
+      origin,
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+      allowedHeaders: ['Content-Type', 'X-CSRF-Token']
+    })
+  )
   app.use(express.json({ limit: '16kb' }))
   app.get('/api/health', (_req, res) => {
     res.json(health.parse({ success: true, message: 'Running', data: { status: 'ok' } }))
@@ -57,11 +75,15 @@ export function createApp(ready: () => Promise<boolean>, origin: string, quiet =
     if (!(await ready().catch(() => false))) return next({ status: 503 })
     res.json(readiness.parse({ success: true, message: 'Ready', data: { status: 'ready' } }))
   })
+  if (verify) app.use(accessRouter(origin, verify))
+  else app.use((_req, _res, next) => next({ status: 401 }))
   app.use((_req, _res, next) => next({ status: 404 }))
   const codes = new Map<number, string>([
     [400, 'VALIDATION_ERROR'],
+    [401, 'UNAUTHORIZED'],
     [403, 'FORBIDDEN'],
     [404, 'NOT_FOUND'],
+    [409, 'CONFLICT'],
     [413, 'PAYLOAD_TOO_LARGE'],
     [429, 'RATE_LIMITED'],
     [503, 'NOT_READY']
