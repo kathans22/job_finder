@@ -13,14 +13,24 @@ function start() {
   const lag = monitorEventLoopDelay({ resolution: 10 })
   lag.enable()
   const interval = setInterval(() => {
-    console.info(JSON.stringify({ lagP95Ms: lag.percentile(95)/1e6, lagP99Ms: lag.percentile(99)/1e6,
-      samples: lag.count, rss: process.memoryUsage().rss, cpu: process.cpuUsage() }))
+    console.info(
+      JSON.stringify({
+        lagP95Ms: lag.percentile(95) / 1e6,
+        lagP99Ms: lag.percentile(99) / 1e6,
+        samples: lag.count,
+        rss: process.memoryUsage().rss,
+        cpu: process.cpuUsage()
+      })
+    )
     lag.reset()
   }, 30000)
   interval.unref()
   const server = app.listen(env.PORT, '127.0.0.1')
   server.once('listening', () => console.info('API listening on loopback'))
-  server.on('error', () => { console.error('API listener failed'); process.exitCode = 1 })
+  server.on('error', () => {
+    console.error('API listener failed')
+    process.exitCode = 1
+  })
   function stop() {
     clearInterval(interval)
     lag.disable()
@@ -30,8 +40,13 @@ function start() {
   process.once('SIGINT', stop)
   process.once('SIGTERM', stop)
 }
-try { start() } catch (error) {
-  console.error(error instanceof Error && error.message.startsWith('Invalid configuration:') ?
-    error.message : 'API startup failed')
+try {
+  start()
+} catch (error) {
+  console.error(
+    error instanceof Error && error.message.startsWith('Invalid configuration:')
+      ? error.message
+      : 'API startup failed'
+  )
   process.exitCode = 1
 }

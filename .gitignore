@@ -9,3 +9,10 @@ node_modules/
 *.xlsx
 *.dump
 storage/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.vite/
+module-*-owner-review.patch
