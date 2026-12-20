@@ -1,5 +1,7 @@
 # Job Finder high-level design
 
+MOD-01.03 uses one loopback API instance as the owner authentication boundary. The API gates private requests independently of the React route guard. Only minimal health, readiness and sign-in bootstrap are public. Authentication state is volatile and separate from PostgreSQL business records and Redis queues. No provider configuration is required.
+
 MOD-01.02 tooling runs outside the application. Node reads the existing planning and tracking documents. The CI job uses disposable Compose services on a Linux runner. No application runtime dependency, live provider connection or new persistent service is added.
 
 SESSION-019 • MOD-01.01. The frontend and Express workspaces consume @job/shared 0.1.0 for HTTP envelopes. Express probes PostgreSQL on 5433 and Redis on 6380. Both run in Compose with persistent volumes. Administrative migrations own the ledger. Readiness reports connectivity only. No queue, worker or external provider traffic.

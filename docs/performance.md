@@ -1,5 +1,7 @@
 # Performance evaluation plan
 
+SESSION-025 • PH-01 local build with access protection, Node 26.15.1 and disposable Docker services. Production API startup 474 ms. Across 90 sequential liveness calls client p50/p95 measured 3.13/4.86 ms and event loop lag p95/p99 measured 16.20/19.07 ms. These samples cover liveness only. They do not estimate login or hosted latency.
+
 SESSION-018 • Windows, 8 logical CPUs, about 7.8 GiB RAM, Node 26.15.1 compiled API on feature/ph01-initialize at 1a40c8e plus local edits. One process, PostgreSQL 18 and Redis 8 local Compose. No external traffic. Latest 90 sequential GET /api/health requests at 340 ms spacing, zero errors. Startup 363 ms including polling. Request p50 1.90 ms and p95 5.01 ms. At 30 s, 1,908 loop samples at 10 ms resolution, p95 16.21 ms, p99 16.94 ms. RSS 89,452,544 bytes. CPU user/system 437/171 ms. Earlier sample p95/p99 loop 16.21/17.37 ms. Within §33 loop targets for local liveness only. No worker or scan load. Full gate blocked on missing SQL.
 
 SESSION-017 • One Windows Node 26.15.1 smoke sample reached API liveness after 336 ms with isolated PostgreSQL and Redis, including polling. Four concurrent readiness requests returned 200. No percentile claim. API samples event loop delay p95 and RSS every 30 s. A sustained baseline and recovery measurements remain open.

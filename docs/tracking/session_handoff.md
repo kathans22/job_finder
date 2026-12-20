@@ -2,46 +2,46 @@
 
 ## 1. Session metadata
 
-SESSION-024 follows SESSION-023 • 2026-12-20 Windows PowerShell • feature/ph01-initialize. Preceding observed HEAD 817756b338f8bf3799984504316596d541a54a83. Existing author and committer unchanged.
+SESSION-027 follows SESSION-026 • 2026-12-20 15:31 IST • Codex on Windows PowerShell • feature/ph01-initialize. Started at 3ed9cee709911ef1c6da0c126aaa86c3d1187ab6. Preceding observed HEAD 0bbfbf53f608b5057b44977bf54412dbc33e478c. Module 1.3 publication checkpoint.
 
 ## 2. Assigned objective and relevant context
 
-Publish Module 1.2 on the current feature branch. No publication scope for later implementation.
+Owner approved reconciling docs/api.md, verifying and publishing Module 1.3 to feature/ph01-initialize. DEC-007, SEC-001, TEST-014 and SP-011 foundation only. The next work has separate scope in PH-02. Treat the local starter as a historical preflight. Read the current owner instruction and AGENTS.md before resuming.
 
 ## 3. Work completed and current state
 
-Overall 13/46, modules 2/25. PH-01 7/8, GATE-002 NOT_PASSED. MOD-01.01 and MOD-01.02 verified. TASK-012 and TASK-013 complete locally. BLK-011 resolved.
+Overall 14/46 (30.43%), modules 3/25. GATE-001 passed 6/6 and GATE-002 passed locally 8/8. No product count change. PH-02 0/3, MOD-02.01 0/2, GATE-003 NOT_PASSED. Application content at 0bbfbf5 includes the prior approved access repair. No schema change or live service call.
 
 ## 4. Files changed
 
-Owner applied module-1.2-hardening-owner-review.patch to the two new reference and tracking validators and their fixture suite. Earlier local changes include CI, ignores, package scripts, formatter, sources, tests and documentation. SESSION-023 changed only the three trackers.
+Source checkpoint 0bbfbf5 records the owner template, shared contract, access middleware, local UI, client and synthetic tests. Documentation checkpoint includes README.md, docs/{api,development_plan,hld,lld,performance,security,testing}.md and docs/tracking/{progress,decision,session_handoff}.md. The API guide now describes challenge, login, session and logout.
 
 ## 5. Tests actually executed
 
-Node 26.15.1 npm 11.21.3. git apply --reverse --check exit 0 and SHA-256 E2BCE3F9C7EDA1433E0724718105B907ACE02319A61EEEDE6614D35334C295F8 matched. npm run verify:tracking passed 24/24 and npm run verify exited 0. ESLint, Prettier, three workspace type checks, 12 application checks, 33 existing governance regressions, builds, offline smoke, isolated Docker recovery, real ledger safety and shared contract resolution passed. 90 liveness requests p95 4.00 ms, loop p95/p99 16.09/16.33 ms. No hosted CI evidence.
+Portable Node 26.15.1, npm 11.21.3, pg 8.23.1, local disposable Docker PostgreSQL 18 and Redis 8. npm.cmd run verify exit 0 on the starting tree with Module 1.3. Lint, formatting, types, 2 Node, 24 Vitest, 33 governance, 24 tracking, builds, offline/connected smoke, service recovery, ledger rollback, replay, runtime denial, drift and contracts passed. 90 warm liveness calls p50/p95 3.83/7.42 ms, loop p95/p99 16.20/16.60 ms. git apply --reverse --check on the owner patch passed. All 44 original references matched. git diff --cached --check and source scope and pattern scan passed. No fresh live activation or historical branch-bound validator.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-The first resume run exited 1 because Docker Desktop was stopped. Restarted the local engine and the full rerun passed. No outstanding Module 1.2 local blockers. Earlier reviewer findings on authority, scope and references were cleared on the proposed correction. Main confirmed installed files against that review packet and executed the suite. The structural validator does not confer owner permission. Keep the local API on loopback.
+BLK-012 and BLK-013 remain resolved in local scope. Seven API and seven jsdom access cases, no real browser trial. A failed logout can leave the server session alive across a full reload. Restart the local API to revoke it. BLK-014 remains open for PH-02. See progress §7. Protected file changes and branch switching are subject to active project hooks.
 
 ## 7. Decisions, assumptions and revisions
 
-NO_MATERIAL_DECISION_CHANGE. DEC-015 complete. Preserve REV-005 and REV-006, FREE_ONLY and zero configured providers. No external provider traffic.
+DEC-014 publication limited to this authorized Phase 01 scope. No new Phase 01 design decision. Owner confirmed DEC-016 and BLK-014 plan for the separate Phase 02 branch. No authority for protected merge or later modules.
 
 ## 8. Uncommitted and incomplete work
 
-Module 1.2 implementation checkpoint 6ad3c3f. Documentation checkpoint and remote tip receipt follow. Preserve local originals and patches.
+Source committed, documentation checkpoint and publication receipt follow. Remote previously 3ed9cee, Actions 50605886068 succeeded there only. Verify updated remote and hosted result separately. Preserve local originals, PDF, patches and machine-specific docs/phase-02-starter.md outside the publication.
 
 ## 9. Exact resume point
 
-Current task TASK-014 in MOD-01.03 • NOT_STARTED
+Current task TASK-015 in MOD-02.01 • NOT_STARTED
 
-Confirm the separate implementation grant before starting. Read MASTER_DEVELOPMENT/development/phases/phase_01_foundation.md Module 1.3 and mandatory recursive dependencies including business_rules/search_provider_configuration.md §15.3. Reconcile Git and prior gates, inspect docs/security.md and docs/lld.md, confirm scope for SEC-001, SP-011, DEC-007, TEST-014 and independent security review before edits. Use Node 26.15.1 and rerun both verification commands.
+Finish safe Phase 01 batch, verify remote tip and reconcile CI. Create feature/ph02-database from that verified checkpoint. Reconcile docs/database.md and the runner against TEST-015. Read MASTER_DEVELOPMENT/development/phases/phase_02_database.md and all focused dependencies including §15.3. Resolve portable migration bytes, test both 001 digests and preserve drift detection before adding SQL. Apply the approved single discovery timestamp. Keep the next branch's Git authority distinct.
 
 ## 10. Remaining work and constraints
 
-Only after approval address foundational single-user access protection. No automatic phase transition, publication, protected merge, deployment or live providers.
+TASK-015 and TASK-016 only, including TEST-071 and TEST-088. Require frozen evidence, independent review and security review, three shared repair rounds maximum. Use isolated fixtures, FREE_ONLY and zero providers. No TASK-017, live activity or deployment.
 
 ## 11. Documentation synchronization and exit
 
-Progress and decision history reconciled. Apply §§20–24, 33 and GIT-001–008. Keep this Phase 01 chat until all module gates and GATE-002 are satisfied.
+Progress, decision and handoff reconciled at the publication boundary. See the next checkpoint for push, CI and PH-02 status. No automatic advancement.

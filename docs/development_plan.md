@@ -25,7 +25,7 @@
 
 ## Mandatory task and test registry
 
-Each named function is stable within its module and owns one mandatory task with one acceptance suite. F frontend, B backend, Q database, I integration/infrastructure, H deployment, D documentation. All include tests, docs, security and performance review per §§7.1–7.2,33.4. Omitted layers are N/A because the task changes no corresponding UI, service, persistence, external boundary or hosting. Discovery is documentation only. Session storage is conditional on the approved 1.3 design. Read §28 owner mappings in [requirements](requirements.md) in addition to focal IDs.
+Each named function is stable within its module and owns one mandatory task with one acceptance suite. F frontend, B backend, Q database, I integration/infrastructure, H deployment, D documentation. All include tests, docs, security and performance review per §§7.1–7.2,33.4. Omitted layers are N/A because the task changes no corresponding UI, service, persistence, external boundary or hosting. Discovery is documentation only. Module 1.3 uses volatile sessions per DEC-007 and requires no session table. Read §28 owner mappings in [requirements](requirements.md) in addition to focal IDs.
 
 | Phase | Module | Function | TASK | Layers | Focus | Deliverable | TEST | Required evidence |
 |---|---|---|---|---|---|---|---|---|

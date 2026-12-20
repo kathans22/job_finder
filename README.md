@@ -1,8 +1,12 @@
 # Job Finder
 
-Local foundation in progress. The dashboard links to six preview pages. No account, provider or API key is needed. Access control is pending. Keep all services on loopback.
+If sign-out cannot be confirmed, restart the local API before leaving the machine. Reloading the browser can reuse a session that the server has not revoked.
 
-Use Node 26 (tested with 26.15.1 and npm 11.21.3). From the repository root run `npm ci --ignore-scripts` and `npm run dev:web`. Open http://127.0.0.1:5173. The shell works without an API. The status button retries liveness.
+Local foundation in progress. The six preview pages require owner sign-in. No provider or API key is needed. Keep all services on loopback.
+
+Use Node 26 (tested with 26.15.1 and npm 11.21.3). From the repository root run `npm ci --ignore-scripts` and `npm run dev:web`. Open http://127.0.0.1:5173. The sign-in screen needs the API to unlock the workspace.
+
+In the API process environment only, supply JOB_FINDER_PASSCODE using a private, randomly generated passcode of 16–256 characters. Keep it out of Git, command history, logs and frontend settings. A new sign-in replaces the previous session. Sign out or restart the API to revoke access. To rotate the passcode, change the environment input and restart the API.
 
 For local infrastructure set a fresh random URL-safe POSTGRES_PASSWORD in a dedicated Compose terminal. Keep credentials private. Use the same local password when reusing the PostgreSQL volume. Set up the separate runtime user as described in [storage](docs/database.md).
 

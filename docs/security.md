@@ -1,5 +1,7 @@
 # Threat model and verification matrix
 
+DEC-007 • Trust the local host and its services. Cookies are shared across ports on the same host. Keep untrusted services off the loopback host. Restart the API after suspected disclosure and replace the server-only passcode. The five-attempt limit also affects the owner and resets on API restart. No proxy or public deployment is approved.
+
 SESSION-021 • MOD-01.02. TEST-012 checks that synthetic secret markers stay out of the rendered shell, API response and response headers. The CI definition uses pinned actions, read-only contents, no persisted checkout token and no provider credentials. Tracker input is local Markdown, never executed. Treat the resulting report as structural evidence only.
 
 SESSION-019 • The real runner rolled back DDL after an injected insert failure. Replay preserved the ledger, runtime SELECT failed with 42501 and altered checksums stopped the runner. The API and client passed shared contract checks. Independent read-only code and security reviews found no outstanding material blockers for the trusted loopback scope. Reviewers inspected supplied code and evidence. Main executed the tests. Keep the service private. Authentication and CSRF remain outside this module.
@@ -12,7 +14,7 @@ SEC-001, SEC-002, SEC-003 • §§7.2E,15.1–2,29,33. TEST-004 reviews this des
 
 | Asset and boundary | Threat | Required control | Owner | Negative check | Result | Residual risk | Approval |
 |---|---|---|---|---|---|---|---|
-| Browser to API | Session theft or CSRF | Loopback locally, HTTPS elsewhere, exact origin, limited proxy trust, Helmet/CSP, constant-time passcode, throttling, expiring rotated HttpOnly SameSite cookie with Secure over TLS, revoke on logout, CSRF on mutations | 1.3 | TEST-014 expired, foreign origin, forged forwarding, anonymous download | NOT_RUN | Stolen client | Pending |
+| Browser to API | Session theft or CSRF | Loopback locally, HTTPS elsewhere, exact origin, limited proxy trust, Helmet/CSP, constant-time passcode, throttling, expiring rotated HttpOnly SameSite cookie with Secure over TLS, revoke on logout, CSRF on mutations | 1.3 | TEST-014 expired, foreign origin, forged forwarding, anonymous download | PASS API and jsdom | Stolen client or unconfirmed logout | Restart API for immediate revocation. Native browser behavior unverified. |
 | API to DB | Unauthorized resource or SQL injection | Owner through FKs, allowlisted Zod DTO and sort, parameterized SQL, private runtime role separate from migration, limits | 2.2 | TEST-017 foreign ID, invalid sort and rollback | NOT_RUN | Role misconfiguration | Pending |
 | Registry to parser | Lookalike URL, unsafe regex | Approved scopes, dot and slash boundaries, length/time limits and reviewed subset, never fetch | 4.1, 9.1 | TEST-020 and TEST-031 malformed and slow patterns | NOT_RUN | New board shapes | Pending |
 | Upload to parser | Traversal, spoofing, zip expansion | Limit size and expansion, magic bytes, isolated bounded process, cleanup, no public originals | 5.2 | TEST-023 corrupt, renamed, oversize and timeout | NOT_RUN | Parser defects | Pending |

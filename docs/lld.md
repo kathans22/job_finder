@@ -4,6 +4,20 @@ Planning outline only. [Task index](development_plan.md) and [original design](.
 
 ## 1.1–3.1 • Foundation, storage and dispatch
 
+### SESSION-024 • MOD-01.03 • TASK-014 • TEST-014
+
+SESSION-025 • After logout the mounted page suppresses cached restoration until an explicit current sign-in succeeds with an unexpired session. Failed authentication keeps this lock. A full reload creates a new page and checks the server cookie. Only confirmed server logout, expiry, replacement or restart proves revocation.
+
+Cap unused challenges at 64, evict oldest first and consume each before authentication. Reject overlapping verification with HTTP 409. Conceal content on cached navigation and recheck after pending authentication settles. Clear the query cache on lock.
+
+Owner approved local implementation only from 3ed9cee709911ef1c6da0c126aaa86c3d1187ab6. Main writer plus independent review and security review. Risky. Scope is access middleware, API startup, login UI and HTTP client, synthetic tests, smoke fixtures, architecture and tracking docs. Owner controls .env.example and shared/types additions. No business schema, real provider, provisioning, hook, prior evaluator or external publication changes. Revert only the local module diff if needed and keep any unprotected service offline.
+
+DEC-007 • Single local API instance. JOB_FINDER_PASSCODE is a server-only environment input, 16–256 characters, nonblank. No default, provider key or persistent plaintext. Derive a salted scrypt verifier once at startup and compare fixed 32-byte results with timingSafeEqual. One opaque 32-byte random session, store only its digest with independent CSRF value and eight-hour absolute deadline. Constant space, no sliding renewal. Successful login replaces any earlier session. Logout and restart revoke it. Rotate the passcode by replacing the local environment value and restarting. No shared session signing key needed. Redis or database sessions would add durable state and external failure modes. Revisit before multi-instance deployment.
+
+GET /api/auth/challenge sets a five-minute HttpOnly pre-login cookie and returns the challenge in a no-store envelope. POST /api/auth/login requires exact ALLOWED_ORIGIN, JSON, challenge cookie and matching X-CSRF-Token. Limit to five attempts per IP per 15 minutes. GET /api/auth/session returns only the authenticated CSRF token and expiry. POST /api/auth/logout requires that token and origin and invalidates the session. Responses use shared Zod envelopes. Cookies are host-only, HttpOnly, SameSite Strict, Path /, Secure over HTTPS. Loopback HTTP only in development. Never trust forwarded headers. No proxy deployment enabled.
+
+Except minimal GET health/readiness and the login handshake, deny requests without valid session before handlers including downloads and Settings. All unsafe methods require exact Origin and synchronizer token. Use 400 malformed, 401 unauthorized, 403 denied, 429 throttled. Owner principal is server-assigned. No repositories or artifacts exist yet. The UI checks the session before mounting the shell, clears query state on exit and handles 401, expiry and refocus. No browser credential persistence. Verify startup failure, login failure, throttling, cookie flags, anonymous access, forged forwarding, CSRF, rotation, expiry, logout, redaction and cache invalidation.
+
 ### SESSION-020 • MOD-01.02 • TASK-012–013
 
 Owner approved local implementation. Main only, risky due to CI and governance. Trusted base 817756b338f8bf3799984504316596d541a54a83. Scope covers formatting, package scripts and lock, test fixtures, README, docs, trackers and an owner-reviewed patch for .gitignore, .github/workflows/ci.yml, new scripts/governance and tests/governance files. Preserve existing evaluator files, historical checks, hooks, originals and shared contracts. No further Git publication. Roll back only local Module 1.2 diffs after review.

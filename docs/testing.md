@@ -1,5 +1,7 @@
 # Foundation checks
 
+TEST-014 • Run `npm exec --offline -- vitest run backend/tests/access.test.ts frontend/tests/access.test.tsx`, then `npm run verify`. The smoke fixture creates its own passcode and checks log redaction. With isolated synthetic settings, open /settings anonymously, sign in, reload, sign out, navigate back and confirm the private screen stays hidden. Repeat after API restart. Browser checks are separate from mocked component tests.
+
 ## Module 1.2
 
 TEST-012 uses locked installs, ESLint, Prettier, strict TypeScript, shared schemas and production builds. The UI mock rejects with a synthetic canary. Only the offline retry action may be displayed. An injected failing transport returns a sanitized 503 under a bounded request deadline. No HTTP provider traffic is allowed.
@@ -16,6 +18,6 @@ Use Node 26 from the root. Run npm ci --ignore-scripts, npm run typecheck, npm r
 
 With 5433, 13001 and 15173 free, npm run smoke checks missing configuration, a synthetic unavailable PostgreSQL listener, API liveness, concurrent degraded readiness, log markers and Vite startup. It does not launch external providers.
 
-DEC-015 • Run `npm run verify` from the root. Use Node 26.15.1 and local Docker with postgres:18-alpine and redis:8-alpine already cached. Free ports 5433, 6380, 13001 and 15173 first. The command runs ESLint, workspace type checks, tests, offline governance regressions, offline smoke, production builds, Docker integration and shared contract checks. Module 1.2 will extend it with verify:tracking.
+DEC-015 • Run `npm run verify` from the root. Use Node 26.15.1 and local Docker with postgres:18-alpine and redis:8-alpine already cached. Free ports 5433, 6380, 13001 and 15173 first. The command runs ESLint, workspace type checks, tests, offline governance regressions, offline smoke, production builds, Docker integration and shared contract checks. Module 1.2 added `npm run verify:tracking` to the gate.
 
 The integration test creates a random local Compose project with disposable credentials and job_finder_test. It stops and starts each dependency and probes recovery without recreating the clients. A compiled API child runs with a TCP destination guard. It checks 90 requests and a 30 s event-loop sample. An injected insert failure must roll back the real runner's first table creation. Replay must preserve the ledger, the runtime login must lack ledger access, and drift must fail. Cleanup removes only this run's resources. Never supply production credentials. Missing owner-installed files prevent a pass.

@@ -75,7 +75,7 @@ Review SOURCE-001 with TEST-020 against §13. Owner baseline applies.
 
 ### DEC-007 • Access
 
-Single passcode and expiring revocable cookie avoid multi-user complexity and browser storage exposure. Rotate on compromise. Session persistence choice awaits module design.
+Single passcode and expiring revocable cookie avoid multi-user complexity and browser storage exposure. Rotate on compromise. Persistence was deferred to module design. SESSION-024 selects a single eight-hour in-memory session with a random opaque cookie, server-side digest and separate CSRF token. Logout, replacement or restart revokes access. Reassess before scaling beyond one instance.
 
 Review SEC-001 with TEST-014 against Module 1.3. Owner baseline applies.
 
@@ -276,3 +276,13 @@ Authority | SESSION-020 | Owner | MOD-01.02 | APPROVED
 2026-12-20 • SESSION-023 follows SESSION-022. NO_MATERIAL_DECISION_CHANGE. Verified local MOD-01.02 after resumption. Git scope and next module approval remain separate.
 
 2026-12-20 • SESSION-024 • DEC-014 owner explicitly authorized Module 1.2 commits and publication on feature/ph01-initialize only. No merge or later module publication.
+
+Authority | SESSION-024 | Owner | MOD-01.03 | APPROVED
+
+2026-12-20 • SESSION-024 • DEC-007 implementation detail recorded. NO_MATERIAL_DECISION_CHANGE. Module 1.3 local implementation approved only. Module 1.2 remote tip 3ed9cee verified.
+
+2026-12-20 • SESSION-025 follows SESSION-024. Owner installed protected patch and authorized one additional bounded BLK-013 repair. Regression reproduced before fix, then 14/14 access tests passed. npm run verify exit 0. MOD-01.03 and PH-01 verified locally. No Git publication. NO_MATERIAL_DECISION_CHANGE. DEC-007 remains accepted. A failed network logout cannot establish server revocation. Restart the API if unconfirmed.
+
+2026-12-20 • SESSION-026 follows SESSION-025. NO_MATERIAL_DECISION_CHANGE. DEC-002, DEC-008, DEC-009 and DEC-025 govern the proposed PH-02 plan. DEC-016 remains PROPOSED pending owner confirmation of first_seen_at as the one stored discovery instant with first_discovered_at as its reporting alias. DEC-010 retention windows remain proposed. BLK-014 requires review before changing migration byte policy or expanding the frozen ledger fixture. No approved baseline, Git scope or module authority changed.
+
+2026-12-20 • SESSION-027 • DEC-014. Owner explicitly confirmed documentation reconciliation, verification, commit and push of eligible Module 1.3 work to feature/ph01-initialize. Preserve current identity and keep publication separate from PH-02. No protected merge.
