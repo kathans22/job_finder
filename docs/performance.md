@@ -1,5 +1,37 @@
 # Performance evaluation plan
 
+## MOD-02.02 • PERF-004
+
+Measure repository calls including pool checkout. Separate acquisition, lock round trips, statement and batch latencies. Pool max four, checkout and server statement limits 2 s, client guard 2.2 s. Bound URL batches to 500, history to 50 and attempts to the configured limits. Indexed lookups target O(log n + page size). Sorting n submitted URLs takes O(n log n) and O(n) space. Compare the same seeded scale as SESSION-028, three groups of 30, warm and contended. Record plans, buffers, bytes and throughput separately from CI assertions. Local hot read p95 target 100 ms.
+
+SESSION-031 • Candidate 007 on disposable PostgreSQL 18, local Windows, Node 26.15.1. Each row covers 90 transactions in three groups of 30 with a four-connection pool. End-to-end time includes checkout, BEGIN, time limits, read and COMMIT. The eight-reader sample queues above pool capacity. The candidate list is a routing input, with spending still gated by reserve and authorizeDispatch.
+
+| Repository | Readers | Total p50/p95/p99 ms | Checkout p95 ms | Statement p95 ms | Operations/s |
+|---|---:|---|---:|---:|---:|
+| History | 1 | 3.001/3.572/6.492 | 0.028 | 1.539 | 319 |
+| Registry | 1 | 3.066/4.734/9.204 | 0.027 | 1.946 | 300 |
+| Candidates | 1 | 2.882/3.926/4.576 | 0.029 | 2.133 | 328 |
+| History | 8 | 4.980/12.998/20.006 | 4.963 | 2.083 | 848 |
+| Registry | 8 | 7.114/11.670/14.517 | 5.992 | 3.020 | 820 |
+| Candidates | 8 | 8.056/13.870/19.675 | 8.033 | 3.960 | 576 |
+
+The prior Module 2.1 history p95 of 2.524 ms measured one query. In this run raw history was 1.349 ms, pool and transaction overhead included only in the table. Two candidate runs had maximum contended p95 of 17.999 and 13.870 ms. Both stayed below 100 ms. No production, sustained load or external-provider claim.
+
+Growth writes took 42,512 ms for 10,000 runs, 100,000 synthetic URLs and 500,000 memberships. Combined URL and membership relations used 124,575,744 bytes including indexes of 24,109,056 and 40,722,432 bytes. Added 1,000 each of windows, checkpoints, connections and modes in 291 ms. EXPLAIN (ANALYZE, BUFFERS) on the inner predicates found one row via repository_window and one via the unique batch index, three shared hits each. Candidate join selected 24 rows using live_sources with 25 shared hits. All estimates matched, zero disk reads on these warm plans. The 500-URL rollback test took 165 ms. The deliberately blocked admission took 530 ms through lease expiry and left no writes.
+
+SESSION-032 • Two installed 007 runs using the same scale, group sizes and pool. Each cell below gives the first and repeat samples. Times include pool acquisition.
+
+| Path | Readers | Total p50/p95/p99 ms | Checkout p95 ms | Statement p95 ms | Operations/s |
+|---|---:|---|---:|---:|---:|
+| history | 1 | 6.893/9.721/15.503 and 8.348/13.678/103.28 | 0.078 and 0.082 | 4.247 and 6.194 | 136 and 97 |
+| registry | 1 | 6.888/10.282/13.01 and 9.344/19.168/38.522 | 0.065 and 0.095 | 5.211 and 8.388 | 139 and 90 |
+| candidates | 1 | 8.091/14.865/16.992 and 8.805/14.333/26.135 | 0.078 and 0.092 | 5.415 and 6.441 | 117 and 103 |
+| history | 8 | 14.616/48.473/69.564 and 14.492/33.552/53.744 | 20.496 and 14.904 | 12.619 and 7.933 | 330 and 348 |
+| registry | 8 | 14.898/35.494/46.999 and 12.471/26.714/35.261 | 16.536 and 12.187 | 8.16 and 7.273 | 333 and 361 |
+| candidates | 8 | 17.088/33.495/49.943 and 13.717/25.558/42.015 | 21.173 and 13.567 | 15.108 and 6.92 | 292 and 334 |
+
+All p95 values met the 100 ms local target. The repeat had a 103.28 ms single-reader history p99. The slowdown from SESSION-031 exceeds the 15% investigation threshold. Raw history p95 also rose to 4.428 and 4.639 ms, with four buffer hits and no reads. Growth writes took 85,194 and 83,856 ms. URL and membership storage including indexes was 125,108,224 and 124,698,624 bytes. Both runs retained indexed window and stream lookups, 24 candidate rows and zero physical reads on those three plans. The 500-URL rollback took 290 and 276 ms. Blocked admission waited 546 ms in each run. Neither the migration digest nor these access paths changed. The cause of the slower timings remains unconfirmed. Repeat on a controlled host before deployment and compare checkout, statement and host load separately.
+
 ## MOD-02.01 measurement protocol
 
 Measure PERF-004 against synthetic PostgreSQL 18 data. Record exact scale, hardware, pool limits and any reduction from 100k identities and 500k observations. Compare history, active slot, eligibility, scope and stream paths with EXPLAIN (ANALYZE, BUFFERS). Measure at least three warm groups of 30 lookups per path, separate cold startup, p50/p95/p99, throughput, pool acquisition and lock waits. Include index bytes, write time and buffer use. Target local p95 ≤100 ms. Store actual timings separately from deterministic CI assertions. Stop if contention violates a cap or fence.

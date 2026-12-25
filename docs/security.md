@@ -1,5 +1,22 @@
 # Threat model and verification matrix
 
+## MOD-02.02 • TEST-017 privileges
+
+| Principal | Allowed | Denied |
+|---|---|---|
+| Migration administrator | Install reviewed schema, grants and fixture setup separately | API service, normal repository tests or runtime fallback |
+| job_repository_owner | NOLOGIN, no superuser, role creation, database creation or BYPASSRLS. Only named schema usage and required column, sequence and row operations | Ledger, credential material, runtime membership, arbitrary caller SQL and schema creation outside installation |
+| job_runtime | Existing readiness and masked projection, explicit EXECUTE on approved typed routines and approved non-sensitive projections | Base-table grants, DDL, role switching, privileged helper calls, ciphertext, credential writes, raw diagnostics and arbitrary metadata |
+| PUBLIC | No new application privilege | Schema creation and execution of all added private routines |
+
+Use invoker permissions for safe projections where possible. For necessary privileged operations, use narrowly scoped functions with static qualified objects, non-writable trusted schema, fixed search path with pg_catalog first and pg_temp last. Revoke PUBLIC execution in the installation transaction and restrict future default grants for the creating role. Grant individual signatures. Inspect effective inherited rights. Confirm the deployment administrator can create or provision the restricted non-login role before rollout. Scope role provisioning across databases explicitly, fail closed on unexpected existing roles and keep fixture-only grants out of deployment. No implicit privilege escalation if unavailable.
+
+The backend verifies the existing owner session before issuing an operation. The database trusts the backend role for that single installation, never a client-supplied identity or mutable pool setting. Resolve the current profile from trusted state. Scope historical reads to that authorized parent and derive child ownership through joins. Require matching run ID, token and lease for worker operations. Direct routine calls with forged parent IDs must fail. A compromised shared login can invoke granted operations, so this design provides no independent end-user authentication or multi-tenant isolation. Exclude credentials, sensitive resume text, protected continuation, raw provider output and artifact bytes from ordinary reads and telemetry.
+
+Treat the service login as trusted infrastructure. Untrusted clients cannot connect directly. Keep material writes disabled until a separate vault review. Test direct access, forged parent, expired evidence, permission inheritance, object shadowing, pooled connection reuse and canary leakage.
+
+SESSION-031 • The disposable 007 candidate rejected inherited owner membership, helper execution, direct profile, ledger and material reads, base writes and schema creation. Verified no public execution and a pinned search path on all 22 functions. Temporary object shadowing did not change the profile result. A synthetic canary was absent from mapped errors and stacks. The disconnect test terminated only its own disposable client. No credential handling, provider transport, external tracing or new HTTP endpoint was enabled.
+
 ## MOD-02.01 control matrix
 
 | Boundary | Denial or invariant | Negative case | Evidence |
@@ -16,7 +33,7 @@ SESSION-028 checked restricted reads and effective grants including absence of a
 
 The unique encryption version and IV pair covers retained material only. Deleting ciphertext leaves non-secret version history and removes that uniqueness check for its old IV. Keep writes disabled until the vault writer independently prevents reuse. Require a fresh single-use data key per encryption, including retries and recovery, with the wrapped key in the protected envelope. Never reconstruct a deleted credential version. Require synthetic interrupted-write, retry, restore and deletion tests before activation. No vault or key handling runs here.
 
-The administrator fixtures exercise schema constraints. TASK-017 still needs restricted transaction tests for current evidence, authorization, late revocation, multi-window reservation, settlement and delivery recipient rechecks. No provider, queue, spending or live delivery authority follows from these results.
+The administrator fixtures exercise schema constraints. SESSION-032 • TEST-017 passed on the installed 007 in both fresh and upgraded disposable databases. The restricted client exercised authorization, late revocation, multi-window reservation, settlement and delivery recipient rechecks. The two private helpers remained inaccessible. Independent security review cleared this database scope. Recheck end-to-end telemetry redaction and HTTP authorization at integration. No provider, queue, spending or live delivery authority follows from these results.
 
 DEC-007 • Trust the local host and its services. Cookies are shared across ports on the same host. Keep untrusted services off the loopback host. Restart the API after suspected disclosure and replace the server-only passcode. The five-attempt limit also affects the owner and resets on API restart. No proxy or public deployment is approved.
 
@@ -33,7 +50,7 @@ SEC-001, SEC-002, SEC-003 • §§7.2E,15.1–2,29,33. TEST-004 reviews this des
 | Asset and boundary | Threat | Required control | Owner | Negative check | Result | Residual risk | Approval |
 |---|---|---|---|---|---|---|---|
 | Browser to API | Session theft or CSRF | Loopback locally, HTTPS elsewhere, exact origin, limited proxy trust, Helmet/CSP, constant-time passcode, throttling, expiring rotated HttpOnly SameSite cookie with Secure over TLS, revoke on logout, CSRF on mutations | 1.3 | TEST-014 expired, foreign origin, forged forwarding, anonymous download | PASS API and jsdom | Stolen client or unconfirmed logout | Restart API for immediate revocation. Native browser behavior unverified. |
-| API to DB | Unauthorized resource or SQL injection | Owner through FKs, allowlisted Zod DTO and sort, parameterized SQL, private runtime role separate from migration, limits | 2.2 | TEST-017 foreign ID, invalid sort and rollback | NOT_RUN | Role misconfiguration | Pending |
+| API to DB | Unauthorized resource or SQL injection | Owner through FKs, allowlisted Zod DTO and sort, parameterized SQL, private runtime role separate from migration, limits | 2.2 | TEST-017 foreign ID, fixed history ordering and rollback | PASS at repository boundary | Role misconfiguration | Verify HTTP input rejection at integration |
 | Registry to parser | Lookalike URL, unsafe regex | Approved scopes, dot and slash boundaries, length/time limits and reviewed subset, never fetch | 4.1, 9.1 | TEST-020 and TEST-031 malformed and slow patterns | NOT_RUN | New board shapes | Pending |
 | Upload to parser | Traversal, spoofing, zip expansion | Limit size and expansion, magic bytes, isolated bounded process, cleanup, no public originals | 5.2 | TEST-023 corrupt, renamed, oversize and timeout | NOT_RUN | Parser defects | Pending |
 | Resume to model | PII or instruction injection | Local allowlist, review minimal fields, per destination consent, no raw resume, tools, identifiers or employers | 5.3, 7.1 | TEST-024 and TEST-027 contact and instruction canaries | NOT_RUN | Inference from rare skills | Pending |

@@ -298,3 +298,11 @@ Authority | SESSION-028 | Owner | MOD-02.01 | APPROVED
 2026-12-21 • SESSION-029 • DEC-014. Owner authorized eligible MOD-02.01 changes to be committed and pushed to origin/feature/ph02-database using the existing identity. Separate permission covers a local TASK-017 plan only. No implementation, publication of that plan, protected merge, live test or deployment. NO_MATERIAL_DECISION_CHANGE to persistence or provider contracts.
 
 2026-12-25 • SESSION-030 • NO_MATERIAL_DECISION_CHANGE. Resumed the existing DEC-014 publication scope for MOD-02.01 only. TASK-017 remains a local proposal pending explicit implementation and separate Git decisions.
+
+2026-12-25 • SESSION-031 • DEC-014 extended only to eligible TASK-017 commits and push on feature/ph02-database after gates. Owner approved the local seven-checkpoint plan including 007 and test harness extension under DEC-002 and DEC-025. No authority to alter historical SQL, handle secret material, merge or advance.
+
+Authority | SESSION-031 | Owner | MOD-02.02 | APPROVED
+
+2026-12-25 • SESSION-031 • BLK-015 requires the owner installation step in the approved plan. NO_MATERIAL_DECISION_CHANGE. Authorizations and original ledger remain intact. No protected-file override.
+
+2026-12-25 • SESSION-032 • NO_MATERIAL_DECISION_CHANGE. Owner installation resolved BLK-015. DEC-014 covers eligible MOD-02.02 publication only on feature/ph02-database. GATE-003 is a technical result. No authority for protected merge, deployment, live traffic, spending or PH-03 implementation.
