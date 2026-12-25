@@ -1,23 +1,8 @@
-import { Pool } from 'pg'
+import { databasePool, damaged } from '../db/pool.ts'
 import { Redis } from 'ioredis'
 
 export function dependencies(database: string, redis: string) {
-  const pool = new Pool({
-    connectionString: database,
-    max: 4,
-    connectionTimeoutMillis: 2000,
-    statement_timeout: 2000,
-    query_timeout: 2200,
-    idleTimeoutMillis: 10000
-  })
-  // Idle errors reach the pool, but a socket can also fail during checkout or release.
-  const broken = new WeakSet()
-  pool.on('connect', (client) =>
-    client.on('error', () => {
-      broken.add(client)
-    })
-  )
-  pool.on('error', () => console.warn('Database connection lost'))
+  const pool = databasePool(database)
   const cache = new Redis(redis, {
     lazyConnect: true,
     enableOfflineQueue: false,
@@ -39,7 +24,7 @@ export function dependencies(database: string, redis: string) {
       await client.query('SELECT 1')
     } finally {
       signal.removeEventListener('abort', drop)
-      if (!signal.aborted) client.release(broken.has(client))
+      if (!signal.aborted) client.release(damaged(client))
     }
     signal.throwIfAborted()
     if (cache.status !== 'ready') await cache.connect()
@@ -47,6 +32,7 @@ export function dependencies(database: string, redis: string) {
     return (await cache.ping()) === 'PONG'
   }
   return {
+    pool,
     ready: singleProbe(probe, () => cache.disconnect()),
     close: async () => {
       cache.disconnect()
