@@ -1,8 +1,36 @@
 # Critical low-level contracts
 
+## MOD-02.02 • TASK-017 low-level interface
+
+| Entry points | Required checks and safe output |
+|---|---|
+| readRegistry, updateSource | Owner authorization, coherent revision or expected-version conflict. Return a bounded aggregate and new revision. |
+| readProfile, saveProfile, replaceResume | Server-selected profile, consent and version predicates. Return a bounded profile or resume metadata. |
+| claimRun, renewLease, readHistory, appendEvent | Profile and immutable snapshot, schedule generation or current token. Return identifiers, bounded history and safe status. |
+| readEligible, reserve, authorizeDispatch, settle | Exact typed authority and operation identity. Return safe reason, attempt ID, budget status and fence only where required by the caller. No raw key access. |
+| upsertDiscoveries, commitBatch | Matching profile, run, checkpoint, stream and current lease. Return inserted flags, stable IDs and distinct counts. |
+| recordOccurrence, attachWorkbook, prepareDelivery, recordOutcome | Current schedule or run, artifact checksum, confirmation and delivery key. Return references and safe state. |
+
+Bind every value, including versions, as a parameter. Database failures use stable codes. Surface DENIED, INVALID, CONFLICT, STALE, CAPACITY, UNAVAILABLE or UNKNOWN_COMMIT without exception detail. No transaction retries for uncertain commit. Reconcile by the original unique identifier. Use one connection per transaction with automatic rollback, destruction on uncertain state and at most two retries for known serialization aborts or deadlocks of idempotent calls.
+
+| Input contract | Atomic result |
+|---|---|
+| readProfile(), saveProfile(profile), replaceResume(profile, file) | Resolve active parent. Compare version under lock. Preserve confirmation only for unchanged recipient. Purge replaced text. |
+| readRegistry(), updateSource(revision, source) | One snapshot. Lock singleton then parent. Validate child sets, reset verification and advance both versions once. |
+| claimRun(lease, revision, digest, occurrence?), renewLease(lease), readHistory(profile, cursor?), appendEvent(lease, code), finishRun(lease) | Durable request and occurrence identity, lease, historical cursor and bounded safe events. |
+| createOperation(lease, site, domain, query, slot), reserve(hold), authorizeDispatch(hold), settle(lease, attempt, evidence, receipt, result) | Shared lock order in MOD-02.01. Re-evaluate enabled destination, revision, auth, version, FREE_ONLY and DB time. Deduplicate scope IDs. All holds, counters and permits or none. Require monotonic evidence. Keep ambiguous usage charged. |
+| commitBatch(lease, attempt, batch, urls) | Bind checkpoint to operation and generation. Deduplicate and sort normalized URLs, insert distinct run memberships and query observations. Count only newly inserted memberships. Return stable IDs and insertion flags on replay. |
+| saveSchedule(profile, schedule), recordOccurrence(lease, revision, digest, occurrence), attachWorkbook(artifact, bytes), prepareDelivery(artifact, delivery), recordOutcome(profile, delivery, fence, state) | Require successful run, verified checksum and current confirmation. Keep intent generation and delivery key stable. No blind resend. |
+
+The schema owns transactional guards. No general caller-supplied SQL, privileged session setting, outbound transport, raw errors or file registry. Bind exact numerics as decimal strings and return bigint counters losslessly.
+
+The table omits the first argument, the checked-out client. Profile and source inputs carry their expected versions. Lease combines the server-selected profile, run and fence. Hold includes that lease, operation, attempt, route and decimal bound. providerSettings() exposes masked route configuration. readEligible lists structurally matching candidates only. A list entry does not authorize dispatch. The database verifies the binding against all applicable scopes, reserves each configured amount independently and compares each with the caller's ceiling. Reported remaining is reduced conservatively by outstanding usage. Unknown remote acceptance retains the permit and upstream liability. A stale fence cannot reconcile. Recovery and external receipt collection belong to later execution work.
+
+claimRun stores the current server-selected profile preferences and registry snapshot. A schedule occurrence and its run or skip share a transaction. Each completed batch records membership and observation counters separately. The replay result preserves the original run novelty. Delivery authorization checks the stored recipient confirmation through the existing delivery trigger. No raw workbook or resume content enters a result.
+
 ### MOD-02.01 • PostgreSQL contract • TASK-015 and TASK-016
 
-DEC-002, DEC-006, DEC-008, DEC-009, DEC-016 and DEC-025. This module owns SQL migrations and disposable schema tests. No controller, browser surface or queue job changes. TASK-017 will implement repositories against these signatures. API authentication stays volatile under DEC-007. A server-derived owner and explicit profile are required for private data. The single-owner registry and settings are installation-wide. Child IDs cannot override a parent.
+DEC-002, DEC-006, DEC-008, DEC-009, DEC-016 and DEC-025. This module owns SQL migrations and disposable schema tests. No controller, browser surface or queue job changes. TASK-017 implements these contracts through the restricted routines in 007. API authentication stays volatile under DEC-007. A server-derived owner and explicit profile are required for private data. The single-owner registry and settings are installation-wide. Child IDs cannot override a parent.
 
 **Apply and recover.** The administrative runner enumerates consecutive regular SQL files. Read bytes once per file, hash the original bytes and decode strictly as UTF-8. Freeze 001 to the two documented historical digests. New installations record its LF digest, existing ledgers retain exactly their recorded bytes. Every other digest must match exactly. Reject drift, gaps and deleted scripts before commit. Advisory lock 41001 spans the transaction. Bound connection, lock and statement waits to 2 s, 2 s and 5 s. Roll back the full pending suffix and close the client on failure. No startup migration or automatic down script. Time O(total script bytes), memory O(largest script + ledger entries). Test fresh and upgrade paths without altering the real migration directory.
 

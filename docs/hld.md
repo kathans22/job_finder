@@ -1,5 +1,9 @@
 # Job Finder high-level design
 
+## MOD-02.02 • Repository boundary
+
+The authenticated server selects the active profile. The worker presents a committed run ID and a current fence. A restricted pg pool shared with readiness supplies one client per transaction. Parameterized repository calls invoke bounded PostgreSQL functions. PostgreSQL commits before any external handoff. Redis, adapters, queues and HTTP remain outside this layer. The backend remains the identity boundary for this single-owner installation.
+
 ## PH-02 • MOD-02.01 storage boundary
 
 The migration owner controls DDL and the private schema ledger. The restricted runtime consumes explicit projections. The API still authenticates one owner in memory. PostgreSQL enforces relationships and owns committed history, quota liabilities, schedules and durable intents. Redis carries notifications and jobs only. A failed migration stops promotion. Do not switch to a file registry, fall back to a key from another category or accept traffic on an incompatible schema. No change to application topology or readiness in this module.

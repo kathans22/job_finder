@@ -1,5 +1,13 @@
 # Development storage
 
+## MOD-02.02 • Restricted repository access
+
+007_repository_access.sql follows 006. Installation requires a trusted administrator able to provision a dedicated NOLOGIN routine owner. PostgreSQL roles are cluster-wide. Fail closed on conflicting role names. Never change a pre-existing role to pass installation. Use a dedicated installation cluster and inspect grants first. Revoke public routine execution in the installation transaction. The restricted service login receives named callable signatures only. Protect the migration ledger, credential material and raw resume data. Replay skips applied files. On failure roll back the suffix. For applied changes use only an approved forward correction or tested isolated restoration.
+
+The 007 contract adds a profile revision, required mode scope count, explicit verified-free scope bounds, concurrency limits, attempt settings and credential configuration versions, authorization bounds and debit pricing references. Existing destinations lack the new qualification inputs and must remain ineligible until explicitly verified. Missing pricing, unsupported resets, conflicting windows and missing scope evidence fail closed. Lock the destination before changing its scope bindings, and lock the scope before editing windows. This module consumes existing windows and does not replenish balances or implement provider synchronization.
+
+All twenty runtime functions are in the repository schema. Two helpers, owner and lease, are private. Only routine ownership receives the underlying table privileges. Installation requires an administrator able to SET ROLE to the newly provisioned owner. The original migration grants still apply to the read-only masked projection.
+
 ## MOD-02.01 migration contract
 
 Use the existing administrator command only on an explicitly selected database. The test harness uses a disposable local job_finder_test database, never a working copy of user data. Application startup never runs migrations. The deployment owner must inventory prior ledger filenames and checksums, verify a backup and test restoration in isolation before any persistent rollout.
