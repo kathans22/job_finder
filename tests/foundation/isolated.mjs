@@ -14,6 +14,7 @@ import { entities } from './entities.mjs'
 import { ownership } from './ownership.mjs'
 import { accounting } from './accounting.mjs'
 import { plans } from './plans.mjs'
+import { repositories } from './repositories.mjs'
 
 const endpoint = localEndpoint(process.env.DOCKER_HOST, () =>
   spawnSync('docker',['context','inspect','--format','{{.Endpoints.docker.Host}}'],
@@ -72,7 +73,8 @@ const manifest = [
   ['003_registry_seed.sql', 'f5e6ec7bec58d101fe8bcd761a6dee611083b33066411e91e6a874db4af0b233'],
   ['004_provider_ownership.sql', '77d0006b8d693d969ad7b5228e12952a08ee575df0b669f214ba50426ee2ff64'],
   ['005_accounting.sql', '581319f9fb27ab92d56fad0bc4f945c2e73bbb42f58042cceec77616f10812ab'],
-  ['006_delivery.sql', 'aa8b773f9a83448e99ecae2dee6bede17e5123025bcb5d8d0e6d0dd4402b571f']
+  ['006_delivery.sql', 'aa8b773f9a83448e99ecae2dee6bede17e5123025bcb5d8d0e6d0dd4402b571f'],
+  ['007_repository_access.sql','a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c']
 ]
 const sha = data => createHash('sha256').update(data).digest('hex')
 const execute = promisify(execFile)
@@ -166,6 +168,45 @@ async function checkPortability(dbClient) {
   }
 }
 
+// This is a disposable, randomly named Compose project. 006 is populated before 007.
+// Both failures must leave the application ledger, role state and sentinel unchanged.
+async function populatedUpgrade(owner) {
+  const dir = await mkdtemp(join(tmpdir(),'jf-upgrade-'))
+  const scripts = join(dir,'migrations')
+  const apply = expected => runMigration(ownerUrl,dir,expected)
+  const ledger = async () => (await owner.query(
+    'SELECT filename,checksum,applied_at FROM public.schema_migrations ORDER BY filename')).rows
+  try {
+    await mkdir(scripts)
+    for (const [name] of manifest.slice(0,6)) {
+      await writeFile(join(scripts,name),readFileSync(join('backend','migrations',name)))
+    }
+    await apply(0)
+    const prior = await ledger()
+    assert.deepEqual(prior.map(r=>[r.filename,r.checksum]),manifest.slice(0,6))
+    const {rows:[sentinel]} = await owner.query('INSERT INTO profiles(active) VALUES(false) RETURNING id')
+    const name=manifest[6][0]
+    const sql=readFileSync(join('backend','migrations',name))
+    assert.equal(sha(sql),manifest[6][1])
+    await writeFile(join(scripts,name),sql)
+    await owner.query('CREATE ROLE job_repository_owner NOLOGIN')
+    try {
+      await apply(1)
+      assert.deepEqual(await ledger(),prior)
+      assert.equal((await owner.query("SELECT to_regnamespace('repository') AS id")).rows[0].id,null)
+    } finally { await owner.query('DROP ROLE job_repository_owner') }
+    await writeFile(join(scripts,'008_fixture.sql'),'SELECT 1/0;')
+    await apply(1)
+    assert.deepEqual(await ledger(),prior)
+    assert.equal((await owner.query("SELECT to_regrole('job_repository_owner') AS id")).rows[0].id,null)
+    assert.equal((await owner.query("SELECT to_regnamespace('repository') AS id")).rows[0].id,null)
+    await runMigration(ownerUrl,resolve('backend'))
+    assert.deepEqual((await ledger()).slice(0,6),prior)
+    assert.equal((await owner.query('SELECT revision FROM profiles WHERE id=$1',[sentinel.id])).rows[0].revision,'1')
+    console.log('TEST-017 populated 006 upgrade, role collision, late rollback and preserved receipts passed')
+  } finally { await rm(dir,{recursive:true,force:true}) }
+}
+
 async function checkLedger() {
   const file = 'backend/migrations/001_schema_migrations.sql'
   assert.ok(readFileSync(file,'utf8').trim())
@@ -205,6 +246,7 @@ async function checkLedger() {
       await owner.query(readFileSync(file,'utf8'))
       await owner.query('INSERT INTO public.schema_migrations(filename,checksum) VALUES($1,$2)',[first,crlf])
       manifest[0][1] = crlf
+      await populatedUpgrade(owner)
     }
     console.log('Checking application migration sequence')
     run(0)
@@ -222,7 +264,9 @@ async function checkLedger() {
       const records = await entities(owner,peer,()=>run(0))
       const bindings = await ownership(owner,reader)
       const ledgerIds = await accounting(owner,peer,{...records,...bindings})
+      // Exercise the installed routines through the restricted login.
       if (process.argv.includes('--plans')) await plans(ownerUrl,{...records,...ledgerIds})
+      await repositories(owner,reader,runtimeUrl,{...records,...bindings,...ledgerIds})
     } finally { await peer.end() }
     await owner.query("UPDATE public.schema_migrations SET checksum = repeat('0',64)")
     run(1)
@@ -261,7 +305,8 @@ async function main() {
   }
 }
 main().catch(error => {
-  const line = error.stack?.match(/(entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
+  const line = error.stack?.match(/(repository-[a-z]+|repositories|entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
+  if (error.reason) console.error('Repository failure',error.reason)
   if (line) console.error('Fixture location',line)
   console.error('Isolated verification failed:',error.code ?? 'check',error.code === 'ENOENT' ? error.path :
     error.code === 'ERR_ASSERTION' ? error.message.split('\n')[0] : '')
