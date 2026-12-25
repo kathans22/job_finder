@@ -1,5 +1,16 @@
 # Foundation checks
 
+## MOD-02.01 isolated acceptance
+
+Run npm run verify:tracking then npm run verify with the pinned Node version and cached local images. The isolated harness must reject an ambiguous Docker endpoint and clean up only its own project. Do not run db:apply against personal data for acceptance.
+
+- TEST-015 must compare ordered filenames and independent SHA-256 pins. Exercise initial rollback, real fresh migration, concurrent runners, legacy 001 replay in both directions, tamper denial, restricted runtime and late rollback with a safe retry. Preserve source edits, archives and child deletions. Race independent clients on the last active slot.
+- TEST-016 and TEST-071 must test explicit owner/category/connection/version combinations and same-connection LLM mappings, negative direct SQL, masked columns, unique outbox, delivery and schedule keys. Require no canary in telemetry.
+- TEST-088 must synchronize independent API and worker fixture sessions on the last shared unit and permit. Require one winner, zero loser residue, idempotent debit and settlement, retained uncertain consumption and rejection of stale work. Leave real service integration to its owning module.
+- Review query plans and resource samples independently. No live traffic. Validate all results again after installing any owner-reviewed SQL.
+
+SESSION-028 • Run `node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans` with the same prerequisites for the Windows 001 receipt, full business migration and opt-in PERF-004 sample. Omit --legacy-upgrade for the fresh database path used by the full gate. The harness owns its temporary project, roles, fixture credentials and volumes. Keep local ports 5433, 6380, 13001 and 15173 free. Observe rollback, replay, restricted reads, two independent run owners and single settlement. The quota race leaves two permit slots and one unit. The permit race leaves two units and one slot. Assert the exact unique constraint, one winner and unchanged loser counters in the latter. These SQL stand-ins do not execute application repositories or send requests.
+
 TEST-014 • Run `npm exec --offline -- vitest run backend/tests/access.test.ts frontend/tests/access.test.tsx`, then `npm run verify`. The smoke fixture creates its own passcode and checks log redaction. With isolated synthetic settings, open /settings anonymously, sign in, reload, sign out, navigate back and confirm the private screen stays hidden. Repeat after API restart. Browser checks are separate from mocked component tests.
 
 ## Module 1.2

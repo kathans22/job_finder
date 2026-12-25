@@ -21,7 +21,7 @@
 | DEC-013 | Artifact storage | ACCEPTED | §§17,32 | EXPORT-001 | MOD-10.01 | TEST-034 |
 | DEC-014 | Git authorization | ACCEPTED | GIT-002 | GIT-001 | — | TEST-006 |
 | DEC-015 | Verification sequencing | ACCEPTED | §23 and Modules 1.1–1.2 | REQ-001 | MOD-01.01 | TEST-011 |
-| DEC-016 | Discovery timestamp | PROPOSED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
+| DEC-016 | Discovery timestamp | ACCEPTED | §27 and Module 2.1 | REQ-004 | MOD-09.01 | TEST-031 |
 | DEC-017 | Validation fixtures | PROPOSED | §14.1 and Module 7.1 | QUERY-002 | MOD-07.01 | TEST-027 |
 | DEC-018 | Staged coding workflow | ACCEPTED | Owner PDF §§5–11 | GOV-005 | MOD-01.02 | TEST-013 |
 | DEC-019 | Verify-only Git identity | ACCEPTED | Owner PDF §11.1 and GIT-002 | GIT-002 | — | TEST-006 |
@@ -135,6 +135,8 @@ Review REQ-001 with TEST-011 against §23 and Modules 1.1–1.2. No implementati
 
 Review REQ-004 with TEST-031 against §27 and Module 2.1. No implementation authority.
 
+SESSION-028 • Owner accepted the original proposal for MOD-02.01. Store first_seen_at once as timestamptz. Project first_discovered_at from that value under §27. Retain first discovery on repeated hits. TEST-015 covers persistence, TEST-031 covers later URL processing.
+
 ### DEC-017 • Validation fixtures
 
 Part D permits grouped lowercase repair and missing-prefix repair while anti-examples require rejection. Prefix-only examples also lack bodies. Propose rejecting raw invalid input, testing optional repairs separately and treating bare prefixes as template fragments. Confirm before validator, rerun fixture suite if changed.
@@ -219,7 +221,7 @@ Original proposal, SESSION-012. The Stage 2 verifier pins earlier task receipts,
 | DEC-010 | Retention windows | Retention activation | PROPOSED |
 | DEC-012 | Hosting choice | Host selection | PROPOSED |
 | DEC-015 | Verification sequencing | Module 1.1 gate | ACCEPTED |
-| DEC-016 | Discovery timestamp | Module 2.1 schema | PROPOSED |
+| DEC-016 | Discovery timestamp | Module 2.1 schema | ACCEPTED |
 | DEC-017 | Validation fixtures | Module 7.1 validation | PROPOSED |
 
 ## 5. Superseded, rejected or deprecated decisions and revision history
@@ -286,3 +288,13 @@ Authority | SESSION-024 | Owner | MOD-01.03 | APPROVED
 2026-12-20 • SESSION-026 follows SESSION-025. NO_MATERIAL_DECISION_CHANGE. DEC-002, DEC-008, DEC-009 and DEC-025 govern the proposed PH-02 plan. DEC-016 remains PROPOSED pending owner confirmation of first_seen_at as the one stored discovery instant with first_discovered_at as its reporting alias. DEC-010 retention windows remain proposed. BLK-014 requires review before changing migration byte policy or expanding the frozen ledger fixture. No approved baseline, Git scope or module authority changed.
 
 2026-12-20 • SESSION-027 • DEC-014. Owner explicitly confirmed documentation reconciliation, verification, commit and push of eligible Module 1.3 work to feature/ph01-initialize. Preserve current identity and keep publication separate from PH-02. No protected merge.
+
+Authority | SESSION-028 | Owner | MOD-02.01 | APPROVED
+
+2026-12-20 • SESSION-028 • Owner approved DEC-016, BLK-014 portability and fixture revisions, TASK-015 and TASK-016 and creation of feature/ph02-database. No authority for TASK-017 or live services. DEC-002 and DEC-025 remain in force. Retain minimal non-secret history and remove replaced resume text under §29. DEC-010 intervals remain proposed.
+
+2026-12-21 • SESSION-028 • DEC-016 implemented in 002 and tested through discovery_times. BLK-014 resolved without changing 001 or rewriting historical receipts. NO_MATERIAL_DECISION_CHANGE since owner acceptance. Preserve the restricted runtime and synthetic-only scope. Credential writer controls in docs/security.md are prerequisites for future review. No PH-02 publication, MOD-02.02 or live authorization inferred.
+
+2026-12-21 • SESSION-029 • DEC-014. Owner authorized eligible MOD-02.01 changes to be committed and pushed to origin/feature/ph02-database using the existing identity. Separate permission covers a local TASK-017 plan only. No implementation, publication of that plan, protected merge, live test or deployment. NO_MATERIAL_DECISION_CHANGE to persistence or provider contracts.
+
+2026-12-25 • SESSION-030 • NO_MATERIAL_DECISION_CHANGE. Resumed the existing DEC-014 publication scope for MOD-02.01 only. TASK-017 remains a local proposal pending explicit implementation and separate Git decisions.

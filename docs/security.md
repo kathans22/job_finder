@@ -1,5 +1,23 @@
 # Threat model and verification matrix
 
+## MOD-02.01 control matrix
+
+| Boundary | Denial or invariant | Negative case | Evidence |
+|---|---|---|---|
+| Migration administration | No runtime DDL or ledger access, strict byte identity, atomic suffix | TEST-015 legacy bytes, tamper, missing file, interrupted upgrade and replay | PASS • SESSION-028 SQL fixture |
+| Profile and source | No unrelated parent, child or URL reassignment, no second active run | TEST-015 conflicting owner and simultaneous slot claims | PASS • SESSION-028 SQL fixture |
+| Provider | Explicit typed owner, immutable endpoint and version, no dummy key for keyless connections | TEST-016 and TEST-071 invalid combinations including NULL, insert and update | PASS • SESSION-028 SQL fixture |
+| Projection | Return safe IDs, health, reasons, dates and at most last four. Exclude secret material, native tokens, raw responses, resume content and blobs | TEST-016 canary and restricted-role projection | PASS • SESSION-028 SQL fixture |
+| Ledger | Unique attempt/window debit, monotonic settlement, scoped leases and no automatic refund for ambiguous work | TEST-088 last unit and permit, loser rollback and stale release | PASS • SESSION-028 SQL fixture |
+
+Keep sensitive continuation and encryption material separate from public projections. No secret in an exception, trace, snapshot or outbox. Freeze the endpoint and category as part of credential identity. Explicitly deny unqualified keyless and paid settings, and preserve disabled defaults.
+
+SESSION-028 checked restricted reads and effective grants including absence of administrator membership and view write privileges. Only synthetic metadata entered the view. A label is free text and the four-character limit alone cannot validate a suffix. Before allowing credential writes, screen labels, derive suffixes server-side, restrict projections to approved fields and verify synthetic secret exclusion from responses, telemetry and errors.
+
+The unique encryption version and IV pair covers retained material only. Deleting ciphertext leaves non-secret version history and removes that uniqueness check for its old IV. Keep writes disabled until the vault writer independently prevents reuse. Require a fresh single-use data key per encryption, including retries and recovery, with the wrapped key in the protected envelope. Never reconstruct a deleted credential version. Require synthetic interrupted-write, retry, restore and deletion tests before activation. No vault or key handling runs here.
+
+The administrator fixtures exercise schema constraints. TASK-017 still needs restricted transaction tests for current evidence, authorization, late revocation, multi-window reservation, settlement and delivery recipient rechecks. No provider, queue, spending or live delivery authority follows from these results.
+
 DEC-007 • Trust the local host and its services. Cookies are shared across ports on the same host. Keep untrusted services off the loopback host. Restart the API after suspected disclosure and replace the server-only passcode. The five-attempt limit also affects the owner and resets on API restart. No proxy or public deployment is approved.
 
 SESSION-021 • MOD-01.02. TEST-012 checks that synthetic secret markers stay out of the rendered shell, API response and response headers. The CI definition uses pinned actions, read-only contents, no persisted checkout token and no provider credentials. Tracker input is local Markdown, never executed. Treat the resulting report as structural evidence only.

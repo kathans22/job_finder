@@ -1,5 +1,28 @@
 # Performance evaluation plan
 
+## MOD-02.01 measurement protocol
+
+Measure PERF-004 against synthetic PostgreSQL 18 data. Record exact scale, hardware, pool limits and any reduction from 100k identities and 500k observations. Compare history, active slot, eligibility, scope and stream paths with EXPLAIN (ANALYZE, BUFFERS). Measure at least three warm groups of 30 lookups per path, separate cold startup, p50/p95/p99, throughput, pool acquisition and lock waits. Include index bytes, write time and buffer use. Target local p95 ≤100 ms. Store actual timings separately from deterministic CI assertions. Stop if contention violates a cap or fence.
+
+## MOD-02.01 • PERF-004 local sample
+
+SESSION-028 • 2026-12-21 • Windows, 8 logical CPUs, 7.78 GiB RAM, Node 26.15.1. Local Docker reported 3,984,199,680 bytes and 8 CPUs. PostgreSQL 18 capped at 512 MiB. Synthetic, single sequential reader with pool max 4, connection and statement timeouts 2 s. Cold connection 9 ms. Added 10,000 completed runs, 100,000 URLs and 500,000 run memberships across five runs, in batches of 500 URLs. Writes took 56,031 ms. History index 606,208 bytes. URL and membership indexes 23,920,640 and 40,796,160 bytes, total URL and membership relations including indexes 124,461,056 bytes. Node sampler CPU user/system 281/172 ms, final RSS 79,245,312 bytes. No server CPU or soak claim.
+
+EXPLAIN (ANALYZE, BUFFERS) before three groups of 30 warm reads per path. Times include pool acquisition. Buffers are shared hits/reads at the root. Rows are estimated/actual. The first two paths compare the same narrow synthetic table before and after indexing.
+
+| Path | Plan | Rows | Buffers | p50/p95/p99 ms | Queries/s | Pool p95 ms |
+|---|---|---|---|---|---|---|
+| History baseline | Scan + sort | 50/50 | 128/0 | 4.460/5.475/6.875 | 219 | 0.065 |
+| Same sample indexed | sample_order | 50/50 | 1/2 | 2.079/2.459/3.024 | 468 | 0.054 |
+| History | run_history | 50/50 | 4/0 | 2.044/2.524/2.784 | 472 | 0.071 |
+| Active | one_active_run | 1/1 | 2/0 | 1.718/2.169/2.319 | 569 | 0.039 |
+| Eligibility | Scan + sort | 1/0 | 1/0 | 1.781/2.205/2.401 | 555 | 0.042 |
+| Window | Scan + sort | 1/1 | 1/0 | 1.742/2.178/2.544 | 571 | 0.047 |
+| Checkpoint | Scan | 1/1 | 1/0 | 1.568/2.009/2.439 | 630 | 0.033 |
+| URL | Unique profile and URL | 1/1 | 4/0 | 1.625/2.238/2.770 | 588 | 0.032 |
+
+Scope lock round trips ranged from 0.74 to 9.16 ms over seven acquisitions including contention. No cap overrun or loser residue. All sampled p95 values were within 100 ms. Eligibility has three disabled synthetic connections, windows three rows and checkpoints one row. One-block scans here do not establish larger-scale performance. Repeat under representative concurrent repository load before deployment. See [isolated command](testing.md).
+
 SESSION-025 • PH-01 local build with access protection, Node 26.15.1 and disposable Docker services. Production API startup 474 ms. Across 90 sequential liveness calls client p50/p95 measured 3.13/4.86 ms and event loop lag p95/p99 measured 16.20/19.07 ms. These samples cover liveness only. They do not estimate login or hosted latency.
 
 SESSION-018 • Windows, 8 logical CPUs, about 7.8 GiB RAM, Node 26.15.1 compiled API on feature/ph01-initialize at 1a40c8e plus local edits. One process, PostgreSQL 18 and Redis 8 local Compose. No external traffic. Latest 90 sequential GET /api/health requests at 340 ms spacing, zero errors. Startup 363 ms including polling. Request p50 1.90 ms and p95 5.01 ms. At 30 s, 1,908 loop samples at 10 ms resolution, p95 16.21 ms, p99 16.94 ms. RSS 89,452,544 bytes. CPU user/system 437/171 ms. Earlier sample p95/p99 loop 16.21/17.37 ms. Within §33 loop targets for local liveness only. No worker or scan load. Full gate blocked on missing SQL.
