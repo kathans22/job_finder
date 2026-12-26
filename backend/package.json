@@ -8,26 +8,28 @@
   "scripts": {
     "dev": "node --env-file-if-exists=../.env src/server.ts",
     "db:apply": "node --env-file-if-exists=../.env src/db/migrate.ts",
+    "worker": "node src/worker.ts",
     "build": "tsc",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@job/shared": "0.1.0",
-    "express": "^5",
-    "helmet": "^8",
+    "bullmq": "6.9.2",
     "cors": "^2",
+    "express": "^5",
     "express-rate-limit": "^8",
-    "pg": "^8",
+    "helmet": "^8",
     "ioredis": "^5",
-    "zod": "^4",
+    "pg": "^8",
     "pino": "^10",
-    "pino-http": "^11"
+    "pino-http": "^11",
+    "zod": "^4"
   },
   "devDependencies": {
-    "supertest": "^7",
-    "@types/supertest": "^7",
-    "@types/express": "^5",
     "@types/cors": "^2",
-    "@types/pg": "^8"
+    "@types/express": "^5",
+    "@types/pg": "^8",
+    "@types/supertest": "^7",
+    "supertest": "^7"
   }
 }
