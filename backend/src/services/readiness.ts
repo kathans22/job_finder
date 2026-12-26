@@ -1,4 +1,6 @@
 import { databasePool, damaged } from '../db/pool.ts'
+import { readStatus } from '../repositories/dispatch.ts'
+import { statusProbe } from './systemStatus.ts'
 import { Redis } from 'ioredis'
 
 export function dependencies(database: string, redis: string) {
@@ -12,6 +14,15 @@ export function dependencies(database: string, redis: string) {
     maxRetriesPerRequest: 0
   })
   cache.on('error', () => console.warn('Cache unavailable'))
+  let currentPing: Promise<boolean> | undefined
+  async function checkCache() {
+    if (cache.status !== 'ready') await cache.connect()
+    return (await cache.ping()) === 'PONG'
+  }
+  const ping = () =>
+    (currentPing ??= checkCache().finally(() => {
+      currentPing = undefined
+    }))
   async function probe(signal: AbortSignal) {
     const client = await pool.connect()
     if (signal.aborted) {
@@ -27,12 +38,11 @@ export function dependencies(database: string, redis: string) {
       if (!signal.aborted) client.release(damaged(client))
     }
     signal.throwIfAborted()
-    if (cache.status !== 'ready') await cache.connect()
-    signal.throwIfAborted()
-    return (await cache.ping()) === 'PONG'
+    return ping()
   }
   return {
     pool,
+    status: statusProbe(() => readStatus(pool), ping),
     ready: singleProbe(probe, () => cache.disconnect()),
     close: async () => {
       cache.disconnect()

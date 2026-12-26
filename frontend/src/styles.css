@@ -231,3 +231,32 @@ h2 {
     flex-wrap: wrap;
   }
 }
+.worker-status {
+  margin: 24px 5% 0;
+  border-inline-start: 4px solid #43705e;
+  padding: 14px 18px;
+  background: #e7eee3;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.worker-status[data-warning='true'] {
+  border-color: #a45a14;
+  background: #fff2d9;
+  color: #613908;
+}
+.worker-status [role='status'],
+.worker-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+.worker-detail {
+  font-size: 0.8125rem;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.worker-status + section {
+  padding-top: clamp(22px, 4vw, 48px);
+}

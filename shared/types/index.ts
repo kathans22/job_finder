@@ -27,3 +27,29 @@ export const signedOut = health.extend({
   data: z.object({ signedOut: z.literal(true) }).strict()
 })
 export const loginInput = z.object({ passcode: z.string().min(1).max(256) }).strict()
+
+const service = z.enum(['ready', 'unavailable', 'unknown'])
+const activity = z.enum(['ready', 'stale', 'offline', 'draining', 'unknown'])
+const observedAt = z.iso.datetime().nullable()
+export const statusData = z.strictObject({
+  api: z.literal('online'),
+  database: service,
+  redis: service,
+  worker: activity,
+  maintenance: activity,
+  workerHeartbeatAt: observedAt,
+  maintenanceHeartbeatAt: observedAt,
+  lastReconciledAt: observedAt,
+  oldestDueLagMs: z.number().int().nonnegative().max(86400000).nullable(),
+  queuedCount: z.number().int().min(0).max(1001).nullable(),
+  degraded: z.boolean(),
+  reasons: z
+    .array(z.enum(['DATABASE', 'REDIS', 'WORKER', 'MAINTENANCE', 'OVERDUE', 'REPAIR', 'ORPHAN']))
+    .max(7)
+})
+export const systemStatus = z.strictObject({
+  success: z.literal(true),
+  message: z.string().max(80),
+  data: statusData
+})
+export type StatusData = z.infer<typeof statusData>

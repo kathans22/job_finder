@@ -12,7 +12,7 @@ function start() {
   const verify = ownerVerifier(process.env.JOB_FINDER_PASSCODE)
   delete process.env.JOB_FINDER_PASSCODE
   const clients = dependencies(env.DATABASE_URL, env.REDIS_URL)
-  const app = createApp(clients.ready, env.ALLOWED_ORIGIN, false, env.PORT, verify)
+  const app = createApp(clients.ready, env.ALLOWED_ORIGIN, false, env.PORT, verify, clients.status)
   const lag = monitorEventLoopDelay({ resolution: 10 })
   lag.enable()
   const interval = setInterval(() => {

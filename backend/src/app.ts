@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { failure, health, readiness } from '@job/shared'
+import { failure, health, readiness, systemStatus, type StatusData } from '@job/shared'
 import express, { type ErrorRequestHandler } from 'express'
 import helmet from 'helmet'
 import cors from 'cors'
@@ -12,7 +12,8 @@ export function createApp(
   origin: string,
   quiet = false,
   port?: number,
-  verify?: ReturnType<typeof ownerVerifier>
+  verify?: ReturnType<typeof ownerVerifier>,
+  status?: () => Promise<StatusData | null>
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -77,6 +78,15 @@ export function createApp(
   })
   if (verify) app.use(accessRouter(origin, verify))
   else app.use((_req, _res, next) => next({ status: 401 }))
+  app.get('/api/system/status', async (_req, res, next) => {
+    try {
+      const data = await status?.()
+      if (!data) return next({ status: 503 })
+      res.json(systemStatus.parse({ success: true, message: 'System status', data }))
+    } catch {
+      next({ status: 503 })
+    }
+  })
   app.use((_req, _res, next) => next({ status: 404 }))
   const codes = new Map<number, string>([
     [400, 'VALIDATION_ERROR'],

@@ -1,3 +1,4 @@
+import { WorkerStatus } from './WorkerStatus'
 import { Link, NavLink, Route, Routes } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { checkHealth } from './services/api'
@@ -78,6 +79,7 @@ export function App({ onLogout }: { onLogout?: () => void }) {
             )}
           </div>
         </header>
+        {onLogout && <WorkerStatus />}
         <section>
           <Routes>
             <Route path="/" element={<Dashboard />} />

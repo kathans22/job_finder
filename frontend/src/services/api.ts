@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { z } from 'zod'
-import { accessSession, failure, health, loginChallenge, signedOut } from '@job/shared'
+import { accessSession, failure, health, loginChallenge, signedOut, systemStatus } from '@job/shared'
 
 const origin = z
   .url()
@@ -55,4 +55,8 @@ export async function signOut(csrfToken: string) {
 }
 export async function checkHealth() {
   return health.parse((await api.get('/api/health')).data).data.status
+}
+export async function checkSystem(signal: AbortSignal) {
+  const response = await api.get('/api/system/status', { signal })
+  return systemStatus.parse(response.data).data
 }
