@@ -1,5 +1,31 @@
 # Threat model and verification matrix
 
+## MOD-03.01 • SESSION-038 installed maintenance guard
+
+BLK-018 resolved • The installed digest matched the reviewed patch. Contended settlement failed closed after deadline or independent lease expiry with unchanged accounting. A valid delayed settlement succeeded once. Evidence withdrawal after claim denied dispatch. Preserve the historical finding and the restriction to disposable databases.
+
+TASK-019 • The operator route reuses the session, host, origin, rate limit and no-store checks. The restricted database function returns only aggregates. The browser keeps observations in component state and cancels the request on unmount or page changes. The disposable API restart rejected the old cookie. A fresh login observed the existing worker and stale maintenance separately.
+
+Unauthorized, wrong-origin, wrong-host and missing CSRF samples left the protected observation, database and Redis counters at zero. Expiry and throttling blocked additional probes. The full signed-in UI check used only a generated login with loopback API and jsdom. It observed an offline worker, then cleared the indicator and query cache on sign-out. No session, login or fixture key was printed. No external provider was configured or contacted.
+
+### SESSION-037 before installation
+
+BLK-018 candidate • The maintenance operation remains locked through settlement. The new guard checks the original lease before accepting renewal, independently of the action lease. The disposable test confirmed lock contention with pg_blocking_pids. JF001 rejected expired claims, late settlement and independent lease expiry. Stale fences, invalid caps and wrong origins failed closed. A valid delayed settlement released one hold and replay failed. A foreign key prevented removal of the referenced authority. Independent text reviewers assessed the correction and supplied results. Confirm installed bytes and rerun before closure.
+
+### SESSION-036 reproduction
+
+BLK-018 • High. The installed 008 execution.transition accepted SETTLE after its independent maintenance authorization expired while waiting for a quota window. The action lease remained live. The final flow deadline check cannot establish maintenance authorization. The fixture deliberately rolled back and verified unchanged accounting. The risk is settlement or permit release without current authority. Keep the worker off persistent data. Require a post-wait check and negative deadline and lease cases plus a valid control before promotion. See tests/foundation/queue-recovery.mjs, maintenanceDeadline.
+
+| Boundary | Threat | Control | Verification |
+|---|---|---|---|
+| Redis to worker | Forged or replayed job, cross-owner reference | Strict ID and generation, independent fixture enrollment, DB-derived action and owner, current epoch and lease, deny legacy bypass | TEST-018 PASS in isolated fixtures |
+| Handoff and settlement | Missing receipt, hostile evidence or double release | Quarantine unresolved attempt, retain exposure, reject evidence substitution, release proven abandoned holds only once | TEST-095 and TEST-106 PH-03 cases PASS |
+| Worker to owner UI | Disclosure, stale success or probes before authorization | Aggregate projection after session check, no-store, expire stale data, synthetic canaries in failed jobs, logs and caches | TEST-019 isolated API and jsdom PASS |
+
+Require isolated service identity beyond port and DB name. No credential, endpoint, transport, live test or provider authorization. Independent security review of implemented controls remains mandatory.
+
+SESSION-035 • The isolated candidate rejected helper execution, role assumption, public schema shadowing, table updates, wrong binding, old incarnation, stale fence and mismatched or oversized late evidence. The runtime function allowlist and absence of PUBLIC execution were checked on the candidate. The settlement rollback and forced-stop cases preserved the original liability. The reviewers assessed limited text packets, without independent execution. Recheck these on installation, including tag and cross-attempt substitution, changed binding during waits, Redis identity loss, maintenance deadline expiry under lock and canaries in failed jobs and telemetry. Use fixed public status messages. No trusted production receipt source is implemented.
+
 ## MOD-02.02 • TEST-017 privileges
 
 | Principal | Allowed | Denied |

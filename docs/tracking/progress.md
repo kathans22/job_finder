@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-032 • 2026-12-25 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/ph02-database. Preceding HEAD 415ff5e5495786512c8b0e2b056e0604dd88c10e. Stage 3 pilot separately at 8ed55a2.
+Job Finder • v3.5 plus Git addendum • SESSION-038 • 2026-12-26 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/ph03-queue-foundation. Preceding HEAD 594adec7e07a5900220d08ca45529e9ee2e47937. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -15,7 +15,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-00 | VERIFIED | 6/6 | 100% | GATE-001 | PASSED | REV-005 planning only, awaiting owner review | Owner scope |
 | PH-01 | VERIFIED | 8/8 | 100% | GATE-002 | PASSED | 1.1–1.3 authorized | GATE-001 |
 | PH-02 | VERIFIED | 3/3 | 100% | GATE-003 | PASSED | MOD-02.01 and MOD-02.02 approved | GATE-002 |
-| PH-03 | NOT_STARTED | 0/2 | 0% | GATE-004 | NOT_PASSED | Not approved | GATE-003 |
+| PH-03 | VERIFIED | 2/2 | 100% | GATE-004 | PASSED | MOD-03.01 approved | GATE-003 |
 | PH-04 | NOT_STARTED | 0/2 | 0% | GATE-005 | NOT_PASSED | Not approved | GATE-004 |
 | PH-05 | NOT_STARTED | 0/3 | 0% | GATE-006 | NOT_PASSED | Not approved | GATE-005 |
 | PH-06 | NOT_STARTED | 0/2 | 0% | GATE-007 | NOT_PASSED | Not approved | GATE-006 |
@@ -31,7 +31,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-16 | NOT_STARTED | 0/1 | 0% | GATE-017 | NOT_PASSED | Not approved | GATE-016 |
 | PH-17 | NOT_STARTED | 0/2 | 0% | GATE-018 | NOT_PASSED | Not approved | GATE-017 |
 
-Overall 17/46 (36.96%). Technical phases 3/18. Implementation modules 5/25. Full-lifecycle requirements 0/75 verified. PH-02 complete. PH-03 awaits fresh approval.
+Overall 19/46 (41.3%). Technical phases 4/18. Implementation modules 6/25. Full-lifecycle requirements 0/75 verified. PH-03 complete. PH-04 not approved.
 
 | Module | Verified/mandatory | Percent | Gate |
 |---|---|---|---|
@@ -40,7 +40,7 @@ Overall 17/46 (36.96%). Technical phases 3/18. Implementation modules 5/25. Full
 | MOD-01.03 | 1/1 | 100% | PASSED |
 | MOD-02.01 | 2/2 | 100% | PASSED |
 | MOD-02.02 | 1/1 | 100% | PASSED |
-| MOD-03.01 | 0/2 | 0% | NOT_PASSED |
+| MOD-03.01 | 2/2 | 100% | PASSED |
 | MOD-04.01 | 0/2 | 0% | NOT_PASSED |
 | MOD-05.01 | 0/1 | 0% | NOT_PASSED |
 | MOD-05.02 | 0/1 | 0% | NOT_PASSED |
@@ -84,8 +84,8 @@ Join TASK and TEST to the [registry](../development_plan.md) for objective, laye
 | PH-02 | MOD-02.01 | Entities | TASK-015 | Q | REQ-002 SOURCE-001 SOURCE-002 | DEC-002 | Yes | VERIFIED | TEST-015 | — |
 | PH-02 | MOD-02.01 | Accounting | TASK-016 | Q | KEY-005 LLM-001 PIPE-005 SP-002 SP-004 SP-007 SP-009 | DEC-008 | Yes | VERIFIED | TEST-016 | — |
 | PH-02 | MOD-02.02 | Repositories | TASK-017 | BQ | REQ-002 PERF-004 | DEC-002 | Yes | VERIFIED | TEST-017 | — |
-| PH-03 | MOD-03.01 | Worker | TASK-018 | BIQ | PIPE-005 PIPE-006 PIPE-007 DEPLOY-002 PERF-002 PERF-003 SP-007 SP-008 SP-009 | DEC-003 | Yes | NOT_STARTED | TEST-018 | — |
-| PH-03 | MOD-03.01 | Readiness | TASK-019 | FB | DEPLOY-002 | DEC-003 | Yes | NOT_STARTED | TEST-019 | — |
+| PH-03 | MOD-03.01 | Worker | TASK-018 | BIQ | PIPE-005 PIPE-006 PIPE-007 DEPLOY-002 PERF-002 PERF-003 SP-007 SP-008 SP-009 | DEC-003 | Yes | VERIFIED | TEST-018 | — |
+| PH-03 | MOD-03.01 | Readiness | TASK-019 | FB | DEPLOY-002 | DEC-003 | Yes | VERIFIED | TEST-019 | — |
 | PH-04 | MOD-04.01 | Sources | TASK-020 | BQ | SOURCE-001 SOURCE-002 SOURCE-003 PERF-004 SP-003 | DEC-006 | Yes | NOT_STARTED | TEST-020 | — |
 | PH-04 | MOD-04.01 | Websites | TASK-021 | F | SOURCE-002 SOURCE-003 | DEC-006 | Yes | NOT_STARTED | TEST-021 | — |
 | PH-05 | MOD-05.01 | Preferences | TASK-022 | FBQ | REQ-003 PRIV-001 SP-005 | DEC-004 | Yes | NOT_STARTED | TEST-022 | — |
@@ -140,9 +140,9 @@ See [review](../rev-005-review.md) and [module responsibilities](../development_
 | SP-004 | 2,6,8 | TASK-016, TASK-026, TASK-029 | TEST-077, TEST-089, TEST-090, TEST-091, TEST-096, TEST-097, TEST-118 | NOT_RUN |
 | SP-005 | 5,7,8,12 | TASK-022, TASK-027, TASK-029, TASK-036 | TEST-099, TEST-100, TEST-109 | NOT_RUN |
 | SP-006 | 6,8,12 | TASK-026, TASK-029, TASK-037 | TEST-076, TEST-078, TEST-079, TEST-080, TEST-115 | NOT_RUN |
-| SP-007 | 2,3,6,8,12 | TASK-016, TASK-018, TASK-026, TASK-029, TASK-037 | TEST-088, TEST-092, TEST-093, TEST-094, TEST-095, TEST-098 | TEST-088 PASS, remaining NOT_RUN |
+| SP-007 | 2,3,6,8,12 | TASK-016, TASK-018, TASK-026, TASK-029, TASK-037 | TEST-088, TEST-092, TEST-093, TEST-094, TEST-095, TEST-098 | TEST-088 PASS, TEST-095 PH-03 PASS, remaining NOT_RUN |
 | SP-008 | 3,6,12,14 | TASK-018, TASK-026, TASK-037, TASK-041 | TEST-081, TEST-082, TEST-083, TEST-084, TEST-085, TEST-086, TEST-087 | NOT_RUN |
-| SP-009 | 2,3,8,12 | TASK-016, TASK-018, TASK-029, TASK-037 | TEST-102, TEST-103, TEST-104, TEST-105, TEST-106, TEST-107 | NOT_RUN |
+| SP-009 | 2,3,8,12 | TASK-016, TASK-018, TASK-029, TASK-037 | TEST-102, TEST-103, TEST-104, TEST-105, TEST-106, TEST-107 | TEST-106 PH-03 PASS, remaining NOT_RUN |
 | SP-010 | 9,10,11,16 | TASK-031, TASK-033, TASK-035, TASK-044 | TEST-101, TEST-108, TEST-119 | NOT_RUN |
 | SP-011 | 1,6,8,13 | TASK-014, TASK-025, TASK-029, TASK-040 | TEST-110 | NOT_RUN |
 | SP-012 | 1,8,13,15,17 | TASK-009, TASK-029, TASK-040, TASK-042, TASK-043, TASK-046 | TEST-111, TEST-112, TEST-114, TEST-116, TEST-117 | NOT_RUN |
@@ -161,6 +161,8 @@ SESSION-021 and SESSION-022 • MOD-01.02 • Node 26.15.1, npm 11.21.3, Windows
 | TEST-015 | SESSION-028 fresh and historical 001 upgrade through 006. Atomic rollback, lock timeout, drift, ordered checksums, entity CRUD, stable seed replay and one active slot passed. | PASS |
 | TEST-016 | SESSION-028 typed operations, immutable owners, schedule, outbox, delivery, URL observations and duplicate rejection in disposable PostgreSQL 18. | PASS |
 | TEST-017 | SESSION-032 installed 007, fresh and populated upgrade, restricted role, recovery, registry races, replay, scoped quota and permit contention, expired leases, settlement, delivery and PERF-004 passed. | PASS |
+| TEST-018 | SESSION-038 installed 008, contention, forced exits, late ACKs, replacement Redis, single completion, quota isolation, backpressure and shutdown. PH-03 TEST-095 and TEST-106 passed in disposable fixtures. | PASS |
+| TEST-019 | SESSION-038 independent heartbeat and maintenance, startup, lag, credential and session isolation, throttling, outage, fresh API login with active worker, React sign-in and logout, 30-minute idle and five-client load. | PASS |
 | TEST-071 | SESSION-028 cross-owner, category, route, endpoint, null and credential version rejection. Masked runtime projection and privilege checks passed. | PASS |
 | TEST-088 | SESSION-028 two synthetic clients on distinct runs. One winner per last unit and last permit, zero loser residue, unknown liability retained, fenced release and single settlement. | PASS |
 
@@ -298,6 +300,9 @@ Phase 00 uses documentation acceptance per [exit rules](../development_plan.md).
 | BLK-013 | High | TASK-014 | Failed logout followed by invalid login and cached restoration. Repair budget exhausted. | Resolved SESSION-025 • owner granted one extra round, regression passed |
 | BLK-014 | High | TASK-015 | Git LF and Windows CRLF for 001 differed. Single-row assumption prevented new migrations. | Resolved SESSION-028 • pinned initial digests, exact later bytes and ordered manifest passed. |
 | BLK-015 | High | TASK-017 | Protected migration 007 required owner installation. | Resolved SESSION-032 • reverse check and SHA-256 matched, fresh and populated upgrade passed. |
+| BLK-016 | High | TASK-018 | SQL 42702, lint, formatting and initial repair limit. | Resolved SESSION-035 • owner authorized 3 additional rounds. All 6 used. No further repair authority. |
+| BLK-017 | High | TASK-018 | Protected migration and shared types required owner installation. | Resolved SESSION-036 • reverse check and SHA-256 matched. Installed gate work remains. |
+| BLK-018 | High | TASK-018 | TEST-095 returned success after the maintenance deadline elapsed behind the quota window lock. Action lease was valid. | Resolved SESSION-038 • owner correction installed, reverse check, fresh and populated retest passed. |
 
 DEC-016 accepted in SESSION-028. DEC-017 remains for later query validation.
 
@@ -319,7 +324,7 @@ REV-006 • 2026-12-17 • SESSION-014. DEC-027 and DEC-028 approved. Successor 
 
 ## 9. Upcoming work
 
-Stop after GATE-003. In a new PH-03 chat reconcile the published tip, CI and prior gates before planning MOD-03.01 TASK-018 / TEST-018. Fresh approval required.
+Stop at GATE-004. New chat for PH-04 / MOD-04.01 planning, TASK-020 and TEST-020 only after fresh owner approval.
 
 ## 10. Progress changelog
 
@@ -487,3 +492,67 @@ SESSION-031 exit • npm.cmd run verify:tracking exit 0 (24 cases). npm.cmd run 
 2026-12-25 • SESSION-032 follows SESSION-031. Owner applied the reviewed patch. Installed LF 007 SHA-256 a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c matched the pinned manifest. Reverse check passed. BLK-015 resolved. On Node 26.15.1 and Docker 29.6.2, npm.cmd run verify:tracking, npm.cmd run verify and node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans exited 0. Fresh and populated databases passed TEST-015–017 and the PH-02 portions of TEST-071 and TEST-088. Independent code and security reviews cleared the installed scope. No repair rounds consumed. PERF-004 repeated after variance, peak read p95 48.473 ms. See [measurements](../performance.md). GATE-003 PASSED. No live tests, deployment or PH-03 authorization.
 
 GIT-008 • Four prior PH-02 commits through 415ff5e, matching origin on entry and successful Actions 51751712595. Five TASK-017 checkpoints 89d616c, 481152c, 86a5105, ffa1b52, ec99591 cover design, transactions, repositories, restricted routines and fixtures. Nine phase commits observed through ec9959163afd7dfee74f985d8a34a68006456072. Final evidence checkpoint closes the six-commit batch for seven approved review groups. Dependent routines, manifest and fixtures stay together. The small number of coherent changes accounts for variance from the advisory 150–200. Verify final hash, push and CI separately in the exit report and reconcile next session.
+
+2026-12-25 • SESSION-033 follows SESSION-032. PH-03 reconciliation and detailed planning only on feature/ph02-database at b07841f8d5416005dbf62244d537fe243a49223b. Prior evidence checkpoint b07841f closes the six-commit TASK-017 batch, ten PH-02 commits total. Origin branch and owner identity matched. GitHub Actions workflow 461186642 lists successful run 51776190656. Direct run, suite 139935925558 and job 160064775148 agree on HEAD. Branch-filtered listing still ends at 415ff5e and SHA filter omitted the run. Remote main c1bb74f includes the separate Stage 3 pilot. Local origin/main 9d85ab9 is stale. No ref changes. This product branch has Stage 1 and Stage 2 only, main writer. No historical runner edits or live activation trials.
+
+GATE-001 planning evidence reconciled. GATE-002 and GATE-003 remain PASSED. BLK-015 resolved, installed 007 SHA-256 a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c. Windows PowerShell with isolated Node 26.15.1, npm 11.21.3, pg 8.23.1 and Docker 29.6.2. Entry npm.cmd run verify:tracking, npm.cmd run verify and node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans exited 0. 24 tracking, 2 Node, 28 Vitest and 33 governance cases. Readiness 503 then 200 with isolated dependencies, service recovery, ledger, populated upgrade, TEST-015–017 and database portions of TEST-071 and TEST-088 passed. PERF-004 peak sampled repository p95 13.424 ms. No worker measurements.
+
+Local proposal docs/module-3.1-plan.md SHA-256 f5ae29bdaec417ec1fb535b3e7153b45ee554ecc613a306ea59f0a0cfd211655. Main owns this local file and planning notes only in docs/hld.md, docs/lld.md, docs/testing.md, docs/security.md, docs/performance.md and the three trackers. Independent text reviews flagged old lease access, lost receipt, late ACK races, evidence substitution, fixture isolation and session cleanup. Proposed cases cover these risks. No implementation review or gate credit. TASK-018 and TASK-019 remain NOT_STARTED. TEST-018, TEST-019, TEST-095 and TEST-106 NOT_RUN. PH-03 and MOD-03.01 0/2. Overall 17/46, 36.96%, 5/25 modules, 3/18 phases. No repair rounds. No implementation, live calls, spending or deployment.
+
+GIT-008 • Zero prompt and PH-03 commits. Eight proposed review groups reflect the actual scope within the advisory 150–200 guidance. No branch creation, staging, commit, push, merge or new hosted run. Preserve owner materials and local plans. Recheck tracking and full verification after documentation edits and report final outcomes at exit.
+
+2026-12-25 • SESSION-034 follows SESSION-033. Owner approved A–D including MOD-03.01, TASK-018 and TASK-019, additive 008, BullMQ and eligible commits and safe batch push after verification to feature/ph03-queue-foundation. Created that local branch at b07841f8d5416005dbf62244d537fe243a49223b matching PH-02 on origin. Owner switch required by the active hook. Entry npm.cmd run verify:tracking and npm.cmd run verify exited 0 on pinned Node 26.15.1 and Docker 29.6.2. Prior gates passed and SESSION-033 plan digest and migration 007 matched. Exact scope, eight checkpoints and rollback as approved. Main writer only. TASK-018 NOT_STARTED → IN_PROGRESS. Freeze docs/testing.md SHA-256 c8a2ba5aad00a883e5dc4b18749aba362fa3024f00eb897904a293e187c81c71 and docs/lld.md SHA-256 04bc5c61cf34e3c657b314cc75f43df1eac759509953b44ad915a1405cf360a7 at design checkpoint. No task credit.
+
+Authority | SESSION-034 | Owner | MOD-03.01 | APPROVED
+
+2026-12-25 • SESSION-034 • TASK-018 IN_PROGRESS → BLOCKED. BLK-016. Main writer installed bullmq 6.9.2 with scripts disabled. npm.cmd ci --ignore-scripts --no-fund --no-audit exit 0, ioredis 5.11.1 deduplicated. Transitive node-abort-controller 3.1.1 deprecated. Local worker, queue contracts, dispatch repository, lifecycle and test drafts only. Protected migration 008 and status schema are uninstalled candidates in PH03-owner.patch, SHA-256 5ed9c8c84ea7dfa763538caba24601b3b6a9bd51acd29a1b71f611ddb25b71a9. DO NOT APPLY this failing patch. No changes to 001–007 or shared types. Temporary candidate loader in tests/foundation/isolated.mjs requires --queue-review and a pinned digest. Exclude from release and replace with installed migration manifest and required checks before integration.
+
+Shared TASK-018 repairs 3/3, main only. Round 1 addressed TS2571 on Redis config. npm.cmd run typecheck -w backend exit 0 after correction. Round 2 corrected candidate SQL 42601 at offset 3910 and disabled inherited synthetic bindings. Round 3 isolated the active profile after the prior PH-02 delivery race caused 23505, with further lock and ownership checks. Each node tests/foundation/isolated.mjs --database-only --queue-review run exited 1. Final candidate SQL SHA-256 5a4a50a57216748fb193c1bb0c4cd7b8c33cba9d8fed6837f58e110d61670ab6 reached TEST-018 rollback, duplicate claim, legacy denial, late ACK, wait, wake and cancel. PostgreSQL 42702 at execution.transition line 39, mode parameter and search_connection_modes column conflict. No further task edits. Independent reviewers assessed earlier candidate descriptions only. Full review, performance, Redis-loss, receipt and shutdown evidence remain pending.
+
+npm.cmd run typecheck, npm.cmd test and npm.cmd run build exit 0. 2 Node and 30 Vitest cases. npm.cmd run lint exit 1 on lifecycle.ts prefer-const for two timers. npm.cmd run format:check exit 1 on six worker files. No waiver. TEST-018 incomplete, TEST-095 and TEST-106 incomplete, TEST-019 NOT_RUN. Progress unchanged. See exit report for final tracking and full gates.
+
+GIT-008 • No staging, commits or push. Local feature/ph03-queue-foundation created at b07841f. Active checkout still feature/ph02-database due to protected branch switching. Owner action required. No new CI, protected merge, provider traffic, spend or deployment.
+
+2026-12-25 • SESSION-035 follows SESSION-034. Owner confirmed branch switch to feature/ph03-queue-foundation and authorized up to three additional shared TASK-018 repairs under BLK-016 only. A–D remain active. Baseline b07841f8d5416005dbf62244d537fe243a49223b and prior CI job success confirmed. SESSION-033 plan and frozen design, acceptance and 007 hashes matched. Entry npm.cmd run verify:tracking exit 0, npm.cmd run verify exit 1 at the known lifecycle.ts lint errors. TASK-018 BLOCKED → IN_PROGRESS. Reserve round 4 of 6 for SQL 42702 and lint and format corrections. No acceptance changes or gate credit.
+
+SESSION-035 • Round 4 passed lint, format:check, typecheck and node tests/foundation/isolated.mjs --queue-review on 39467c26. Reserve round 5 of 6 for restart inspection, expired reserved permit, evidence binding, delivery ownership and recovery cases. The first Redis loss case advanced inspection time manually. The next test must recover without that aid. No installation.
+
+2026-12-26 • SESSION-035 resumed after interruption. Same approved HEAD, branch, hashes and empty index. Docker Desktop restarted, npm.cmd run verify:tracking and npm.cmd run verify passed before resuming round 5. Round 5 candidate SQL SHA-256 85ca0a45ea98f94267635285163e137d64501444624900133a98b28b09ecfa36 passed node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans --queue-review and node tests/foundation/isolated.mjs --queue-review. npm.cmd run format:check and typecheck passed. npm.cmd run lint exit 1 on queue-recovery.mjs:18 no-unused-vars worker. Reserve round 6 of 6, main writer, for that failure and review checks against the same SQL. No further corrective rounds authorized. Independent reviewer and security_reviewer assessed closed candidate packets only, no promotion.
+
+2026-12-26 • SESSION-035 • Main used round 6 of 6. npm.cmd run lint exit 0. node tests/foundation/isolated.mjs --queue-review exit 0 on isolated PostgreSQL 18 and Redis 8. Candidate TEST-018 covered atomic rollback and replay, scheduled race, legacy denial, duplicate claim, stale ACK, delayed wake, retry and poll caps, original and replacement delivery, backlog 64 with maintenance, startup Redis loss recovery and shutdown. TEST-095 covered concurrent settlement, rollback, uncertainty and expiry while waiting on the permit. TEST-106 covered one protected reference across restart and forced termination between handoff and receipt, with no duplicate submission. Effective runtime and PUBLIC grants checked. Scoped independent text reviews r5_review and r5_security reported no confirmed candidate installation blocker. No installed implementation certification. See security and performance for gaps.
+
+TASK-018 IN_PROGRESS → BLOCKED on BLK-017. git apply --check --whitespace=error PH03-owner.patch exit 0. Patch SHA-256 a25dbf8e7c1d6d0b8cabb57712d30753561e506ea541cddfbf760e0dc44a1351. Only 008 and shared/types/index.ts are proposed. Do not stage the patch. Replace the temporary loader after installation. Verify installed paths and effective grants, migration rollback, replay and drift, remaining frozen cases, agent reviews, §33.4 and full gates before credit. No PH-03 Git checkpoint or CI. No live calls or spending. Exit tracking and full gate results in the session report.
+
+2026-12-26 • SESSION-036 follows SESSION-035. TASK-018 BLOCKED → IN_PROGRESS. Verified owner installation, patch reverse check and prior recorded hashes including shared types normalized to LF. Git identity, root, branch, base, published PH-02, CI suite and job matched. Branch-filtered listing stale. Pinned npm.cmd run verify:tracking passed, entry npm.cmd run verify stopped at the expected seven-entry manifest assertion in isolated.mjs:255 after 008 installation. Replace the temporary loader under the existing plan. No reset of the six consumed TASK-018 corrective rounds. Main writer, approved PH-03 only.
+
+SESSION-036 • Installed backend/migrations/008_queue_foundation.sql SHA-256 85ca0a45ea98f94267635285163e137d64501444624900133a98b28b09ecfa36 and LF-normalized shared/types/index.ts SHA-256 70b549845db897f589463450a342db1b66d180706eb8eadf30a08cf28fc0942b matched. git apply --reverse --check PH03-owner.patch exit 0. Main pinned 008 in tests/foundation/isolated.mjs, preserved historical late failure and added populated 007, rollback after 008 and legacy intent isolation. No owner patch dependency. Node 26.15.1 npm 11.21.3 Docker 29.6.2. npm.cmd run lint, npm.cmd run verify:tracking, node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans and npm.cmd run verify passed before the new lock-wait regression. The installed suite ran through BullMQ recovery and graceful shutdown. No PH-03 gate credit.
+
+SESSION-036 • TASK-018 IN_PROGRESS → BLOCKED on BLK-018. Independent reviewers r5_review and r5_security flagged the post-wait authorization gap from the supplied installed SQL excerpts. New synthetic checks in tests/foundation/queue-{storage,recovery,worker}.mjs. npm.cmd run lint exit 0. node tests/foundation/isolated.mjs --database-only exit 1 at TEST-095 maintenanceDeadline. Confirmed pg_blocking_pids, expired independent deadline and live action lease. Expected JF001, observed accepted. The test explicitly rolled back and checked the original window, debit, action and permit. Prior checks passed including legacy writer fencing, competing repairers, reassigned permit, late cancellation evidence and restart during a delayed wake. No corrective edits or repair budget reset. See exit report for final gates. No Git publication, provider calls, spending, deployment or phase advancement.
+
+2026-12-26 • SESSION-037 follows SESSION-036. Owner explicitly authorized a single additional corrective round under BLK-018 for TASK-018, limited to unpublished 008 in disposable tests. Main reserves round 7 of 7 for TEST-095 acceptance after maintenance deadline expiry behind the window lock. TASK-018 BLOCKED → IN_PROGRESS. Reconciled original owner patch reverse check, 001–007, original 008, shared types, frozen plan, LLD and tests, approved branch and base, owner Git identity, prior job and suite. Branch listing remains stale. No change to approval boundaries or gate credit. Entry npm.cmd run verify:tracking passed. npm.cmd run verify exit 1 reproduced the expected TEST-095 deadline acceptance on the unchanged installed SQL before repair.
+
+SESSION-037 • Main used round 7 of 7. TASK-018 IN_PROGRESS → BLOCKED pending protected installation. PH03-BLK018-owner.patch SHA-256 d3102569150a2d2f9a0e0a35f97aef12c6371d10408f9b2a8289ce026428a55a changes only the unpublished backend/migrations/008_queue_foundation.sql and its checksum in tests/foundation/isolated.mjs. Candidate LF SHA-256 a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad. Keep both local patches out of Git. Verified with the actual migration runner in a disposable directory, without changing the protected original. Removed temporary review logic after evidence collection. Added tests/foundation/queue-recovery.mjs coverage without changing frozen requirements or earlier assertions.
+
+Pinned Node 26.15.1, npm 11.21.3, Docker 29.6.2. npm.cmd run lint and npm.cmd run verify:tracking exit 0. node tests/foundation/isolated.mjs --database-only --review-blk018 exit 0. The first --database-only --legacy-upgrade --plans --review-blk018 run exited 1 before TEST-015 with generic check output only. Cause unconfirmed. Identical command and unchanged candidate rerun passed. node tests/foundation/isolated.mjs --review-blk018 exit 0. TEST-018 recovery and PULSE, TEST-095 deadline, fence, lease and authority, and TEST-106 duplicate suppression and protected checkpoint cases passed on the candidate. The two closed reviewers found no outstanding BLK-018 issue for local owner installation on supplied excerpts and evidence. Installation, remaining frozen cases, full review and §33.4 evidence still required. No gate promotion. See exit report for the standard installed commands.
+
+SESSION-037 • Resumed after owner shutdown on 2026-12-26. Docker Desktop restarted. Reconciled the unchanged base, remote, empty index, frozen documents and patch SHA-256. The reviewed correction still passes git apply --check --whitespace=error PH03-BLK018-owner.patch. The pre-shutdown installed npm.cmd run verify:tracking passed 24 checks and npm.cmd run verify exited 1 with a missing TEST-095 rejection on the original 008. Original migration and test pin still present at restart. No additional corrective work or gate credit.
+
+SESSION-037 • Post-restart verification. npm.cmd run verify:tracking passed 24/24. First npm.cmd run verify stopped at EADDRINUSE 5433. Existing jobfinder017c-postgres-1 and jobfinder017c-redis-1 were idle on 5433 and 6380. Stopped only those two temporarily for verification and restored both healthy with volumes intact. Rerun passed lint, format, type checks, 2 Node, 30 Vitest and 33 governance tests and reached the known missing TEST-095 rejection on original 008, exit 1. No jfcheck containers remain. Owner installation remains the next dependency.
+
+2026-12-26 • SESSION-038 follows SESSION-037. TASK-018 BLOCKED → IN_PROGRESS. Owner applied PH03-BLK018-owner.patch. Reverse check, 008 SHA-256 a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad and manifest pin matched. Original 001–007, shared types, plan, frozen LLD and acceptance remain unchanged. BLK-018 resolved by installed tests. Seven of seven corrective rounds consumed. Main owns tests/foundation/queue-fixtures.mjs, queue-worker.mjs and queue-storage.mjs for remaining frozen interruption, replacement and binding verification. No SQL or corrective changes. Disposable fixtures only.
+
+SESSION-038 • TASK-018 IN_PROGRESS → IMPLEMENTED → VERIFIED. Node 26 verify:tracking, isolated --database-only, --database-only --legacy-upgrade --plans and npm.cmd run verify exit 0. Additional process barriers and active binding, revoked evidence, exhausted allowance and duplicate ACK assertions passed full verification. Independent and security text reviews PASS for 03b5116cdaf3666e2670c13810da8a69fa3c3547549cb0542250bf6b75d7991a, no independent execution. No operator certification. TASK-019 NOT_STARTED → IN_PROGRESS, round zero. Risky, main alone, approved plan groups 6–8, frozen TEST-019, no shared contract change. Roll back by disabling the protected route and removing the indicator. No migration rollback.
+
+SESSION-038 • TASK-019 main, round 1/3 reserved. node tests/foundation/isolated.mjs --queue-sample exited 1 at queue-status.mjs:55 after login and before sampling. The test selected the first jf_ cookie including an expired challenge. Use the exact cookie names. No authentication change. Backend and frontend type checks and lint passed.
+
+SESSION-038 • TASK-019 round 1 retest passed named login, signed-in absent worker and healthy dependencies. A distinct restart harness failure ended the run at queue-status.mjs:27, pool cleanup called twice on API replacement. Round 2/3 reserved for fixture lifecycle and connection isolation. Preserve original failures, close once and avoid HTTP reuse across clients. npm.cmd test passed 2 Node and 37 Vitest cases. The idle sample has not yet run.
+
+SESSION-038 • TASK-019 retest of fixture restart passed, including stale maintenance recovery, rejection of the old cookie and an active worker under a fresh login. Both readers identified no defect in the initial status packet. Added explicit probe counters, an exact lag threshold assertion and isolated React login/logout coverage. npm.cmd run lint passed. npm.cmd run typecheck reported TS2550 at frontend/tests/workerStatus.test.tsx:83. The frontend target lacks Promise.withResolvers. Keep that target fixed. Gather remaining test evidence before the third correction.
+
+SESSION-038 • TASK-019 main corrective round 3/3 reserved for TS2550. npm.cmd test and format:check passed. Node isolated --queue-sample exited 0 after 30 minutes idle and five-client mock load. The subsequent isolated run passed real API login and logout through the React workspace in jsdom. No other assertion failed. Retain all tests. Only replace Promise.withResolvers in the affected frontend test.
+
+SESSION-038 • TASK-019 IN_PROGRESS → IMPLEMENTED → VERIFIED, PH-03 and MOD-03.01 2/2, GATE-004 PASSED locally. Three of three corrective rounds consumed. TS2550 resolved without a compiler or contract change. npm.cmd run typecheck -w frontend and seven focused Vitest cases passed. Independent and security packet retests PASS at 0c27a8d142ab038f3b101b0ab6b54927b898886bee8f4b40736f8ad40c390f4a. No independent reviewer execution or stage promotion. Node 26 npm.cmd run verify:tracking and npm.cmd run verify exit 0 with 24 tracking, 2 Node, 37 application and 33 governance tests, isolated API and jsdom smoke, worker and DB recovery. See [performance](../performance.md) and [security](../security.md). TEST-095 and TEST-106 apply to PH-03 synthetic cases only. The dated SESSION-034 NOT_RUN label in the frozen testing baseline records the earlier planning state. No material decision change.
+
+SESSION-038 • Git at feature/ph03-queue-foundation started at b07841f8d5416005dbf62244d537fe243a49223b. Preceding checkpoints 1e0a239 worker, 8056d0a authenticated status and 594adec migration and fixture gates. The command guard rejected combined branch checks and a deployment-like reference. Read-only branch and identity validation and task-linked commits then passed with hooks enabled. Eight approved review groups consolidated into four meaningful commits including this record. No count padding. Batch publication authorized after final checks. Verify the remote, job, suite and listing separately in the exit report and reconcile next session.
+
+SESSION-038 • Tracking synchronization initially rejected the trailing zero in the displayed total. Normalized 41.30% to the canonical 41.3% for 19/46. Removed a forward reference to an unallocated session. No change to task evidence, percentages, code or historical validators.

@@ -2,50 +2,46 @@
 
 ## 1. Session metadata
 
-SESSION-032 follows SESSION-031 • 2026-12-25 • Windows PowerShell, Codex • feature/ph02-database from 415ff5e5495786512c8b0e2b056e0604dd88c10e.
+SESSION-038 follows SESSION-037 • 2026-12-26 • Codex, Windows PowerShell. Approved feature/ph03-queue-foundation at b07841f8d5416005dbf62244d537fe243a49223b, starting HEAD.
 
 ## 2. Assigned objective and relevant context
 
-Complete approved MOD-02.02 TASK-017 after owner installation. Main writer only. SESSION-031 covers seven checkpoints, migration 007, isolated fixtures, restricted permissions and eligible commits and push after verification.
+PH-03 / MOD-03.01 only. A–D cover the plan, 008, BullMQ, both tasks, branch and eligible checkpoints and publication after verification. Local docs/module-3.1-plan.md SHA-256 f5ae29bdaec417ec1fb535b3e7153b45ee554ecc613a306ea59f0a0cfd211655. Main writer, separate Stage 2 text reviews. The approved BLK-018 exception is consumed. Allocate the next session only after tracker reconciliation.
 
 ## 3. Work completed and current state
 
-Overall 17/46 (36.96%), 5/25 modules, 3/18 phases. GATE-001, GATE-002 and GATE-003 passed. PH-02 3/3 and MOD-02.02 1/1. No PH-03 approval.
+Overall 19/46 (41.3%), 6/25 modules, 4/18 phases. PH-03 / MOD-03.01 2/2 VERIFIED. GATE-001 through GATE-004 PASSED locally. TASK-018 and TASK-019 VERIFIED. PH-04 NOT_STARTED and unapproved.
 
 ## 4. Files changed
 
-Migration 007, backend/src/db pool, errors and transaction, readiness, seven repositories and backend/tests/transaction.test.ts. Extended tests/foundation/isolated.mjs with restricted repository, registry, accounting, discovery, delivery and plan fixtures. HLD, LLD, database, security, performance, testing and three trackers synchronized. Preserved 001–006 and historical validators.
+Installed backend/migrations/008_queue_foundation.sql and tests/foundation/isolated.mjs checksum. Expanded tests/foundation/queue-{storage,worker,fixtures}.mjs. Synchronized HLD, database, security, performance and tracking. Added worker runtime, dispatch repository, authenticated status, signed-in indicator, fixture suite and benchmarks. Preserve immutable 001–007, historical validators, frozen tests and LLD, owner materials, PDF, patches, master and planning files. Never stage owner materials.
 
 ## 5. Tests actually executed
 
-Node 26.15.1, npm 11.21.3, pg 8.23.1, Docker 29.6.2. npm.cmd run verify:tracking and npm.cmd run verify exited 0. Lint, formatting, types, build, 2 Node, 28 Vitest, 33 governance and 24 tracking cases passed. Smoke showed readiness 503 without dependencies, 200 with isolated PostgreSQL 18 and Redis 8. Outage recovery and API checks passed. UI coverage uses jsdom. Unconfirmed logout may leave a server session valid.
-
-node tests/foundation/isolated.mjs --database-only --legacy-upgrade --plans exited 0. Verified fresh and populated upgrades, receipt preservation, collisions, rollback and drift rejection. TEST-015–017 and database cases of TEST-071 and TEST-088 passed. Worst sampled repository p95 48.473 ms against 100 ms. See docs/performance.md for repeated timing variance.
+Node 26.15.1, npm 11.21.3, Docker 29.6.2, PostgreSQL 18 and Redis 8 in disposable local Compose. npm.cmd run verify:tracking, node tests/foundation/isolated.mjs --database-only, its --legacy-upgrade --plans variant and npm.cmd run verify passed after installation. TEST-018, TEST-019 and PH-03 TEST-095 and TEST-106 passed. Three cold and warm build pairs passed. node tests/foundation/isolated.mjs --queue-sample recorded 1800 s idle, 30 authenticated responses in five concurrent clients, three scans and 12 actions. See docs/performance.md. Real local API and jsdom sign-in, warning and logout passed. No physical browser test. Both text-only reviewer roles returned PASS. Main executed the checks.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-BLK-015 resolved. Reverse patch check passed. Installed 007 SHA-256 a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c matched the reviewed file. Both reviewers cleared the database scope. No repair rounds used. Recheck HTTP identity and telemetry redaction at integration.
+BLK-018 resolved. The test verified actual lock contention, JF001 after the independent maintenance deadline, rollback, independent lease expiry, valid control and replay refusal. All seven TASK-018 corrective rounds used. TASK-019 consumed three rounds for named fixture cookies, restart cleanup and the deferred frontend test promise. No open local PH-03 defect. Keep the worker limited to isolated fixture enrollment.
 
 ## 7. Decisions, assumptions and revisions
 
-NO_MATERIAL_DECISION_CHANGE. DEC-002, DEC-008, DEC-009, DEC-014, DEC-016 and DEC-025 stand. Keep FREE_ONLY, zero configured providers and no live calls. The shared runtime role trusts the authenticated single-owner backend.
+NO_MATERIAL_DECISION_CHANGE. DEC-003 stands. The exception covers the unpublished 008 used only with disposable databases. No persistent ledger edits, extra corrective rounds, live calls, spending, deployment, protected merges or PH-04. Keep FREE_ONLY and zero configured providers.
 
 ## 8. Uncommitted and incomplete work
 
-On entry origin matched 415ff5e and Actions 51751712595 succeeded. Preceding local HEAD ec9959163afd7dfee74f985d8a34a68006456072 includes five TASK-017 checkpoints and four prior PH-02 commits. Only the evidence checkpoint and authorized feature push remain at this observation. See exit report for final checkpoint hashes, push and CI. Reconcile before planning. Owner originals, PDF, plans, starter and patches stay local.
+Published PH-02 matched the base. GitHub Actions suite 139935925558 and job 160064775148 successful. Filtered workflow listing still stale. Remote main c1bb74f has separate Stage 3. PH-03 branch absent at entry. Three implementation checkpoints committed. Observed HEAD 594adec7e07a5900220d08ca45529e9ee2e47937 precedes the docs checkpoint. A–D authorize eligible safe batch publication. Verify actual publication and CI in the exit report and reconcile both before any later work. Only local owner materials are to remain untracked.
 
 ## 9. Exact resume point
 
-Current task TASK-018 in MOD-03.01 • NOT_STARTED
+Current task TASK-020 in MOD-04.01 • NOT_STARTED
 
-Stop here. New PH-03 chat only. Read AGENTS.md, all three trackers and MASTER_DEVELOPMENT/development/phases/phase_03_queue_foundation.md recursively. Reconcile actual HEAD, remote, identity, CI and GATE-001–003. Inspect backend/migrations/007_repository_access.sql and backend/src/repositories/runs.ts against docs/lld.md. Review DEC-003, TEST-018 and TASK-019. Obtain fresh plan, module, branch and Git approvals.
+Reconcile AGENTS.md, canonical trackers, plan, approved PH-03 references including §15.3, Git, gates and current authority. Owner patch PH03-BLK018-owner.patch SHA-256 d3102569150a2d2f9a0e0a35f97aef12c6371d10408f9b2a8289ce026428a55a passed git apply --reverse --check. Do not reapply. Installed 008 and harness pin a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad. Shared types LF-normalized 70b549845db897f589463450a342db1b66d180706eb8eadf30a08cf28fc0942b.
 
 ## 10. Remaining work and constraints
 
-For local smoke keep loopback ports 5433, 6380, 13001 and 15173 free, use pinned Node 26 and cached Docker images, then run npm.cmd run verify:tracking and npm.cmd run verify. Never target a persistent database. No merge, deployment, external call or spending.
+Read MASTER_DEVELOPMENT/development/phases/phase_04_website_management.md, §13 and all mandatory references recursively. Start with read-only reconciliation of backend/src/repositories and the registry schema. Verify GATE-004, run npm.cmd run verify:tracking and npm.cmd run verify. Plan TASK-020 / TEST-020 and review TASK-021. Wait for fresh plan, scope, branch and publication decisions. Recheck project jobfinder017c and active clients before using 5433 and 6380. Preserve existing volumes, restore idle test services and use only disposable jfcheck fixtures. Leave 6379 alone.
 
 ## 11. Documentation synchronization and exit
 
-HLD and LLD retain the server trust boundary. No new endpoint or package. GATE-003 passed independently of Git and future owner approval.
-
-Authority | SESSION-031 | Owner | MOD-02.02 | APPROVED
+Progress and changelog updated, decision reconciled and handoff replaced. No workflow promotion or automatic advancement.

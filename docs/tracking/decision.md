@@ -306,3 +306,27 @@ Authority | SESSION-031 | Owner | MOD-02.02 | APPROVED
 2026-12-25 • SESSION-031 • BLK-015 requires the owner installation step in the approved plan. NO_MATERIAL_DECISION_CHANGE. Authorizations and original ledger remain intact. No protected-file override.
 
 2026-12-25 • SESSION-032 • NO_MATERIAL_DECISION_CHANGE. Owner installation resolved BLK-015. DEC-014 covers eligible MOD-02.02 publication only on feature/ph02-database. GATE-003 is a technical result. No authority for protected merge, deployment, live traffic, spending or PH-03 implementation.
+
+2026-12-25 • SESSION-033 • NO_MATERIAL_DECISION_CHANGE. DEC-003 and DEC-009 govern the proposed MOD-03.01 dispatch and recovery design. DEC-002 and DEC-025 require authoritative restricted transactions and conservative settlement. A separate pending submission path, monotonic epoch paired with UUID, additive 008, BullMQ dependency and protected status projection are proposals only. No approved revision, new authority or PH-03 gate credit. DEC-014 has no PH-03 publication grant. Keep FREE_ONLY, zero configured providers and synthetic fixtures only.
+
+2026-12-25 • SESSION-034 • Owner approved A–D for the SESSION-033 plan. DEC-003, DEC-009 and DEC-025 stand. DEC-014 extends only to the new feature/ph03-queue-foundation branch, eligible scoped commits and a safe batch push after verification. No merge, deployment, spending or live providers.
+
+Authority | SESSION-034 | Owner | MOD-03.01 | APPROVED
+
+2026-12-25 • SESSION-034 • BLK-016 stops promotion at the shared repair limit. NO_MATERIAL_DECISION_CHANGE. Keep the approved module and publication boundaries. No approval to reset repairs, bypass hooks or install the failing candidate.
+
+2026-12-25 • SESSION-035 follows SESSION-034. Owner granted a limited exception for BLK-016, at most three additional corrective rounds for TASK-018, six total. A–D stand and the owner switched to the approved branch. No change to product requirements, security controls, tests, publication gates or other repair budgets.
+
+2026-12-26 • SESSION-035 • NO_MATERIAL_DECISION_CHANGE. DEC-003, DEC-009 and DEC-025 remain in force. Owner switch and bounded corrective work resolved BLK-016. All six TASK-018 repair rounds used. BLK-017 requires owner installation of the two protected files and verification of the exact bytes. A–D cover the agreed PH-03 scope and eligible Git actions after verification only. No protected merge or advancement.
+
+2026-12-26 • SESSION-036 • NO_MATERIAL_DECISION_CHANGE. Owner installation resolves BLK-017. DEC-003 and approvals A–D continue within PH-03. No new TASK-018 repair authority, live test approval, protected merge or phase advancement.
+
+SESSION-036 • BLK-018 • NO_MATERIAL_DECISION_CHANGE. TEST-095 reproduced an implementation gap against the existing post-lock deadline requirement. Keep that requirement and the test. No further corrective authority follows from installing 008. TASK-019 and Git publication remain gated.
+
+2026-12-26 • SESSION-037 • BLK-018 • Owner grants exactly round 7 of 7 for maintenance authorization, fencing, lease and deadline validation after lock waits in the unpublished 008 candidate. Main may prepare the separate correction patch and verify it in disposable fixtures. Preserve 001–007, historical validators, owner originals, A–D, and the TASK-019 prerequisite. No live calls, deployment or protected merge.
+
+SESSION-037 • NO_MATERIAL_DECISION_CHANGE. Round 7 of 7 consumed. Keep BLK-018 open until installation and revalidation of the reviewed correction. Only disposable test databases have been used. A persistent database with an existing 008 ledger entry would require a separately reviewed forward migration. No such rollout is authorized.
+
+SESSION-037 • Shutdown recovery preserves the existing owner approvals, BLK-018 installation boundary and consumed 7/7 corrective rounds. NO_MATERIAL_DECISION_CHANGE.
+
+2026-12-26 • SESSION-038 • NO_MATERIAL_DECISION_CHANGE. Owner installation and verification of the approved BLK-018 correction. Preserve A–D, DEC-003 and the existing seven-round TASK-018 cap. Both tasks and GATE-004 passed locally. Status observes worker and maintenance separately with no public diagnostics. Reviewed contract and acceptance criteria unchanged. No authority beyond PH-03.

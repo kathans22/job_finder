@@ -1,5 +1,17 @@
 # Development storage
 
+## MOD-03.01 • 008 verified in disposable databases
+
+SESSION-038 • The installed 008 and harness pin match the reviewed digest below. The ordered runner passed fresh install, populated upgrade from 007, rollback and legacy isolation. TEST-095 rejected settlement after waiting beyond the independent maintenance deadline with JF001. The valid control committed once. No persistent database was modified.
+
+SESSION-037 • The proposed 008 replacement and its matching verification pin use SHA-256 a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad. Claim checks its absolute deadline and new lease after lock waits. Transition locks the maintenance operation, verifies the originating operation, category, cap and fence, and checks the authorization, deadline and both original and current lease times after quota work. Expiry raises JF001 and aborts all settlement writes. Only replace the unpublished fixture version. Do not change checksums on persistent databases.
+
+SESSION-036 • Ordered migration, populated 007 upgrade, rollback, replay and legacy isolation passed in disposable databases. The installed SQL matches the candidate digest below. TEST-095 exposed BLK-018 in execution.transition. SETTLE checks maintenance_operations before execution.resolve locks the quota window. Its final guard must also enforce the independent maintenance fence, lease and deadline after waits. Do not apply this migration to persistent data.
+
+Keep 001–007 immutable. The queue extension must remain inert without administrator enrollment in the disposable test database. Preserve 006 intent ownership and unique logical generation. Pair DB-generated UUID fences with a monotonic epoch. Recover pending and acknowledged intents from SQL. Bind settlement evidence to attempt identity and preserve unresolved remote exposure. See [LLD](lld.md) and [acceptance](testing.md). No persistent rollout.
+
+SESSION-035 • Candidate 008 LF SHA-256 85ca0a45ea98f94267635285163e137d64501444624900133a98b28b09ecfa36. The isolated harness compiled it in a transaction over populated 007 and checked effective grants, ownership and recovery. The execution schema links delivery generation one through a restricted fixture trigger and later generations through the scheduler. Startup rechecks up to 96 open, unclaimed actions. A prior reserved local permit can be extended only for the same unreleased attempt and fence. Verify the installed migration through the ordered runner before release. No application startup DDL.
+
 ## MOD-02.02 • Restricted repository access
 
 007_repository_access.sql follows 006. Installation requires a trusted administrator able to provision a dedicated NOLOGIN routine owner. PostgreSQL roles are cluster-wide. Fail closed on conflicting role names. Never change a pre-existing role to pass installation. Use a dedicated installation cluster and inspect grants first. Revoke public routine execution in the installation transaction. The restricted service login receives named callable signatures only. Protect the migration ledger, credential material and raw resume data. Replay skips applied files. On failure roll back the suffix. For applied changes use only an approved forward correction or tested isolated restoration.

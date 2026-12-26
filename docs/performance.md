@@ -1,5 +1,50 @@
 # Performance evaluation plan
 
+## MOD-03.01 • SESSION-034 approved targets
+
+Repeat warm/cold production builds at least three times on the same host with a 30 min idle sample and bounded mock scan plus five authenticated polling clients. Record versions, CPU/RAM and limits, duration, sample sizes, throughput, p50/p95/p99, errors, queue delay beyond due, utilization and loop lag, RSS/heap, CPU, pool wait, plans, Redis sockets/commands, restart catch-up and 30-day extrapolation. Distinguish estimates, outages and short samples. API loop p95/p99 ≤20/100 ms, worker ≤50/200 ms, hot DB p95 ≤100 ms, proposed warm status ≤300/750 ms, steady combined RSS ≤70% of host allocation, zero missed lease renewal from CPU. Investigate repeated >15% latency or throughput regression and >20% RSS growth. Do not claim PH-03 performance from PH-02 samples.
+
+## SESSION-038 • Local queue and owner status
+
+Run node tests/foundation/isolated.mjs --queue-sample with the same local isolation as verify. The opt-in workload uses no live providers. Windows, Intel i5-10300H, 8 logical processors, 8,349,466,624 bytes RAM. Docker 29.6.2 reported 8 processors and 3,984,195,584 bytes. PostgreSQL 18 and Redis 8 have 512 and 256 MiB container limits. Node 26.15.1, npm 11.21.3, BullMQ 6.9.2, ioredis 5.11.1 and pg 8.23.1. Host shared with other applications. API statistics include the measuring harness and local client. Worker ran in a separate process. CPU figures are cumulative process time for the window. Delay columns give p50/p95/p99.
+
+| Process and window | Elapsed s | Samples | Loop delay ms | Loop utilization | CPU ms | End RSS / heap MiB |
+|---|---:|---:|---|---:|---:|---|
+| API idle | 1800.319 | 113654 | 15.60 / 17.43 / 24.30 | 0.208% | 5359 | 36.58 / 26.60 |
+| Worker idle | 1800.316 | 114289 | 15.60 / 17.29 / 23.35 | 0.392% | 9735 | 56.63 / 32.57 |
+| API with local clients | 60.843 | 3901 | 15.57 / 16.38 / 19.04 | 1.060% | 798 | 57.20 / 28.69 |
+| Worker with fixture jobs | 60.846 | 3927 | 15.56 / 16.52 / 19.96 | 0.872% | 672 | 71.84 / 28.14 |
+
+Five concurrent clients shared the single owner session. Six waves at 10 s intervals produced 30 successes and zero HTTP failures over 60.49 s, 0.496 responses/s. Warm status p50/p95/p99 was 46.93/121.12/123.70 ms. Three synthetic scans completed, about 0.050/s. The 12 completed actions had estimated delay beyond due of 143.17/335.44/335.44 ms, from the retained lease inspection time minus 60 s and the due time. A renewal would overstate this estimate. Sparse API polling saw zero lag where measurable. No missed renewal was observed. These short actions do not test long-running provider work. Worker launch to observed maintenance took 988 ms on this run. Search depth 64 allowed independent maintenance and delivery in the interruption suite.
+
+The 100 status queries measured 2.169/3.369/3.860 ms. Pool checkout was 0.029/0.092/0.442 ms. The capped aggregate over the small fixture joined two sequential scans by hash and sorted before LIMIT, with eight buffer hits and zero reads. Revisit the plan with larger history before increasing admission. No matched earlier authenticated status run exists for a regression comparison. The end-of-load combined process RSS was 129.04 MiB, about 1.6% of host RAM. The different workload and end samples cannot determine peak growth. The container ceilings together with these two samples still fit the 70% budget.
+
+Redis reported nine connections at each five-minute sample, including one inspector. Idle memory moved from 2,919,112 to 2,838,160 bytes. At load end it was 2,861,160 bytes. Command deltas 16,293 idle and 1,635 in the DB and mock-load window extrapolate to about 23.46 million or 69.65 million commands over 30 days at constant rates. These include monitoring. No remote tier, paid quota or hosted capacity is assumed. Local provider spend was zero. Check any future service allowance before deployment.
+
+Production builds used npm.cmd run build -w shared, then the backend and frontend build commands with isolated --outDir locations under the ignored dependency cache. Each pair used a new destination and then reused it. Cold output times were 6.834, 7.204 and 7.298 s. Warm output times were 6.879, 6.905 and 6.425 s. OS caches stayed enabled. The web build reported 139.30 kB gzip JavaScript and 2.75 kB gzip CSS. These are build metrics. Browser paint and cold hosted startup were outside this local fixture run.
+
+## SESSION-038 • Installed correction
+
+The isolated upgrade control for PERF-004 history used run_history and returned 50 rows at 663 requests/s. p50/p95/p99 were 1.264/2.432/5.275 ms and pool wait was 0.020/0.047/0.112 ms. API liveness across 90 sequential requests measured 1.89/6.12 ms p50/p95. These short controls do not measure authenticated status or sustained worker capacity.
+
+## SESSION-037 • BLK-018 candidate
+
+The correction rechecks one locked maintenance row by primary key. Synthetic contention tests deliberately held locks for 1.1 s across one-second expiry thresholds. These timings test correctness. The separate pre-worker API smoke measured 90 sequential liveness calls at 1.38/2.96 ms p50/p95. Loop lag measured 16.08/16.21 ms p95/p99 over 1,928 samples, RSS 98,881,536 bytes. No worker throughput or authenticated status measurement is implied. Sustained §33.4 evaluation remains open.
+
+## SESSION-036 • Installed 008, verification blocked
+
+The isolated installed run before the expanded regression measured 90 sequential API liveness requests at 4.00/8.90 ms p50/p95, loop lag 16.29/18.10 ms p95/p99, RSS 99,532,800 bytes. The populated eight-client PH-02 history control measured 11.07/43.58/63.99 ms at 365 requests/s. Prior SESSION-035 history was 10.97/26.19/43.96 ms at 377 requests/s. Recheck the higher latency with repeated comparable runs and pool wait measurements. These are short controls. Worker, authenticated status and sustained capacity evidence remain pending. The 1.1 s quota lock in TEST-095 deliberately exceeds a one-second fixture deadline.
+
+## SESSION-035 • Isolated candidate sample
+
+At 64 delayed search jobs, new search work remained pending while maintenance and an inert delivery completed. The child exited within the 20 s shutdown bound. During the separate API smoke before queue startup, 90 sequential liveness calls measured 2.14/5.93 ms p50/p95. API loop p95/p99 measured 16.11/16.37 ms over 1,923 samples and RSS was 98,287,616 bytes. This run does not measure worker latency or authenticated polling. The populated upgrade included the existing PH-02 plans. Queue-specific plans, production build comparisons, sustained idle and five-client measurements remain open.
+
+## PH-03 planning sample • SESSION-033
+
+PH-02 baseline only, b07841f on Windows, Node 26.15.1, pg 8.23.1, Docker 29.6.2, disposable PostgreSQL 18 and Redis 8. The isolated legacy upgrade with --plans passed. Among the six repository samples, eight-client candidates had the highest p95. Its total p50/p95/p99 was 7.044/13.424/19.028 ms, checkout 0.086/8.102/11.513 ms and 812 operations/s. Single-client candidates measured 2.987/4.060/4.619 ms and 318 operations/s. These are repeated baseline observations, with no candidate code change. Short samples cannot establish tail guarantees.
+
+Proposed PERF-002 and PERF-003 checks measure lag beyond due time, 30 s recovery, 10 s renewal against 60 s leases, API and worker loop delay, DB pool wait, idle command rate, sockets and combined RSS under five polling clients and saturated fixture search. Keep maintenance isolated. Worker benchmarks, outage timing and shutdown limits remain untested.
+
 ## MOD-02.02 • PERF-004
 
 Measure repository calls including pool checkout. Separate acquisition, lock round trips, statement and batch latencies. Pool max four, checkout and server statement limits 2 s, client guard 2.2 s. Bound URL batches to 500, history to 50 and attempts to the configured limits. Indexed lookups target O(log n + page size). Sorting n submitted URLs takes O(n log n) and O(n) space. Compare the same seeded scale as SESSION-028, three groups of 30, warm and contended. Record plans, buffers, bytes and throughput separately from CI assertions. Local hot read p95 target 100 ms.
