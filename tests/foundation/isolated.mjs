@@ -51,6 +51,12 @@ async function checkRecovery() {
     for (const service of ['redis','postgres']) {
       compose('stop','-t','2',service)
       assert.equal(await services.ready(),false)
+      if(service==='postgres'){
+        const partial=await services.status()
+        assert.equal(partial.database,'unavailable')
+        assert.equal(partial.worker,'unknown')
+        assert.equal(partial.redis,'ready')
+      }
       compose('up','-d','--wait','--no-deps',service)
       let recovered = false
       for (let i=0; i<10 && !recovered; i++) {
@@ -74,7 +80,8 @@ const manifest = [
   ['004_provider_ownership.sql', '77d0006b8d693d969ad7b5228e12952a08ee575df0b669f214ba50426ee2ff64'],
   ['005_accounting.sql', '581319f9fb27ab92d56fad0bc4f945c2e73bbb42f58042cceec77616f10812ab'],
   ['006_delivery.sql', 'aa8b773f9a83448e99ecae2dee6bede17e5123025bcb5d8d0e6d0dd4402b571f'],
-  ['007_repository_access.sql','a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c']
+  ['007_repository_access.sql','a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c'],
+  ['008_queue_foundation.sql','a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad']
 ]
 const sha = data => createHash('sha256').update(data).digest('hex')
 const execute = promisify(execFile)
@@ -200,7 +207,35 @@ async function populatedUpgrade(owner) {
     assert.deepEqual(await ledger(),prior)
     assert.equal((await owner.query("SELECT to_regrole('job_repository_owner') AS id")).rows[0].id,null)
     assert.equal((await owner.query("SELECT to_regnamespace('repository') AS id")).rows[0].id,null)
+    // Keep the historical failing suffix above intact. Build a separate populated 007 installation.
+    const upgrade = join(dir,'queue')
+    const migrations = join(upgrade,'migrations')
+    await mkdir(migrations,{recursive:true})
+    for (const [filename] of manifest.slice(0,7)) {
+      await writeFile(join(migrations,filename),readFileSync(join('backend','migrations',filename)))
+    }
+    await runMigration(ownerUrl,upgrade)
+    const seven = await ledger()
+    assert.deepEqual(seven.map(r=>[r.filename,r.checksum]),manifest.slice(0,7))
+    const {rows:[pending]} = await owner.query(`WITH legacy AS (
+      INSERT INTO search_runs(profile_id,trigger,status,source_revision,config_snapshot,intent_version,intent_hash)
+      VALUES($1,'MANUAL','PENDING',1,'{}',1,repeat('a',64)) RETURNING id
+    ) INSERT INTO dispatch_intents(logical_job_id,generation,kind,run_id,available_at)
+      SELECT id,1,'SEARCH',id,now() FROM legacy RETURNING *`,[sentinel.id])
+    const [queueFile,digest] = manifest[7]
+    const queueBytes=readFileSync(join('backend','migrations',queueFile))
+    assert.equal(sha(queueBytes),digest)
+    await writeFile(join(migrations,queueFile),queueBytes)
+    await writeFile(join(migrations,'009_fixture.sql'),'SELECT 1/0;')
+    await runMigration(ownerUrl,upgrade,1)
+    assert.deepEqual(await ledger(),seven)
+    assert.equal((await owner.query("SELECT to_regnamespace('execution') AS id")).rows[0].id,null)
     await runMigration(ownerUrl,resolve('backend'))
+    assert.deepEqual((await ledger()).slice(0,7),seven)
+    assert.deepEqual((await owner.query('SELECT * FROM dispatch_intents WHERE id=$1',[pending.id])).rows,[pending])
+    assert.equal((await owner.query('SELECT FROM execution.queue_actions')).rowCount,0)
+    assert.equal((await owner.query('SELECT FROM execution.fixture')).rowCount,0)
+    console.log('TEST-018 populated 007 upgrade, late rollback and legacy isolation passed')
     assert.deepEqual((await ledger()).slice(0,6),prior)
     assert.equal((await owner.query('SELECT revision FROM profiles WHERE id=$1',[sentinel.id])).rows[0].revision,'1')
     console.log('TEST-017 populated 006 upgrade, role collision, late rollback and preserved receipts passed')
@@ -267,6 +302,12 @@ async function checkLedger() {
       // Exercise the installed routines through the restricted login.
       if (process.argv.includes('--plans')) await plans(ownerUrl,{...records,...ledgerIds})
       await repositories(owner,reader,runtimeUrl,{...records,...bindings,...ledgerIds})
+      const ctx={owner,reader,runtimeUrl,bindings,project,redis,compose,base}
+      const withStatus=!process.argv.includes('--database-only')
+      if (withStatus) await (await import('./queue-status.mjs')).absent(ctx)
+      const {queueStorage}=await import('./queue-storage.mjs')
+      await queueStorage(ctx)
+      if (withStatus) await (await import('./queue-plans.mjs')).queuePlans(ctx)
     } finally { await peer.end() }
     await owner.query("UPDATE public.schema_migrations SET checksum = repeat('0',64)")
     run(1)
@@ -305,7 +346,7 @@ async function main() {
   }
 }
 main().catch(error => {
-  const line = error.stack?.match(/(repository-[a-z]+|repositories|entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
+  const line = error.stack?.match(/(queue-[a-z]+|repository-[a-z]+|repositories|entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
   if (error.reason) console.error('Repository failure',error.reason)
   if (line) console.error('Fixture location',line)
   console.error('Isolated verification failed:',error.code ?? 'check',error.code === 'ENOENT' ? error.path :
