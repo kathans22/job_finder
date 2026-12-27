@@ -1,5 +1,13 @@
 # Foundation checks
 
+## MOD-04.01 • SESSION-048 website editor
+
+Run `npm.cmd exec --offline -- vitest run frontend/tests/websites.test.tsx` for six jsdom cases. These also run in the standard gate. They cover pagination, loading versus failed and healthy zero, stale comparison, declined confirmation, session replacement, late results, double submission and invalidating a verdict after row edits. The new scope-removal test failed before the fix and passed after it.
+
+For the optional real browser check use Node 26.15.1 with playwright-core 1.66.1 available through NODE_PATH and an installed Chrome executable (JF_TEST_CHROME overrides the Windows default). Check project ownership and idle clients on 5433 and 6380 and reserve free loopback ports 13001 and 15173. Run `node tests/foundation/isolated.mjs --database-only --website-browser` with those ports free. Restore any temporarily stopped idle project services. The harness uses disposable data, an ephemeral sign-in and local Vite and API servers.
+
+Chrome passed at 375 × 812, including keyboard sign-in and add, validation errors, dynamic rows, pagination, offline acceptance and scope denial, review, eligibility and confirmation, concurrent edits, explicit reapplication, archive, filter, restore disabled and logout. The page interceptor saw no unexpected origin. Both closed-packet reviewers passed the corrected implementation on 4C2890660E2687E14B83D5AEE59FDD00F37A21CFAE09FCDEF4DB1935E076DAC9. Execution was by the main writer. No live provider, deployment or remote browsing was tested.
+
 SESSION-047 • TASK-020 VERIFIED on 713F17C026639153985B032DDE13BF44CC99DB3EAF0A9BBA64AA81500A760371. Second round scoped review and security review PASS. No independent execution. Original TEST-020 monitor SHA-256 B8B630A55B18E8A76973AD93BA717E995093275B94D5F0C9405A62015408D36F. --database-only --legacy-upgrade --plans exited 0. List loop p95 19.99 ms and 18.78 ms. Full instrumented run exited 1 at a PH-03 queue checkpoint after the website workload. Standard npm.cmd run verify on unchanged bytes exited 0 including that checkpoint, lint, format, typecheck, 2 workspace, 46 Vitest, 33 governance, smoke, builds, full isolation, contracts and 24 tracking tests. Monitor for recurrence. BLK-022 resolved. Two additional TASK-020 rounds exhausted. Next TASK-021 under existing approval, original frozen UI tests. No new repair authority inferred.
 
 ## MOD-04.01 • SESSION-047 execution evidence

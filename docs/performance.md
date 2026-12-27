@@ -1,5 +1,9 @@
 # Performance evaluation plan
 
+## MOD-04.01 • Website editor bounds
+
+The browser requests ten sources per page and stores cursor history in memory. It discards inactive pages, cancels obsolete reads and allows one active editor operation. Search applies on submission. A successful mutation refreshes the list and authenticated status. The form bounds prefixes and scopes at 16 each and checks up to five examples of 2,048 characters each. The server's aggregate body limit still applies. Browser functional tests do not measure throughput.
+
 ## MOD-04.01 • SESSION-047 PERF-004
 
 Windows, Intel i5-10300H, Node 26.15.1, npm 11.21.3 and disposable Docker PostgreSQL 18 / Redis 8. Original website-plans.mjs workload. Each path has one first request and three groups of 30. Five clients share a session for the 50-row list and detail, five database clients and one hostile-policy client. No website workload errors. Loop delay includes the local client and server. CPU is process time and RSS is sampled. This is a short synthetic measurement, not deployment capacity.

@@ -2,6 +2,8 @@
 
 ## MOD-04.01 • SESSION-040 approved execution contract
 
+**Form lifecycle (SESSION-048).** React Hook Form 7.94.0 and @hookform/resolvers 7.0.34 apply the shared schema. Keep row keys separate from persisted child IDs. Clear the last example verdict on any input or structural edit. Validation does not grant verification. Source and prefix evidence requires separate decisions and a current reference. Keep examples and drafts in component memory only. Stale review decisions require fresh review. The editor shows the current server values before reapplication and never automatically saves a draft.
+
 **Readiness transport (SESSION-047).** For the API health and status Redis client on Windows, defer TCP_NODELAY until each successful connection. This preserves peer metadata during connection setup on Node 26.15.1. Leave other platforms, worker clients, retry limits, timeouts, gates and authorization unchanged.
 
 **List scheduling (SESSION-047).** Read one coherent bounded page plus lookahead, validate the envelope and each row with the shared source schema, yielding to I/O between groups of at most eight rows. Check every row including overflow before returning a response. Retain revision matching, sort order, byte accounting and the last transmitted cursor position. No request sharing, caching, extra reads or changes to transactional snapshot paths.
@@ -33,6 +35,8 @@ Use strict shared DTOs with UUID identity, positive decimal revision strings, po
 **Snapshot.** Enabled, unarchived VERIFIED parent with approved scopes, safe inclusion and at least one enabled VERIFIED prefix. Share source budget across variants. Nullable limits inherit global ceilings, intersect overrides with global limits and DB maximum 10. Versioned capability intersection cannot broaden mandatory scope. A single consistent read yields ordered immutable IDs, keys, names, versions, domains, scopes, rules, parameters, policy version, caps and revision. No live cache. Rehearse approval on one client under shared revision lock. Reject stale drafts before intent. In PH-12 store payload, slot and dispatch atomically. Submitted work retains saved names and rules. Do not reuse legacy live joins for operational execution.
 
 **UI contract after backend acceptance.** Use authenticated Websites route, React Hook Form and Zod, dynamic field arrays, accessible confirmations, offline review and indexed reasons. Never render or fetch pasted links. Distinguish loading, empty, filtered, setup and unavailable states. Disable duplicate submissions. On success invalidate pages, detail and status. On conflict preserve same-session draft for explicit reload and manual reapplication. Cancel reads on logout and drop obsolete revisions and sessions including late responses. Confirm last disable. Warn that changes affect new runs only. Preserve existing navigation and worker panel.
+
+**Website session and edits (TASK-021).** Only the authenticated workspace supplies a CSRF token. Use a fresh in-memory query scope per mount with abortable reads, zero inactive retention and no retries. Refresh on success by canceling old requests, resetting the cursor and reloading the list and worker setup. Abort writes and validation on unmount. On stale revision keep the current form, fetch the latest state for comparison, require explicit reapplication and a separate save. Confirm zero eligibility only after a server challenge. Archive confirms and restore always returns disabled. No remote examples, provider connections or persistence.
 
 ## MOD-03.01 • SESSION-034 approved design
 

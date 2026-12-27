@@ -1,5 +1,9 @@
 # Threat model and verification matrix
 
+## MOD-04.01 • Website editor isolation
+
+A new session proof remounts the workspace and clears its query cache. Website reads and writes use abort signals. Logout, expiry and replacement discard private drafts, examples and late results. The client displays allowlisted failure codes as fixed text. The editor sends examples only to local validation. It never renders them as links or executes owner patterns. The headless test blocks page requests outside two numeric loopback origins and disables service workers. Its scope is the tested pages, without system-wide traffic monitoring.
+
 ## MOD-04.01 • SESSION-047 transport verification
 
 BLK-021 resolved without changing the guard. Before correction Windows Node 26.15.1 returned an empty string for the Redis peer and undefined for its port at connect and first response. The missing-data branch required undefined for both. An ephemeral loopback responder reproduced the issue with pre-connect TCP_NODELAY alone. Two alternating ioredis 5.11.1 pairs confirmed the exact peer on each deferred connection, still present after enabling the option. The Windows API client now enables it on connect. Worker clients, socket allowlists, DNS rules, timeouts, queue and credential controls remain unchanged.

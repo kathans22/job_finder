@@ -2,7 +2,7 @@
 
 ## MOD-04.01 • SESSION-040 approved design
 
-The signed-in Websites route would use shared validation, the existing owner and CSRF boundary, a registry service and the existing restricted PostgreSQL pool. PostgreSQL alone supplies each deployment's configuration. Keep offline validation free of external calls. Separate setup warnings from infrastructure failure in authenticated status. Keep queue and accounting paths unchanged. Future consumers receive a coherent eligible snapshot. See the proposed [low-level contract](lld.md) and [acceptance](testing.md).
+The signed-in Websites route uses shared validation, the existing owner session and CSRF controls. The registry service reads and writes PostgreSQL through the restricted pool. PostgreSQL alone supplies each deployment's configuration. Offline checks evaluate examples locally. The dashboard distinguishes a registry with zero eligible sources from an unavailable service. The worker and accounting paths are unchanged. Future runs can consume a coherent eligible snapshot. See the [low-level contract](lld.md) and [acceptance cases](testing.md).
 
 ## MOD-03.01 • SESSION-034 approved design
 

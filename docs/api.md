@@ -2,6 +2,8 @@
 
 ## MOD-04.01 • Local registry API
 
+The Websites page requests ten rows at a time. Changing filters starts at the first page. The client sends the list revision on create and the revision and source version on changes. A stale edit requires comparison. The owner must confirm a last-source warning before the client can resend with confirmZero. A timeout or unknown outcome requires checking the saved state. No automatic mutation retries.
+
 SESSION-047 • All nine [website routes](lld.md) passed the original authenticated lifecycle and request-limit checks in isolated storage. Results cover a missing schema, a healthy registry with zero eligible sources, conflicts, disabled restore, restart and recovery. Windows API Redis initialization defers TCP_NODELAY to the connection event. List responses preserve the single-read revision, validate every row including lookahead in groups of eight and keep the original cursor and size bounds. See [timing evidence](performance.md). No deployment or public application release.
 
 ## MOD-04.01 • Historical SESSION-042 checkpoint
