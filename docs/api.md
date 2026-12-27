@@ -1,5 +1,13 @@
 # Local API
 
+## MOD-04.01 • Local registry API
+
+SESSION-047 • All nine [website routes](lld.md) passed the original authenticated lifecycle and request-limit checks in isolated storage. Results cover a missing schema, a healthy registry with zero eligible sources, conflicts, disabled restore, restart and recovery. Windows API Redis initialization defers TCP_NODELAY to the connection event. List responses preserve the single-read revision, validate every row including lookahead in groups of eight and keep the original cursor and size bounds. See [timing evidence](performance.md). No deployment or public application release.
+
+## MOD-04.01 • Historical SESSION-042 checkpoint
+
+SESSION-042 • The nine /api/websites operations in [the approved contract](lld.md) use the owner session, origin and CSRF controls. POST /validate returns indexed offline results. Production readiness checks the restricted schema, and private status includes the registry setup observation. The typed action handlers compiled. Before installation both readiness and authenticated list returned 503. Installed readiness returned 200. BLK-021 prevents release.
+
 ## MOD-03.01 • Authenticated system status
 
 GET /api/health and GET /api/health/ready remain minimal and unchanged. GET /api/system/status uses no-store and runs after exact host, allowed origin, rate and session checks. Reject unauthenticated, denied and throttled requests with the existing 401/403/429 envelopes. No write endpoint. Use a strict shared Zod success envelope with data fields api (online), database and redis (ready, unavailable or unknown), worker and maintenance (ready, stale, offline, draining or unknown), workerHeartbeatAt, maintenanceHeartbeatAt, lastReconciledAt (nullable UTC), oldestDueLagMs and queuedCount (bounded nullable integers), degraded and a bounded reason enum list. Sample DB time, project only aggregates. Return partial observations within 2.5 s or generic 503 if none can be trusted. Preserve unknowns when dependencies fail. No public diagnostics or internal IDs.

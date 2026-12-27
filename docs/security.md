@@ -1,5 +1,33 @@
 # Threat model and verification matrix
 
+## MOD-04.01 • SESSION-047 transport verification
+
+BLK-021 resolved without changing the guard. Before correction Windows Node 26.15.1 returned an empty string for the Redis peer and undefined for its port at connect and first response. The missing-data branch required undefined for both. An ephemeral loopback responder reproduced the issue with pre-connect TCP_NODELAY alone. Two alternating ioredis 5.11.1 pairs confirmed the exact peer on each deferred connection, still present after enabling the option. The Windows API client now enables it on connect. Worker clients, socket allowlists, DNS rules, timeouts, queue and credential controls remain unchanged.
+
+After diagnostic removal the original website-api.mjs SHA-256 was B8B630A55B18E8A76973AD93BA717E995093275B94D5F0C9405A62015408D36F. Both focused runs and the first full run observed all 233 API, 16 database and one Redis targets with exact loopback peers and no missing-metadata fallback. This covers instrumented Node TCP during TEST-020. It is not an OS-wide traffic audit. Offline policy cases also check fetch and DNS, with synthetic providers only. No live qualification.
+
+## MOD-04.01 • SESSION-046 socket diagnostics
+
+PH-04 • Focused node tests/foundation/isolated.mjs --database-only --registry-diagnostics exited 1. Redis at first data was classified missing while remoteAddress was not undefined. This identifies the rejected fallback predicate. No actual address logged or inferred. Automatic approval review rejected isolated verification with the proposed Windows OS peer fallback because changing accepted evidence could weaken the frozen assertion. Removed both the proposal and diagnostic edits and compared the restored test with its entry text. No performance repeat or new application acceptance.
+
+## MOD-04.01 • SESSION-043 network evidence
+
+The fixture temporarily guards TCP connects before resolution and checks each actual target, socket publication and peer. It restores the original method in finally. The diagnostic and retest identified 233 API, 16 PostgreSQL and one Redis target on loopback. Redis lacked address metadata at connect and first data. A parallel Windows check filtered established Redis connections by the isolated Node process. All 13 matching observations in 503 samples were local. These are repeated observations of the connection, not distinct connections.
+
+The aggregate assertion at tests/foundation/website-api.mjs:143 still failed. It combines multiple conditions, including publication order and peer port checks. Both reviews withheld clearance. Preserve fail-closed behavior and isolate the failing predicate before acceptance. No evidence here authorizes live traffic.
+
+## MOD-04.01 • SESSION-042 blocked network verification
+
+The service now limits the entire compiled policy evaluation to 80 rule tests. The focused suite rejects the 81st evaluation, unrelated prefix paths and exhausted fixture decisions. The API fixture explicitly selects the owner cookie, rejecting cleared or ambiguous values. The latest run reached the postcondition after testing missing, replaced and expired sessions, invalid origins and CSRF. Earlier isolated tests found no additional provider attempts, debits, intents or runs.
+
+BLK-021 remains open. The process-wide net.client.socket observer counted at least one connected socket outside three literal address strings. It also counts absent address metadata. No classification was recorded. This does not determine whether an external connection occurred. Require transport attribution and loopback-only retest before acceptance. Keep destinations, raw examples and credentials out of diagnostics.
+
+## MOD-04.01 • SESSION-040 partial verification
+
+The offline matcher uses RE2JS 2.13.1 with precompile bounds, program and group caps. tldts 7.6.10 checks suffixes offline. TEST-020 focused synthetic checks passed for five policy cases covering seed expressions, malformed host and path boundaries, unsafe expressions, duplicate identity parameters and capability narrowing. Disposable SQL review denied fabricated, swapped and stale evidence. The reference binds configuration and revision only. Owner authorization, actual fixture outcome enforcement, CSRF, session cleanup, redaction and full integration remain pending.
+
+TEST-020 and TEST-021 will exercise owner and CSRF enforcement, including offline validation, direct write denial, trusted SQL name resolution, child substitution, stale verification replay and log redaction. Require explicit approved result domains, raw and parsed URL checks, dot and slash boundaries and bounded linear matching. Country preferences cannot expand scope. Deny ambiguous paths and private targets without network access. Keep examples ephemeral. Test late responses after logout and rejection of forged evidence. Fixture review grants no live qualification. Residual risks include unreviewed matcher compatibility and the inability of offline syntax to prove actual DNS resolution.
+
 ## MOD-03.01 • SESSION-038 installed maintenance guard
 
 BLK-018 resolved • The installed digest matched the reviewed patch. Contended settlement failed closed after deadline or independent lease expiry with unchanged accounting. A valid delayed settlement succeeded once. Evidence withdrawal after claim denied dispatch. Preserve the historical finding and the restriction to disposable databases.

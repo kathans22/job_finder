@@ -1,5 +1,55 @@
 # Performance evaluation plan
 
+## MOD-04.01 • SESSION-047 PERF-004
+
+Windows, Intel i5-10300H, Node 26.15.1, npm 11.21.3 and disposable Docker PostgreSQL 18 / Redis 8. Original website-plans.mjs workload. Each path has one first request and three groups of 30. Five clients share a session for the 50-row list and detail, five database clients and one hostile-policy client. No website workload errors. Loop delay includes the local client and server. CPU is process time and RSS is sampled. This is a short synthetic measurement, not deployment capacity.
+
+Round 1 deferred Windows Redis TCP_NODELAY, restoring the exact loopback peer. Round 2 also splits list validation into batches of at most eight without relaxing envelope or source validation. Focused commands used --database-only --plans, adding --legacy-upgrade in round 2. Full commands used JF_WEBSITE_PLANS=1 with npm.cmd run verify. The second full workload completed before a later unrelated queue checkpoint timeout. Its measurements do not certify the full suite.
+
+| Revision and run | Path | First ms | p50 / p95 / p99 ms | Calls/s | CPU user + system ms | Peak RSS bytes | Loop p95 / p99 ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 focused | db | 21.82 | 26.19 / 49.29 / 56.56 | 123 | 47 + 16 | 126619648 | 18.68 / 23.23 |
+| 1 focused | list | 42.17 | 32.07 / 45.66 / 55.65 | 120.97 | 203 + 204 | 164048896 | 21.82 / 23.9 |
+| 1 focused | detail | 32.76 | 13.68 / 21.21 / 37.01 | 286.15 | 187 + 110 | 165130240 | 15.1 / 21.2 |
+| 1 focused | policy | 16.95 | 3.76 / 5.68 / 9.83 | 244.58 | 453 + 94 | 174383104 | 14.36 / 14.75 |
+| 1 full | db | 17.55 | 17.49 / 37.23 / 47.13 | 168.21 | 188 + 0 | 113659904 | 18.69 / 22.94 |
+| 1 full | list | 33.51 | 30.21 / 52.48 / 57.67 | 120.21 | 250 + 156 | 144883712 | 20.71 / 21.59 |
+| 1 full | detail | 27.82 | 10.52 / 12.92 / 36.49 | 378.97 | 78 + 78 | 163749888 | 13.07 / 13.21 |
+| 1 full | policy | 8.98 | 2.76 / 4.14 / 5.01 | 341.81 | 328 + 47 | 172371968 | 12.87 / 13.51 |
+| 2 focused | db | 17.2 | 17.17 / 30.31 / 42.36 | 179.74 | 125 + 31 | 123019264 | 15.89 / 17.99 |
+| 2 focused | list | 38.14 | 25.52 / 39.56 / 44.03 | 140.6 | 234 + 109 | 159207424 | 19.99 / 23.38 |
+| 2 focused | detail | 23.35 | 9.12 / 11.77 / 31.74 | 430.78 | 157 + 62 | 162455552 | 11.27 / 12.89 |
+| 2 focused | policy | 6.6 | 1.72 / 2.8 / 4.48 | 516.63 | 234 + 47 | 173047808 | 11.68 / 11.79 |
+| 2 full | db | 16.39 | 18.29 / 31.86 / 41.59 | 172.68 | 125 + 16 | 113479680 | 16.42 / 21.04 |
+| 2 full | list | 33.55 | 25.31 / 40.82 / 53.92 | 143.66 | 157 + 93 | 145874944 | 18.78 / 19.3 |
+| 2 full | detail | 21.22 | 9.65 / 14.71 / 29.16 | 415.3 | 109 + 62 | 162840576 | 12.79 / 18.35 |
+| 2 full | policy | 8.69 | 1.74 / 4.98 / 11.88 | 433.7 | 250 + 47 | 172306432 | 13.34 / 19.74 |
+
+1 focused • pool ms [ 0.24, 26.99, 32.29 ]. plan Result 10.461 206 0. update Index Scan 165 257. lock ms [ 4.89, 10.42, 11.01 ] 18 commits, 72 stale.
+
+1 full • pool ms [ 0.2, 15.81, 21.87 ]. plan Result 12.824 206 0. update Index Scan 165 257. lock ms [ 4.54, 9.09, 9.86 ] 18 commits, 72 stale.
+
+2 focused • pool ms [ 0.19, 13.62, 17.75 ]. plan Result 8.843 206 0. update Index Scan 106 257. lock ms [ 4.55, 8.33, 8.74 ] 18 commits, 72 stale.
+
+2 full • pool ms [ 0.19, 14.81, 18.42 ]. plan Result 9.303 206 0. update Index Scan 165 257. lock ms [ 4.59, 8.95, 9.07 ] 18 commits, 72 stale.
+
+Pool and lock samples are p50/p95/p99 in ms. Read plan entries give node, actual ms, shared hits and reads. Update entries give scan, hits and WAL bytes for the rolled-back indexed write. Each run observed 18 winners and 72 stale writers. Round 2 met the 100 ms hot DB, 300/750 ms list and 20/100 ms loop targets in both runs. Full-run list p95 fell from 52.48 to 40.82 ms and loop p95 from 20.71 to 18.78 ms. Focused loop p95 was 19.99 ms, leaving little margin. Keep monitoring on a shared host. No UI LCP, long idle or production memory claim.
+
+SESSION-043 • The focused isolation run and full gate both requested the website workload with JF_WEBSITE_PLANS=1. BLK-021 stopped execution before measurement. The earlier list loop p95 remains above budget and the effect of the optimization is unknown.
+
+## MOD-04.01 • SESSION-042 partial measurements
+
+Intel i5-10300H, 8 logical processors, Docker 29.6.2 with 8 CPUs and 3,984,199,680 bytes. Node 26.15.1 on Windows. Disposable PostgreSQL 18. Five clients sharing a session, 50-row list, first call then three groups of 30. CPU in milliseconds for the shared test process. RSS is sampled peak bytes. No request errors.
+
+| Path | First ms | Warm p50/p95/p99 ms | Calls/s | User + system CPU ms | RSS | Loop p95/p99 ms |
+|---|---:|---|---:|---|---:|---|
+| DB page | 29.39 | 36.26 / 71.28 / 99.36 | 80.94 | 140 + 110 | 125792256 | 20.79 / 21.02 |
+| HTTP list | 108.05 | 52.07 / 75.70 / 139.54 | 70.59 | 546 + 218 | 170291200 | 23.12 / 24.81 |
+| HTTP detail | 45.66 | 19.81 / 26.52 / 62.85 | 197.57 | 329 + 110 | 167927808 | 14.66 / 15.85 |
+| Hostile policy, one client | 14.33 | 3.55 / 7.10 / 9.45 | 226.07 | 438 + 790 | 172359680 | 15 / 18.37 |
+
+Pool p50/p95/p99 0.35/33.98/44.24 ms. Lock 9.75/19.82/24.27 ms. Eighteen concurrent groups each committed once with four stale responses. EXPLAIN showed a function Result node, 206 hits and zero shared reads, and a rolled-back indexed update with 165 hits and 257 WAL bytes. DB p95 ≤100 ms and list p95/p99 ≤300/750 ms met. List loop p95 exceeded the 20 ms target. The test includes client work. Repeat after removing a duplicate page validation and adding the evaluation limit. BLK-021 stopped the repeat before measurement. Worker budgets unchanged. Warm UI LCP ≤2.5 s and deployment steady-state RSS remain unmeasured.
+
 ## MOD-03.01 • SESSION-034 approved targets
 
 Repeat warm/cold production builds at least three times on the same host with a 30 min idle sample and bounded mock scan plus five authenticated polling clients. Record versions, CPU/RAM and limits, duration, sample sizes, throughput, p50/p95/p99, errors, queue delay beyond due, utilization and loop lag, RSS/heap, CPU, pool wait, plans, Redis sockets/commands, restart catch-up and 30-day extrapolation. Distinguish estimates, outages and short samples. API loop p95/p99 ≤20/100 ms, worker ≤50/200 ms, hot DB p95 ≤100 ms, proposed warm status ≤300/750 ms, steady combined RSS ≤70% of host allocation, zero missed lease renewal from CPU. Investigate repeated >15% latency or throughput regression and >20% RSS growth. Do not claim PH-03 performance from PH-02 samples.

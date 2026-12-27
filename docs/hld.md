@@ -1,5 +1,9 @@
 # Job Finder high-level design
 
+## MOD-04.01 • SESSION-040 approved design
+
+The signed-in Websites route would use shared validation, the existing owner and CSRF boundary, a registry service and the existing restricted PostgreSQL pool. PostgreSQL alone supplies each deployment's configuration. Keep offline validation free of external calls. Separate setup warnings from infrastructure failure in authenticated status. Keep queue and accounting paths unchanged. Future consumers receive a coherent eligible snapshot. See the proposed [low-level contract](lld.md) and [acceptance](testing.md).
+
 ## MOD-03.01 • SESSION-034 approved design
 
 SESSION-038 • The signed-in shell now reads GET /api/system/status. Owner checks precede a shared in-flight sample of the restricted database aggregate and Redis ping. The status panel separates worker and maintenance freshness, shows measured queue delay and clears on session loss. No scheduler or configured provider is implied. Keep the local worker limited to enrolled test fixtures.

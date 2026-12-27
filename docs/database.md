@@ -1,5 +1,13 @@
 # Development storage
 
+## MOD-04.01 • Isolated storage verification
+
+SESSION-047 • The legacy-upgrade run passed the forced 009 suffix rollback, populated 008 upgrade, restricted permissions, child rollback, contention, history, replay and restart cases. Original migration receipts and 009 bytes are unchanged. Measurements use disposable PostgreSQL 18 and Redis 8 only. No persistent database was upgraded.
+
+## MOD-04.01 • 009 installed locally, partial evidence
+
+SESSION-041 • 009_website_management.sql SHA-256 10f3e71d3a2b4d5151004501468387bf33a5f18151514ece0ae6197979306362. Disposable fresh install, populated upgrade, suffix rollback and replay passed before HTTP integration. Historical validators run unchanged on 008. The upgraded schema has 28 repository routines, including three private helpers and restricted website_read, website_lock and website_write. The original edit_source signature remains for equivalent child sets. The API must validate evidence outcomes before calling the write routine. No persistent database was upgraded. GATE-005 remains open pending full verification.
+
 ## MOD-03.01 • 008 verified in disposable databases
 
 SESSION-038 • The installed 008 and harness pin match the reviewed digest below. The ordered runner passed fresh install, populated upgrade from 007, rollback and legacy isolation. TEST-095 rejected settlement after waiting beyond the independent maintenance deadline with JF001. The valid control committed once. No persistent database was modified.

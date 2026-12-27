@@ -34,6 +34,8 @@
 | DEC-026 | Provider management and qualification | ACCEPTED | Owner REV-005 §§4–5,19–22 | SP-011 | MOD-06.01 | TEST-110–119 |
 | DEC-027 | Future workflow baseline | ACCEPTED | SESSION-014 owner instruction | GOV-005 | — | TEST-120–122 |
 | DEC-028 | Revision publication | ACCEPTED | SESSION-014 owner instruction | GIT-002 | — | TEST-121 |
+| DEC-029 | Original application licensing | ACCEPTED | SESSION-045 owner confirmation | GOV-004 | — | TEST-006 |
+| DEC-030 | Public documentation branch | ACCEPTED | SESSION-046 owner instruction | GIT-002 | — | TEST-006 |
 
 ## 2. Decision records
 
@@ -197,6 +199,14 @@ Original proposal, SESSION-012. The Stage 2 verifier pins earlier task receipts,
 
 2026-12-17 • SESSION-014. The owner requested Git commit and push with the proposed dedicated branch and created docs/search-providers at dd86e92. Authorize the REV-005 planning and REV-006 baseline checkpoints only on that origin branch with the unchanged approved identity. Keep local master files, guides, PDF and patch files private. No Stage 2 branch publication, main change, merge, force, identity mutation or standing feature authority. Stop on scope, identity or remote drift. Verify the remote tip after a normal push and record it in the owner report.
 
+### DEC-029 • Original application licensing
+
+2026-12-27 • SESSION-045. The owner confirmed ownership of the original Job Finder application and approved the standard [MIT License](https://github.com/kathans22/job_finder/blob/1532363b18a4bebda051c4c13db39971c1cb41d8/LICENSE) with copyright (c) 2026 Kathan Shah. Only the year and holder placeholders were filled. Third-party terms and notices remain applicable. Keep private owner materials outside the distribution. Check the template and documentation links before publication. Any change to licensing needs separate owner direction. This decision grants no publication, protected merge or deployment authority.
+
+### DEC-030 • Public documentation branch
+
+2026-12-27 • SESSION-046. The owner authorized a dedicated docs/open-source-readiness branch from verified main, scoped documentation commits, push and PR preparation against main. Use the unchanged owner account and explicit staging. Exclude owner materials, PH-04 code, local trackers and private reports from the PR. No merge, default branch update, further release authority or new workflow. Any correction must use reviewed forward commits. Keep DEC-029 and third-party terms intact.
+
 ## 3. Business rules register
 
 | BR | Requirement | Decision | Section | Rule | Status |
@@ -330,3 +340,26 @@ SESSION-037 • NO_MATERIAL_DECISION_CHANGE. Round 7 of 7 consumed. Keep BLK-018
 SESSION-037 • Shutdown recovery preserves the existing owner approvals, BLK-018 installation boundary and consumed 7/7 corrective rounds. NO_MATERIAL_DECISION_CHANGE.
 
 2026-12-26 • SESSION-038 • NO_MATERIAL_DECISION_CHANGE. Owner installation and verification of the approved BLK-018 correction. Preserve A–D, DEC-003 and the existing seven-round TASK-018 cap. Both tasks and GATE-004 passed locally. Status observes worker and maintenance separately with no public diagnostics. Reviewed contract and acceptance criteria unchanged. No authority beyond PH-03.
+
+2026-12-27 • SESSION-039 • NO_MATERIAL_DECISION_CHANGE. DEC-006 and BR-002 remain accepted. PH-04 planning only. Forward 009, validation limits, dependency choices, schema readiness and acceptance cases remain proposals. No authority for implementation, branch, publication, live tests or merge. Preserve prior approval boundaries.
+
+2026-12-27 • SESSION-040 • Owner approved A–D, the SESSION-039 plan under DEC-006, including forward 009, dependency review, MOD-04.01 sequential TASK-020 and TASK-021, feature/ph04-website-management from 2fddecd and eligible verified commits and safe batch publication to that branch only. No protected merge or live tests. NO_MATERIAL_DECISION_CHANGE to the product baseline.
+Authority | SESSION-040 | Owner | MOD-04.01 | APPROVED
+
+2026-12-27 • SESSION-041 • NO_MATERIAL_DECISION_CHANGE. Owner confirmed installation and continued A–D within MOD-04.01. BLK-019 resolved. BLK-020 requires an owner recovery decision. No additional repair authority assumed.
+
+2026-12-27 • SESSION-042 • Owner authorized one additional corrective round for TASK-020 and BLK-020. No reset of prior counters. No change to frozen acceptance or scope. NO_MATERIAL_DECISION_CHANGE.
+
+SESSION-042 • BLK-020 resolved. BLK-021 blocks verification and publication. No approval to weaken the socket assertion or exceed the additional round. NO_MATERIAL_DECISION_CHANGE.
+
+2026-12-27 • SESSION-043 • NO_MATERIAL_DECISION_CHANGE. Owner authorized one extra round for TASK-020 BLK-021. No reset of prior attempts or change to acceptance.
+
+SESSION-043 • NO_MATERIAL_DECISION_CHANGE. Round 5 exhausted with a repeated BLK-021 assertion. No further corrective authority assumed. No change to A–D, task order or gates.
+
+2026-12-27 • SESSION-044 • NO_MATERIAL_DECISION_CHANGE. Public readiness review only. MIT remains a recommendation pending explicit owner approval, ownership confirmation and review of third-party terms. No new license, Git authority, visibility change, application change, repair allowance or gate credit.
+
+2026-12-27 • SESSION-045 • DEC-029 ACCEPTED following owner confirmation. The previous recommendation is resolved. No change to the application baseline, task order, repair limits or Git authorization.
+
+2026-12-27 • SESSION-046 • DEC-030 ACCEPTED. The separate direction to resolve BLK-021 was treated as a single bounded exception for diagnostics and correction, without a retry reset or permission to change frozen evidence. The proposed alternative was removed after automatic approval review rejected verification. No new acceptance criteria.
+
+2026-12-27 • SESSION-047 • NO_MATERIAL_DECISION_CHANGE. Owner approved diagnostics and up to two additional corrective rounds for TASK-020 / BLK-021, preserving all frozen cases and A–D. Confirmed owner-merged documentation PR #3. No approval to merge PH-04.
