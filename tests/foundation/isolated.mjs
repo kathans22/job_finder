@@ -383,6 +383,8 @@ async function freshInstall(){
     await websiteApi(ctx)
     if (process.argv.includes('--plans') || process.env.JF_WEBSITE_PLANS==='1')
       await (await import('./website-plans.mjs')).websitePlans(ctx)
+    if(process.argv.includes('--website-browser'))
+      await (await import('./website-browser.mjs')).websiteBrowser(ctx)
   }finally{await reader.end();await owner.end()}
 }
 
