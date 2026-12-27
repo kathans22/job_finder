@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose an improvement or discuss a roadmap item.
+title: "[Proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples only. Proposals do not authorize implementation,
+        new provider traffic, spending or changes to the approved phase.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who needs this and why?
+      description: Describe a concrete job-search or contributor problem.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Explain what should change and how someone could verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Trade-offs and alternatives
+      description: Include privacy, cost, provider, accessibility or performance implications.
+  - type: input
+    id: roadmap
+    attributes:
+      label: Related issue or roadmap item
+      description: Add a link or an existing phase or task ID if known.
