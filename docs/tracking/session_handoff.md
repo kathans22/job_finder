@@ -2,50 +2,50 @@
 
 ## 1. Session metadata
 
-SESSION-047 follows SESSION-046 • 2026-12-27 IST • Codex, Windows PowerShell. feature/ph04-website-management at 2fddecda7ef9305dd214c0493ad79845f19288cf. Unstaged PH-04 files and local owner materials. Empty index.
+SESSION-048 follows SESSION-047 • 2026-12-27 IST • Windows PowerShell, Node 26.15.1, npm 11.21.3. Branch feature/ph04-website-management. Resumed after shutdown at 389e20c1c085ab7f59c35ce0c312934e48994a8b.
 
 ## 2. Assigned objective and relevant context
 
-Owner approved one diagnostic-only pass and up to two additional corrective rounds on TASK-020. Stop on unexplained traffic. Preserve frozen tests and A–D. PR #3 merged by owner at 1532363, verified nine-file scope.
-
-PH-04 / MOD-04.01 only. Owner approved A plan, B sequential TASK-020 and TASK-021, C branch and D eligible commits and safe batch publication. Local docs/module-4.1-plan.md SHA-256 49cd3767791b516a420e344bb226bd1e313064f5ffdbe14d552a3e48afd6f47e. Preserve this local file outside Git. SOURCE-001–003, PERF-004, SP-003, DEC-006, DEC-007, BR-002. Use AGENTS.md, phase_04_website_management.md, all linked preflights including §13 and §15.3.
+PH-04 / MOD-04.01 only. Owner A–D approvals cover the plan, sequential TASK-020 and TASK-021, branch from 2fddecda7ef9305dd214c0493ad79845f19288cf and eligible verified feature publication. Owner merged separate readiness PR #3 on main at 1532363. No authority for protected merge, provider use, spend or deployment.
 
 ## 3. Work completed and current state
 
-Overall 20/46 (43.48%), 6/25 modules, 4/18 phases. GATE-001–004 passed. PH-04 1/2. GATE-005 NOT_PASSED. TASK-020 VERIFIED, BLK-019 through BLK-022 resolved. TASK-021 NOT_STARTED.
+Overall 21/46 (45.65%), 7/25 modules, 5/18 phases. GATE-001–005 passed locally. PH-04 2/2. TASK-020 and TASK-021 VERIFIED. PH-05 NOT_STARTED.
 
 ## 4. Files changed
 
-This session changed backend/src/services/readiness.ts, docs/lld.md and tracking. Original website-api.mjs restored byte-for-byte after diagnostic capture.
-
-Prior application work remains unstaged. Owner installed reviewed shared/types/{index,websites}.ts and backend/migrations/009_website_management.sql. Work includes backend/package.json and package-lock.json, backend/src/{app,server,repositories/registry,routes/websites,services/{websitePolicy,websiteEvidence,websiteSnapshot,websites,readiness,systemStatus}}.ts, backend/tests/{websitePolicy,websites}.test.ts and tests/foundation/{isolated,website-storage,website-snapshot,website-api,website-plans}.mjs. Approved design in docs/{hld,lld,testing,performance,security}.md, partial evidence in docs/{api,database,performance,security}.md and all three trackers. No UI changes. Keep owner originals, patches, plans, PDF, guide and all MASTER_DEVELOPMENT materials out of Git.
+TASK-020 checkpoints d1c5e51, 9619659, 29048bb and 389e20c include forward migration 009, shared types, backend registry, offline policy, API, readiness, isolation tests and evidence. TASK-021 changes frontend/package.json, package-lock.json, frontend/src/{App,OwnerWorkspace,services/api,websites/*,styles.css}, frontend/tests/websites.test.tsx and tests/foundation/{isolated,website-browser}.mjs with affected design documents and trackers.
 
 ## 5. Tests actually executed
 
-SESSION-047 • Focused isolated --database-only --plans passed with the original guard. All 250 targets and peers matched numeric loopback. Windows Redis no-delay deferred to connect. Both scoped BLK-021 reviewers passed on 1BF781F3498C0F888500B61D465B6DCADA4D426AE096252282C5E2EA3D029092. No independent execution. HTTP list loop p95 21.82 ms exceeds 20 ms, first full gate passed but list loop p95 20.71 ms. Second round in backend/src/services/websites.ts validates the same single page in cooperative batches of eight. Both packet retests passed for 713F17C026639153985B032DDE13BF44CC99DB3EAF0A9BBA64AA81500A760371. SESSION-047 • TASK-020 VERIFIED on 713F17C026639153985B032DDE13BF44CC99DB3EAF0A9BBA64AA81500A760371. Second round scoped review and security review PASS. No independent execution. Original TEST-020 monitor SHA-256 B8B630A55B18E8A76973AD93BA717E995093275B94D5F0C9405A62015408D36F. --database-only --legacy-upgrade --plans exited 0. List loop p95 19.99 ms and 18.78 ms. Full instrumented run exited 1 at a PH-03 queue checkpoint after the website workload. Standard npm.cmd run verify on unchanged bytes exited 0 including that checkpoint, lint, format, typecheck, 2 workspace, 46 Vitest, 33 governance, smoke, builds, full isolation, contracts and 24 tracking tests. Monitor for recurrence. BLK-022 resolved. Two additional TASK-020 rounds exhausted. Next TASK-021 under existing approval, original frozen UI tests. No new repair authority inferred.
+SESSION-047 • Original TEST-020 guard B8B630A55B18E8A76973AD93BA717E995093275B94D5F0C9405A62015408D36F. Direct loopback peers, legacy upgrade, plans, both scoped reviews and standard verification passed. List loop p95 19.99 and 18.78 ms. A separate instrumented PH-03 timeout passed on unchanged standard rerun.
+
+SESSION-048 • Six focused component tests and isolated --database-only --website-browser passed. Real Chrome on numeric loopback covered sign-in, keyboard, 375 px layout, forms, offline rules, decisions, eligibility, archive and disabled restore, two editors, stale comparison and logout. Zero unexpected page origins. Scoped independent and security retests passed on 4C2890660E2687E14B83D5AEE59FDD00F37A21CFAE09FCDEF4DB1935E076DAC9. Main writer executed checks.
 
 ## 6. Blockers, bugs, failed attempts and lessons
 
-Instrumented queue timeout did not recur on unchanged full verification. Preserve the original guard, workload, deadlines and local-only safety controls. No backend blocker remains.
+BLK-019–022 resolved. TASK-020 consumed both additional rounds in SESSION-047. TASK-021 used two of three rounds. Corrected test compatibility and select locator, then reproduced and fixed stale example results on structural changes. Preserve prior budgets and all frozen cases.
 
 ## 7. Decisions, assumptions and revisions
 
-NO_MATERIAL_DECISION_CHANGE. Both new rounds used, no retry reset. FREE_ONLY and zero providers. No live tests, deployment or phase advancement.
+NO_MATERIAL_DECISION_CHANGE. DEC-006, BR-002, SOURCE-001–003 and PERF-004. SP-003 local checks only. Integrated TEST-073 remains pending for PH-06. FREE_ONLY and zero configured providers.
 
 ## 8. Uncommitted and incomplete work
 
-Owner-merged documentation history separate. PH-04 started at 2fddecd. Reviewed backend commits d1c5e51, 9619659 and 29048bb. Owner materials and local documentation drafts excluded. PH-03 previous CI successful. No PH-04 commit or push.
+Keep local readiness copies (.gitignore, README, community documents, license, templates and docs/public-readiness.md) separate. Never publish private originals, PDFs, plans, patches, guides or MASTER_DEVELOPMENT. No PH-04 remote tip observed at resumption. Verify publication and CI separately.
 
 ## 9. Exact resume point
 
-Current task TASK-021 in MOD-04.01 • NOT_STARTED
+Current task TASK-022 in MOD-05.01 • NOT_STARTED
 
-Start with frontend/src/OwnerWorkspace.tsx and the approved Websites scope, dependency checks and frozen TEST-021. No PH-05.
+Only after fresh owner direction in a new chat, start read-only planning for preferences under DEC-004, TEST-022, REQ-003, PRIV-001 and SP-005. Read MASTER_DEVELOPMENT/development/phases/phase_05_profile_resume.md and its linked dependencies. Verify PH-04 remote hash and CI before considering an approved next base. No PH-05 work authorized.
 
 ## 10. Remaining work and constraints
 
-Preserve approved scope, original fixture hashes, migrations, owner documents and historical validators. Stop at GATE-005.
+Stop at GATE-005. No automatic phase advancement. Retain migration checksums, historical validators, session isolation, source snapshots, queue, maintenance and worker behavior.
 
 ## 11. Documentation synchronization and exit
 
-Standard npm.cmd run verify passed unchanged after the checkpoint timeout. Tracker check passed 24/24 after synchronization. The initial stale handoff while allocating the session was corrected. No phase credit.
+SESSION-048 • TASK-021 VERIFIED. Six component checks and isolated Chrome passed after the stale-verdict correction. Functional and security packet retests PASS on 4C2890660E2687E14B83D5AEE59FDD00F37A21CFAE09FCDEF4DB1935E076DAC9. Execution by main writer. Node 26.15.1 npm.cmd run verify exit 0 including lint, format, typecheck, 2 workspace, 52 Vitest, 33 governance, smoke, build, isolated migrations, 250 loopback peers, PH-03 queue, worker and recovery checks, contracts and 24 tracking tests. Original test services restored healthy with their volumes. GATE-005 PASSED locally. PH-05 NOT_STARTED, no approval.
+
+Preceding observed HEAD 851473db5a11524abcd82df6a24223f4685f372c. Seven local checkpoints through UI 9682b92, tests 8844168 and documents 851473d. Eighth group synchronizes the trackers. Publication and Actions pending at this checkpoint. Check actual remote tip, workflow, suite and job separately at next reconciliation.

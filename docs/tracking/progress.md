@@ -2,7 +2,7 @@
 
 ## 1. Metadata and approved baseline
 
-Job Finder • v3.5 plus Git addendum • SESSION-047 • 2026-12-27 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/ph04-website-management. Observed HEAD 2fddecda7ef9305dd214c0493ad79845f19288cf. Stage 3 pilot separately at 8ed55a2.
+Job Finder • v3.5 plus Git addendum • SESSION-048 • 2026-12-27 • REV-005 PH-00 and separate REV-006. [Requirements](../requirements.md), [plan](../development_plan.md), [decisions](decision.md), [handoff](session_handoff.md). Branch feature/ph04-website-management. Observed HEAD 851473db5a11524abcd82df6a24223f4685f372c. Stage 3 pilot separately at 8ed55a2.
 
 ## 2. Status definitions and progress calculation
 
@@ -16,7 +16,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-01 | VERIFIED | 8/8 | 100% | GATE-002 | PASSED | 1.1–1.3 authorized | GATE-001 |
 | PH-02 | VERIFIED | 3/3 | 100% | GATE-003 | PASSED | MOD-02.01 and MOD-02.02 approved | GATE-002 |
 | PH-03 | VERIFIED | 2/2 | 100% | GATE-004 | PASSED | MOD-03.01 approved | GATE-003 |
-| PH-04 | IN_PROGRESS | 1/2 | 50% | GATE-005 | NOT_PASSED | MOD-04.01 approved | GATE-004 |
+| PH-04 | VERIFIED | 2/2 | 100% | GATE-005 | PASSED | MOD-04.01 approved | GATE-004 |
 | PH-05 | NOT_STARTED | 0/3 | 0% | GATE-006 | NOT_PASSED | Not approved | GATE-005 |
 | PH-06 | NOT_STARTED | 0/2 | 0% | GATE-007 | NOT_PASSED | Not approved | GATE-006 |
 | PH-07 | NOT_STARTED | 0/2 | 0% | GATE-008 | NOT_PASSED | Not approved | GATE-007 |
@@ -31,7 +31,7 @@ Apply §21.3 NOT_STARTED, IN_PROGRESS, IMPLEMENTED, VERIFIED, BLOCKED, NEEDS_REV
 | PH-16 | NOT_STARTED | 0/1 | 0% | GATE-017 | NOT_PASSED | Not approved | GATE-016 |
 | PH-17 | NOT_STARTED | 0/2 | 0% | GATE-018 | NOT_PASSED | Not approved | GATE-017 |
 
-Overall 20/46 (43.48%). Technical phases 4/18. Implementation modules 6/25. Full-lifecycle requirements 0/75 verified. PH-03 complete. PH-04 approved.
+Overall 21/46 (45.65%). Technical phases 5/18. Implementation modules 7/25. Full-lifecycle requirements 0/75 verified. PH-04 complete. PH-05 not approved.
 
 | Module | Verified/mandatory | Percent | Gate |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Overall 20/46 (43.48%). Technical phases 4/18. Implementation modules 6/25. Full
 | MOD-02.01 | 2/2 | 100% | PASSED |
 | MOD-02.02 | 1/1 | 100% | PASSED |
 | MOD-03.01 | 2/2 | 100% | PASSED |
-| MOD-04.01 | 1/2 | 50% | NOT_PASSED |
+| MOD-04.01 | 2/2 | 100% | PASSED |
 | MOD-05.01 | 0/1 | 0% | NOT_PASSED |
 | MOD-05.02 | 0/1 | 0% | NOT_PASSED |
 | MOD-05.03 | 0/1 | 0% | NOT_PASSED |
@@ -87,7 +87,7 @@ Join TASK and TEST to the [registry](../development_plan.md) for objective, laye
 | PH-03 | MOD-03.01 | Worker | TASK-018 | BIQ | PIPE-005 PIPE-006 PIPE-007 DEPLOY-002 PERF-002 PERF-003 SP-007 SP-008 SP-009 | DEC-003 | Yes | VERIFIED | TEST-018 | — |
 | PH-03 | MOD-03.01 | Readiness | TASK-019 | FB | DEPLOY-002 | DEC-003 | Yes | VERIFIED | TEST-019 | — |
 | PH-04 | MOD-04.01 | Sources | TASK-020 | BQ | SOURCE-001 SOURCE-002 SOURCE-003 PERF-004 SP-003 | DEC-006 | Yes | VERIFIED | TEST-020 | — |
-| PH-04 | MOD-04.01 | Websites | TASK-021 | F | SOURCE-002 SOURCE-003 | DEC-006 | Yes | NOT_STARTED | TEST-021 | — |
+| PH-04 | MOD-04.01 | Websites | TASK-021 | F | SOURCE-002 SOURCE-003 | DEC-006 | Yes | VERIFIED | TEST-021 | — |
 | PH-05 | MOD-05.01 | Preferences | TASK-022 | FBQ | REQ-003 PRIV-001 SP-005 | DEC-004 | Yes | NOT_STARTED | TEST-022 | — |
 | PH-05 | MOD-05.02 | Extraction | TASK-023 | FBQ | PRIV-001 PERF-003 PERF-005 | DEC-007 | Yes | NOT_STARTED | TEST-023 | — |
 | PH-05 | MOD-05.03 | Preview | TASK-024 | FBQ | PRIV-001 | DEC-004 | Yes | NOT_STARTED | TEST-024 | — |
@@ -164,6 +164,7 @@ SESSION-021 and SESSION-022 • MOD-01.02 • Node 26.15.1, npm 11.21.3, Windows
 | TEST-018 | SESSION-038 installed 008, contention, forced exits, late ACKs, replacement Redis, single completion, quota isolation, backpressure and shutdown. PH-03 TEST-095 and TEST-106 passed in disposable fixtures. | PASS |
 | TEST-019 | SESSION-038 independent heartbeat and maintenance, startup, lag, credential and session isolation, throttling, outage, fresh API login with active worker, React sign-in and logout, 30-minute idle and five-client load. | PASS |
 | TEST-020 | SESSION-047 original socket guard, API lifecycle, storage and snapshot contention, recovery, offline policy, legacy upgrades, performance and scoped independent reviews. See [tests](../testing.md) and [measurements](../performance.md). | PASS |
+| TEST-021 | SESSION-048 six component tests, isolated Chrome login, narrow forms, offline checks, concurrent editors, archive, disabled restore and session isolation. See [browser evidence](../testing.md). | PASS |
 | TEST-071 | SESSION-028 cross-owner, category, route, endpoint, null and credential version rejection. Masked runtime projection and privilege checks passed. | PASS |
 | TEST-088 | SESSION-028 two synthetic clients on distinct runs. One winner per last unit and last permit, zero loser residue, unknown liability retained, fenced release and single settlement. | PASS |
 
@@ -329,7 +330,7 @@ REV-006 • 2026-12-17 • SESSION-014. DEC-027 and DEC-028 approved. Successor 
 
 ## 9. Upcoming work
 
-TASK-021 under DEC-006. GATE-005 NOT_PASSED.
+GATE-005 PASSED. Stop. TASK-022 under DEC-004 is NOT_STARTED and awaits fresh PH-05 approval in a new chat.
 
 ## 10. Progress changelog
 
@@ -626,3 +627,15 @@ SESSION-047 • BLK-021 resolved. First new round at 1BF781F3498C0F888500B61D465
 SESSION-047 • TASK-020 VERIFIED on 713F17C026639153985B032DDE13BF44CC99DB3EAF0A9BBA64AA81500A760371. Second round scoped review and security review PASS. No independent execution. Original TEST-020 monitor SHA-256 B8B630A55B18E8A76973AD93BA717E995093275B94D5F0C9405A62015408D36F. --database-only --legacy-upgrade --plans exited 0. List loop p95 19.99 ms and 18.78 ms. Full instrumented run exited 1 at a PH-03 queue checkpoint after the website workload. Standard npm.cmd run verify on unchanged bytes exited 0 including that checkpoint, lint, format, typecheck, 2 workspace, 46 Vitest, 33 governance, smoke, builds, full isolation, contracts and 24 tracking tests. Monitor for recurrence. BLK-022 resolved. Two additional TASK-020 rounds exhausted. Next TASK-021 under existing approval, original frozen UI tests. No new repair authority inferred.
 
 SESSION-047 • Checkpoint 29048bb follows d1c5e51 and 9619659. Three implementation commits against eight planned groups, with verification records next. Explicit staging, unchanged identity, Git whitespace and redacted scans. The single staged fixture finding matched migration 007 SHA-256 byte-for-byte. Local owner materials and separate readiness files excluded. npm.cmd run verify:tracking passed 24/24 after synchronizing an initially stale handoff. GATE-005 NOT_PASSED.
+
+SESSION-047 • TASK-021 IN_PROGRESS from verified 389e20c. Approved paths frontend/package.json, package-lock.json, frontend/src/{OwnerWorkspace,App,services/api,websites/*}, frontend/src/styles.css, frontend/tests/websites.test.tsx and tests/foundation/{website-browser,isolated}.mjs with related design, verification and tracking. Use shared schemas and synthetic fixtures. Keep all backend checkpoints and owner materials. Frozen TEST-021 cases per docs/testing.md. No corrective rounds yet. Roll back only the new UI and test integration on failure.
+
+2026-12-27 • SESSION-048 follows SESSION-047 after shutdown. Four verified backend checkpoints through 389e20c are local. TASK-020 complete, TASK-021 IN_PROGRESS under existing approval. Recovered owner UI and reviewed dependency changes. Preserve the frozen TEST-021 cases and the SESSION-047 path limits. No new TASK-020 repairs, live traffic or protected merge authorized.
+
+SESSION-048 • TASK-021 initial attempt. Five jsdom tests passed. Frontend typecheck rejected Promise.withResolvers under the existing target, ESLint flagged browser-only names in the test and Chrome reached the nested select at website-browser.mjs:77 but exact wrapper text did not select it. Reserve round 1/3 for test compatibility, accessible role locators and measured viewport checks. No change to product or required assertions.
+
+SESSION-048 • Round 1 passed frontend typecheck, lint, five component tests and isolated --database-only --website-browser including local Chrome, restart and upgrade. Manifest 010C378831859F75CD73AC11F6AE476376D1329C1AB21EC8CB47EB86294F6984 security review PASS, functional review FAIL on stale offline verdict after field array edits. Reserve TASK-021 round 2/3 to clear results on row changes in WebsiteForm.tsx and add a regression in frontend/tests/websites.test.tsx. Retain every original assertion.
+
+SESSION-048 • TASK-021 VERIFIED. Six component checks and isolated Chrome passed after the stale-verdict correction. Functional and security packet retests PASS on 4C2890660E2687E14B83D5AEE59FDD00F37A21CFAE09FCDEF4DB1935E076DAC9. Execution by main writer. Node 26.15.1 npm.cmd run verify exit 0 including lint, format, typecheck, 2 workspace, 52 Vitest, 33 governance, smoke, build, isolated migrations, 250 loopback peers, PH-03 queue, worker and recovery checks, contracts and 24 tracking tests. Original test services restored healthy with their volumes. GATE-005 PASSED locally. PH-05 NOT_STARTED, no approval.
+
+SESSION-048 • Approved feature branch only. SESSION-047 produced four backend groups. SESSION-048 produced 9682b92 UI, 8844168 tests and 851473d documentation. Fourth checkpoint synchronizes the three trackers, eight planned groups overall. Identity and origin verified, explicit staging and redacted scans. Separate owner readiness copies excluded. Push and CI pending at this checkpoint. No merge or deployment.
