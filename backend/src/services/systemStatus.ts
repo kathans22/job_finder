@@ -1,4 +1,4 @@
-import { statusData, type StatusData } from '@job/shared'
+import { statusData, type StatusData, type RegistrySetup } from '@job/shared'
 import type { Observation } from '../repositories/dispatch.ts'
 
 export function project(
@@ -46,12 +46,23 @@ export function project(
 }
 
 // Coalesce concurrent requests but never cache a completed owner observation.
-export function statusProbe(read: () => Promise<Observation>, ping: () => Promise<boolean>) {
+export function statusProbe(
+  read: () => Promise<Observation>,
+  ping: () => Promise<boolean>,
+  registry?: () => Promise<RegistrySetup>
+) {
   let pending: Promise<StatusData | null> | undefined
   async function sample() {
     let observation: Observation | null = null
     let database: StatusData['database'] = 'unknown'
     const cacheState: Pick<StatusData, 'redis'> = { redis: 'unknown' }
+    let setup: RegistrySetup = { state: 'unknown', eligibleCount: null }
+    const websites = registry?.().then(
+      (value) => {
+        setup = value
+      },
+      () => undefined
+    )
     const db = read().then(
       (value) => {
         observation = value
@@ -72,13 +83,15 @@ export function statusProbe(read: () => Promise<Observation>, ping: () => Promis
     let timer: NodeJS.Timeout | undefined
     try {
       await Promise.race([
-        Promise.all([db, cache]),
+        Promise.all([db, cache, websites]),
         new Promise<void>((resolve) => {
           timer = setTimeout(resolve, 2500)
         })
       ])
       if (!observation && cacheState.redis !== 'ready') return null
-      return project(observation, database, cacheState.redis)
+      const result = project(observation, database, cacheState.redis)
+      if (registry) result.registry = setup
+      return result
     } finally {
       clearTimeout(timer)
     }

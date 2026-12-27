@@ -81,7 +81,8 @@ const manifest = [
   ['005_accounting.sql', '581319f9fb27ab92d56fad0bc4f945c2e73bbb42f58042cceec77616f10812ab'],
   ['006_delivery.sql', 'aa8b773f9a83448e99ecae2dee6bede17e5123025bcb5d8d0e6d0dd4402b571f'],
   ['007_repository_access.sql','a31133d44f94797df97e986f85e8fbb11918b2498e002fd5a54eefbf1670cd2c'],
-  ['008_queue_foundation.sql','a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad']
+  ['008_queue_foundation.sql','a8a347d3febc2216658f7fae47fbbe4151ce0610c3d7fa5adb52edb1013c4dad'],
+  ['009_website_management.sql','10f3e71d3a2b4d5151004501468387bf33a5f18151514ece0ae6197979306362']
 ]
 const sha = data => createHash('sha256').update(data).digest('hex')
 const execute = promisify(execFile)
@@ -230,7 +231,22 @@ async function populatedUpgrade(owner) {
     await runMigration(ownerUrl,upgrade,1)
     assert.deepEqual(await ledger(),seven)
     assert.equal((await owner.query("SELECT to_regnamespace('execution') AS id")).rows[0].id,null)
-    await runMigration(ownerUrl,resolve('backend'))
+    const registryDir=join(dir,'websites')
+    const installed=join(registryDir,'migrations')
+    await mkdir(installed,{recursive:true})
+    for (const [filename] of manifest.slice(0,8))
+      await writeFile(join(installed,filename),readFileSync(join('backend','migrations',filename)))
+    await runMigration(ownerUrl,registryDir)
+    const eight=await ledger()
+    assert.deepEqual(eight.map(r=>[r.filename,r.checksum]),manifest.slice(0,8))
+    const registryFile=manifest[8][0]
+    await writeFile(join(installed,registryFile),readFileSync(join('backend','migrations',registryFile)))
+    await writeFile(join(installed,'010_fixture.sql'),'SELECT 1/0;')
+    await runMigration(ownerUrl,registryDir,1)
+    assert.deepEqual(await ledger(),eight)
+    assert.equal((await owner.query("SELECT to_regproc('repository.website_read') AS id")).rows[0].id,null)
+    assert.deepEqual(await ledger(),eight)
+    console.log('TEST-020 populated atomic suffix rollback passed')
     assert.deepEqual((await ledger()).slice(0,7),seven)
     assert.deepEqual((await owner.query('SELECT * FROM dispatch_intents WHERE id=$1',[pending.id])).rows,[pending])
     assert.equal((await owner.query('SELECT FROM execution.queue_actions')).rowCount,0)
@@ -242,11 +258,13 @@ async function populatedUpgrade(owner) {
   } finally { await rm(dir,{recursive:true,force:true}) }
 }
 
+
 async function checkLedger() {
   const file = 'backend/migrations/001_schema_migrations.sql'
   assert.ok(readFileSync(file,'utf8').trim())
-  const run = expected => {
-    const result = spawnSync(process.execPath,['src/db/migrate.ts'],{cwd:'backend',timeout:15000,
+  const priorDir=await mkdtemp(join(tmpdir(),'jf-historical-'))
+  const run = (expected, current=true) => {
+    const result = spawnSync(process.execPath,[resolve('backend/src/db/migrate.ts')],{cwd:current?'backend':priorDir,timeout:15000,
       env:{...base,DATABASE_URL:ownerUrl,REDIS_URL:redis},stdio:'pipe'})
     assert.equal(result.status,expected,'ledger process status')
   }
@@ -283,25 +301,36 @@ async function checkLedger() {
       manifest[0][1] = crlf
       await populatedUpgrade(owner)
     }
-    console.log('Checking application migration sequence')
-    run(0)
+    // Keep the historical 22-routine validator and its entire workload on 008.
+    await mkdir(join(priorDir,'migrations'))
+    for(const [name] of manifest.slice(0,8))
+      await writeFile(join(priorDir,'migrations',name),readFileSync(join('backend','migrations',name)))
+    run(0,false)
     const ledger = async () => (await owner.query('SELECT * FROM public.schema_migrations ORDER BY filename')).rows
     const before = await ledger()
-    assert.deepEqual(before.map(row => [row.filename, row.checksum]), manifest)
+    assert.deepEqual(before.map(row => [row.filename, row.checksum]), manifest.slice(0,8))
     assert.equal(before[0].filename,'001_schema_migrations.sql')
-    run(0)
+    run(0,false)
     assert.deepEqual(await ledger(),before)
     await reader.connect()
     await assert.rejects(reader.query('SELECT * FROM public.schema_migrations'),{code:'42501'})
     const peer = client(ownerUrl)
     await peer.connect()
     try {
-      const records = await entities(owner,peer,()=>run(0))
+      const records = await entities(owner,peer,()=>run(0,false))
       const bindings = await ownership(owner,reader)
       const ledgerIds = await accounting(owner,peer,{...records,...bindings})
       // Exercise the installed routines through the restricted login.
       if (process.argv.includes('--plans')) await plans(ownerUrl,{...records,...ledgerIds})
       await repositories(owner,reader,runtimeUrl,{...records,...bindings,...ledgerIds})
+      run(0)
+      const installed=await ledger()
+      assert.deepEqual(installed.slice(0,8),before)
+      assert.deepEqual(installed.map(r=>[r.filename,r.checksum]),manifest)
+      run(0)
+      assert.deepEqual(await ledger(),installed)
+      await (await import('./website-storage.mjs')).websitePermissions(reader)
+      console.log('TEST-020 populated 008 upgrade and full permissions passed')
       const ctx={owner,reader,runtimeUrl,bindings,project,redis,compose,base}
       const withStatus=!process.argv.includes('--database-only')
       if (withStatus) await (await import('./queue-status.mjs')).absent(ctx)
@@ -309,13 +338,55 @@ async function checkLedger() {
       await queueStorage(ctx)
       if (withStatus) await (await import('./queue-plans.mjs')).queuePlans(ctx)
     } finally { await peer.end() }
+    await (await import('./website-storage.mjs')).websiteStorage({owner,reader,runtimeUrl})
+    const history=await (await import('./website-snapshot.mjs')).websiteSnapshotCases({owner,reader,runtimeUrl})
+    run(0)
     await owner.query("UPDATE public.schema_migrations SET checksum = repeat('0',64)")
     run(1)
     console.log('ledger rollback, replay, runtime denial and drift rejection passed')
-  } finally { await reader.end(); await owner.end() }
+    return history
+  } finally { await reader.end(); await owner.end(); await rm(priorDir,{recursive:true,force:true}) }
 }
 
-async function main() {
+async function freshInstall(){
+  const owner=client(ownerUrl)
+  const reader=client(runtimeUrl)
+  await owner.connect()
+  await reader.connect()
+  try {
+    const {apiContext,websiteApi}=await import('./website-api.mjs')
+    const ctx={owner,runtimeUrl,redis}
+    await apiContext(ctx,async({api,send})=>{
+      await api.get('/api/health/ready').expect(503)
+      const response=await send('get')
+      console.log('TEST-020 pre-schema registry',response.status,
+        /^[A-Z_]{1,28}$/.test(response.body?.errorCode)?response.body.errorCode:'unknown')
+      assert.equal(response.status,503)
+    })
+    await runMigration(ownerUrl,resolve('backend'))
+    const ledger=async()=>(await owner.query('SELECT * FROM schema_migrations ORDER BY filename')).rows
+    const installed=await ledger()
+    assert.deepEqual(installed.map(r=>[r.filename,r.checksum]),manifest)
+    await runMigration(ownerUrl,resolve('backend'))
+    assert.deepEqual(await ledger(),installed)
+    await (await import('./website-storage.mjs')).websitePermissions(reader)
+    const {rows:[seed]}=await reader.query("SELECT repository.website_read(NULL,'{}',NULL,NULL,51) AS data")
+    assert.deepEqual([seed.data.items.length,seed.data.items.filter(s=>s.enabled).length,
+      seed.data.items.flatMap(s=>s.searchDomains).length,seed.data.items.flatMap(s=>s.allowedUrlScopes).length,
+      seed.data.eligibleCount],[15,11,16,17,0])
+    console.log('TEST-020 fresh install, replay, permissions and healthy zero passed')
+    if(!process.argv.includes('--database-only')){
+    const smoke = spawnSync(process.execPath,['tests/foundation/smoke.test.mjs','--local-test'],
+      {env:{...base,JF_RUNTIME_FIXTURE:runtime},stdio:'inherit',timeout:75000})
+    assert.equal(smoke.status,0,'isolated API smoke')
+    }
+    await websiteApi(ctx)
+    if (process.argv.includes('--plans') || process.env.JF_WEBSITE_PLANS==='1')
+      await (await import('./website-plans.mjs')).websitePlans(ctx)
+  }finally{await reader.end();await owner.end()}
+}
+
+async function main(fresh) {
   compose('config','--quiet')
   try {
     compose('up','-d','--wait','--pull','never')
@@ -331,22 +402,43 @@ async function main() {
     try {
       await assert.rejects(reader.query('CREATE TABLE public.forbidden(id int)'),{code:'42501'})
     } finally { await reader.end() }
-    if (process.argv.includes('--database-only')) {
-      await checkLedger()
+    if(fresh) {
+      await freshInstall()
+      const {apiContext}=await import('./website-api.mjs')
+      await apiContext({runtimeUrl,redis},async({api,get,send,auth})=>{
+        await api.get('/api/health/ready').expect(200)
+        const state=await get('?includeArchived=true')
+        compose('stop','-t','2','postgres')
+        await send('get').expect(503)
+        const partial=await api.get('/api/system/status').set(auth).expect(200)
+        assert.equal(partial.body.data.registry.state,'unknown')
+        compose('up','-d','--wait','--no-deps','postgres')
+        await runMigration(ownerUrl,resolve('backend'))
+        assert.deepEqual(await get('?includeArchived=true'),state)
+        await api.get('/api/health/ready').expect(200)
+        console.log('TEST-020 registry outage, restart, replay and recovery passed')
+      })
       return
     }
-    await checkRecovery()
-    const smoke = spawnSync(process.execPath,['tests/foundation/smoke.test.mjs','--local-test'],
-      {env:{...base,JF_RUNTIME_FIXTURE:runtime},stdio:'inherit',timeout:75000})
-    assert.equal(smoke.status,0,'isolated API smoke')
-    await checkLedger()
+    if (!process.argv.includes('--database-only')) await checkRecovery()
+    const history=await checkLedger()
+    compose('stop','-t','2','postgres')
+    compose('up','-d','--wait','--no-deps','postgres')
+    const restarted=client(ownerUrl)
+    await restarted.connect()
+    try{
+      const stored=await restarted.query('SELECT config_snapshot FROM search_runs WHERE id=$1',[history.id])
+      assert.deepEqual(stored.rows[0].config_snapshot,history.payload)
+      assert.equal((await restarted.query('SELECT name FROM website_sources WHERE id=$1',[history.source])).rows[0].name,'Future only')
+      console.log('TEST-020 original snapshot and committed edit survived restart')
+    }finally{await restarted.end()}
   } finally {
     // Random test-only project. No external or explicitly named volumes.
     compose('down','--volumes','--timeout','3')
   }
 }
-main().catch(error => {
-  const line = error.stack?.match(/(queue-[a-z]+|repository-[a-z]+|repositories|entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
+main(true).then(()=>main(false)).catch(error => {
+  const line = error.stack?.match(/(website-[a-z]+|queue-[a-z]+|repository-[a-z]+|repositories|entities|ownership|accounting|plans|isolated)\.mjs:\d+/)?.[0]
   if (error.reason) console.error('Repository failure',error.reason)
   if (line) console.error('Fixture location',line)
   console.error('Isolated verification failed:',error.code ?? 'check',error.code === 'ENOENT' ? error.path :

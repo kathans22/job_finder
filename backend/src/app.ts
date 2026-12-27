@@ -1,3 +1,5 @@
+import { websiteRouter } from './routes/websites.ts'
+import type { Pool } from 'pg'
 import { randomUUID } from 'node:crypto'
 import { failure, health, readiness, systemStatus, type StatusData } from '@job/shared'
 import express, { type ErrorRequestHandler } from 'express'
@@ -13,7 +15,8 @@ export function createApp(
   quiet = false,
   port?: number,
   verify?: ReturnType<typeof ownerVerifier>,
-  status?: () => Promise<StatusData | null>
+  status?: () => Promise<StatusData | null>,
+  registryPool?: Pool
 ) {
   const app = express()
   app.disable('x-powered-by')
@@ -78,6 +81,7 @@ export function createApp(
   })
   if (verify) app.use(accessRouter(origin, verify))
   else app.use((_req, _res, next) => next({ status: 401 }))
+  if (registryPool) app.use('/api/websites', websiteRouter(registryPool))
   app.get('/api/system/status', async (_req, res, next) => {
     try {
       const data = await status?.()
@@ -104,7 +108,11 @@ export function createApp(
       failure.parse({
         success: false,
         message: status === 503 ? 'Service unavailable' : 'Request failed',
-        errorCode: codes.get(status) ?? 'INTERNAL_ERROR',
+        errorCode: ['DUPLICATE', 'STALE_REVISION', 'CONFIRM_ZERO', 'INVALID_CURSOR'].includes(
+          err?.websiteCode
+        )
+          ? err.websiteCode
+          : (codes.get(status) ?? 'INTERNAL_ERROR'),
         requestId: req.id
       })
     )
