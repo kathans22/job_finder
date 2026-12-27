@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible problem in the local foundation.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities, follow SECURITY.md instead of posting details here.
+        Use synthetic data. Remove credentials, personal paths, cookies and raw logs.
+  - type: input
+    id: revision
+    attributes:
+      label: Branch and commit
+      description: Include the short commit ID and any local changes affecting reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: List the OS, Node, npm, Docker and Compose versions. Include browser details for UI bugs.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the smallest safe example on a fresh development database or disposable fixture.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include only sanitized errors, failing test names and exit codes.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public report
+      options:
+        - label: I removed secrets and personal data and checked that this is safe to share publicly.
+          required: true

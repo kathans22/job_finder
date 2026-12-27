@@ -9,3 +9,42 @@ node_modules/
 *.xlsx
 *.dump
 storage/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+*.log
+.vite/
+module-*-owner-review.patch
+
+# Local owner inputs and review packages (keep out of publication)
+/MASTER_DEVELOPMENT/
+/MASTER_DEVELOPMENT_PROMPT.md
+/google-job-search-guide.md
+/Analyze Two Documents.pdf
+/docs/module-*-plan.md
+/docs/phase-*-starter.md
+/*.patch
+/graphify-out/
+
+# Private documents, exports and developer overrides
+/resumes/
+/uploads/
+/reports/
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsm
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.p12
+*.pfx
+*.jks
+.npmrc
+.envrc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
