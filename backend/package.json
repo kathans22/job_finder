@@ -23,6 +23,8 @@
     "pg": "^8",
     "pino": "^10",
     "pino-http": "^11",
+    "re2js": "2.13.1",
+    "tldts": "7.6.10",
     "zod": "^4"
   },
   "devDependencies": {
