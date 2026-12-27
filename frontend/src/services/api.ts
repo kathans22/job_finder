@@ -13,7 +13,11 @@ const origin = z
 const api = axios.create({ baseURL: origin, timeout: 3000, withCredentials: true })
 export class AccessError extends Error {
   status: number
-  constructor(status: number, message: string) {
+  constructor(
+    status: number,
+    message: string,
+    readonly code = ''
+  ) {
     super(message)
     this.status = status
   }
@@ -34,7 +38,13 @@ api.interceptors.response.use(
     if (status === 401 && typeof window !== 'undefined' && response?.config.url !== '/api/auth/login') {
       window.dispatchEvent(new Event('jf:unauthorized'))
     }
-    return Promise.reject(new AccessError(status, safeError(response?.data).message))
+    const parsed = failure.safeParse(response?.data)
+    const code =
+      parsed.success &&
+      ['CONFIRM_ZERO', 'DUPLICATE', 'STALE_REVISION', 'INVALID_CURSOR'].includes(parsed.data.errorCode)
+        ? parsed.data.errorCode
+        : ''
+    return Promise.reject(new AccessError(status, safeError(response?.data).message, code))
   }
 )
 export async function currentSession() {
@@ -59,4 +69,20 @@ export async function checkHealth() {
 export async function checkSystem(signal: AbortSignal) {
   const response = await api.get('/api/system/status', { signal })
   return systemStatus.parse(response.data).data
+}
+
+export async function websiteRequest<T>(
+  schema: z.ZodType<T>,
+  signal: AbortSignal,
+  path: string,
+  write?: { csrf: string; method: 'post' | 'patch' | 'delete'; data: unknown }
+) {
+  const response = await api.request({
+    url: '/api/websites' + path,
+    signal,
+    method: write?.method ?? 'get',
+    ...(write && { data: write.data, headers: { 'X-CSRF-Token': write.csrf } })
+  })
+  signal.throwIfAborted()
+  return z.object({ success: z.literal(true), data: schema }).parse(response.data).data
 }

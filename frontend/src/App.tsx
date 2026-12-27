@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { WebsitesPage } from './websites/WebsitesPage'
 import { WorkerStatus } from './WorkerStatus'
 import { Link, NavLink, Route, Routes } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
@@ -36,7 +38,8 @@ function Dashboard() {
   )
 }
 
-export function App({ onLogout }: { onLogout?: () => void }) {
+export function App({ onLogout, csrf }: { onLogout?: () => void; csrf?: string }) {
+  const [statusVersion, refreshStatus] = useState(0)
   const health = useQuery({ queryKey: ['health'], queryFn: checkHealth, retry: false })
   return (
     <div className="min-h-screen md:flex">
@@ -79,7 +82,7 @@ export function App({ onLogout }: { onLogout?: () => void }) {
             )}
           </div>
         </header>
-        {onLogout && <WorkerStatus />}
+        {onLogout && <WorkerStatus key={statusVersion} />}
         <section>
           <Routes>
             <Route path="/" element={<Dashboard />} />
@@ -88,13 +91,17 @@ export function App({ onLogout }: { onLogout?: () => void }) {
                 key={name}
                 path={'/' + name.toLowerCase()}
                 element={
-                  <>
-                    <Link className="eyebrow" to="/">
-                      ← Dashboard
-                    </Link>
-                    <h1>{name}</h1>
-                    <p className="intro">{hint}. This feature is still in development.</p>
-                  </>
+                  name === 'Websites' && csrf ? (
+                    <WebsitesPage csrf={csrf} onSaved={() => refreshStatus((n) => n + 1)} />
+                  ) : (
+                    <>
+                      <Link className="eyebrow" to="/">
+                        ← Dashboard
+                      </Link>
+                      <h1>{name}</h1>
+                      <p className="intro">{hint}. This feature is still in development.</p>
+                    </>
+                  )
                 }
               />
             ))}

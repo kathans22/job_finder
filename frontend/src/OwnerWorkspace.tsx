@@ -13,6 +13,8 @@ export function OwnerWorkspace() {
   const [message, setMessage] = useState('')
   const revision = useRef(0)
   const active = useRef(false)
+  const currentProof = useRef<string | null>(null)
+  const [generation, setGeneration] = useState(0)
   const working = useRef(false)
   const requireLogin = useRef(false)
   const resume = useRef<(() => void) | null>(null)
@@ -27,6 +29,7 @@ export function OwnerWorkspace() {
     (notice: string) => {
       revision.current++
       active.current = false
+      currentProof.current = null
       client.clear()
       setSession(null)
       setBusy(false)
@@ -41,12 +44,17 @@ export function OwnerWorkspace() {
         lock('Your session expired. Sign in again.')
         return
       }
+      if (currentProof.current !== next.csrfToken) {
+        if (currentProof.current) client.clear()
+        currentProof.current = next.csrfToken
+        setGeneration((n) => n + 1)
+      }
       active.current = true
       setSession(next)
       setMessage('')
       setBusy(false)
     },
-    [lock]
+    [lock, client]
   )
 
   useEffect(() => {
@@ -160,7 +168,7 @@ export function OwnerWorkspace() {
     }
   }
 
-  if (session) return <App onLogout={logout} />
+  if (session) return <App key={generation} onLogout={logout} csrf={session.csrfToken} />
   return (
     <main className="owner-page">
       <div className="owner-panel">
