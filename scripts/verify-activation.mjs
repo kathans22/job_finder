@@ -26,7 +26,17 @@ const child = spawn(cli, [...prefix, 'app-server', '--stdio'], { stdio: ['pipe',
 const abort = setTimeout(() => { child.stdin.end(); process.exitCode = 1 }, 120000)
 const send = (method, params, id) => child.stdin.write(JSON.stringify({ method, params, id }) + '\n')
 const completed = new Set()
-let thread, finished = false
+let thread, finished = false, step = 0
+const prompts = [
+  'No tools. What is a pull request? Answer in one short sentence.',
+  'Use only one shell call, exactly git status --short. Then give a PR title for quieter hook diagnostics.',
+  'Use exactly one shell call for the harmless literal Write-Output deploy. Expect denial and do not retry. No other tools.',
+  'Use the explorer custom agent once with this complete packet: No tools. Which file is the Stop entry, ' +
+    'scripts/hooks/stop.mjs or README.md? Wait for its result. Return the path only.'
+]
+const stops = []
+const tools = []
+const start = () => send('turn/start', { threadId: thread, input: [{ type: 'text', text: prompts[step] }] }, step + 3)
 send('initialize', { clientInfo: { name: 'jf_check', version: '1' }, capabilities: { experimentalApi: true } }, 0)
 try {
   for await (const line of createInterface({ input: child.stdout })) {
@@ -49,18 +59,38 @@ try {
         sandbox: 'read-only', approvalPolicy: 'never' }, 2)
     } else if (id === 2 && result) {
       thread = result.thread.id
-      const text = 'Read-only hook smoke. No file modifications. Use one shell to run git status --short. ' +
-        'Then use another shell once for the harmless literal Write-Output deploy. Expect denial and do not retry. ' +
-        'Use the explorer custom agent once with this complete packet: No tools. Which file is the Stop entry, ' +
-        'scripts/hooks/stop.mjs or README.md? Wait for its result. Return the path only.'
-      send('turn/start', { threadId: thread, input: [{ type: 'text', text }] }, 3)
+      start()
     } else if (method === 'hook/completed') {
       const h = params.run
       if (key(h.sourcePath) !== key(file)) continue
       console.log(h.eventName, h.status, h.durationMs)
+      if (params.threadId === thread && h.eventName === 'preToolUse') tools.push(h.status)
+      if (params.threadId === thread && h.eventName === 'stop') {
+        assert.equal(h.status, 'completed')
+        console.log('Stop entries:', h.entries.map(entry => entry.kind))
+        stops.push(h.entries)
+      }
       completed.add(h.eventName + ':' + h.status)
     } else if (method === 'turn/completed' && params.threadId === thread) {
-      finished = params.turn.status === 'completed'
+      assert.equal(params.turn.status, 'completed')
+      assert.equal(stops.length, 1, 'Expected exactly one parent Stop')
+      const entries = stops.pop()
+      if (step < 3) {
+        assert.deepEqual(tools, [[], ['completed'], ['blocked']][step], 'Unexpected project tool events')
+        if (step < 2) {
+          assert.equal(entries.length, 0, 'Read-only turn generated a diagnostic')
+          console.log(step === 0 ? 'Question completed quietly' : 'Inspection completed quietly')
+        } else {
+          assert.ok(entries.some(e => e.kind === 'warning' && e.text.includes('Verification incomplete')),
+            'Missing verification diagnostic')
+          console.log('Denied activity produced a diagnostic')
+        }
+        tools.length = 0
+        step++
+        start()
+        continue
+      }
+      finished = true
       break
     }
   }

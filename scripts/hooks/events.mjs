@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdirSync, lstatSync, existsSync, readFileSync, writeFileSync,
   renameSync, rmdirSync } from 'node:fs'
@@ -163,15 +164,89 @@ function trusted(state, directoryPath, session) {
   return approval.sha256 === digest(JSON.stringify(state))
 }
 
+// Do not treat a configured external diff or filesystem monitor as passive.
+function passiveGit() {
+  if (process.env.GIT_EXTERNAL_DIFF) return false
+  const probe = spawnSync('git', ['--no-pager', 'config', '--name-only', '--get-regexp',
+    '^(core\\.fsmonitor|diff\\.external|diff\\..*\\.command)$'],
+  { stdio: 'ignore', timeout: 1000, windowsHide: true })
+  return !probe.error && probe.status === 1
+}
+
+// A quiet turn is evidence of read-only activity, never approval or a passed check.
+// Classify observed operations, never assistant text, user wording or transcripts.
+function inspection(event) {
+  const cmd = event.tool_input?.command
+  if (event.tool_name !== 'Bash' || typeof cmd !== 'string') return false
+  let safeGit
+  return cmd.split(/\s*(?:;|&&|\r?\n)\s*/).filter(Boolean).every(part => {
+    const s = part.trim()
+    if (/[|&<>$\x60(){}]|--(?:output|ext-diff|textconv|exec-path|open-files-in-pager)\b/i.test(s)) return false
+    if (/(?:^|[\s/\\])(?:\.env(?:\.|$)|\.ssh|\.aws|\.git[/\\]|\.codex[/\\]|\.agent-runtime)|(?:password|credential|token|secret|private.key|\.pem\b|\.key\b)/i.test(s)) return false
+    // Only known inspection flags and revisions. Shell quoting, revision paths,
+    // abbreviated write options and unknown arguments require verification.
+    if (/^git(?:\.exe)?\s+(?:status|log|diff|show|rev-parse|ls-files|ls-tree|shortlog|describe|grep|blame)(?:\s|$)/i.test(s)) {
+      const args = s.split(/\s+/).slice(2)
+      if (!args.every(arg => /^(?:--(?:short|branch|porcelain|oneline|stat|shortstat|numstat|name-only|name-status|cached|staged|check|no-patch|no-color|no-ext-diff|no-textconv|show-toplevel|abbrev-ref|max-count=\d+)|-(?:sb|s|b|n|\d+)|HEAD(?:[~^]\d*)?|[0-9a-f]{1,40}|--|README\.md|AGENTS\.md|docs)$/.test(arg))) return false
+      return safeGit ??= passiveGit()
+    }
+    if (/^(?:pwd|Get-Location)$/i.test(s)) return true
+    if (/[:]|(?:^|[\\/])\.\.(?:[\\/]|$)|--(?:pre|hostname-bin|search-zip)\b/i.test(s)) return false
+    return /^(?:cat|head|tail|Get-Content)(?:\s+-(?:Raw|Encoding\s+utf8))*\s+(?:AGENTS\.md|README\.md|(?:docs|MASTER_DEVELOPMENT)[\\/][\w./\\-]+\.md)$/i.test(s) ||
+      /^(?:ls|dir|Get-ChildItem)(?:\s+(?:docs|MASTER_DEVELOPMENT))?$/i.test(s) ||
+      /^rg\s+[\w-]+\s+(?:docs|MASTER_DEVELOPMENT)$/i.test(s)
+  })
+}
+
+function turnFile(home, event, kind) {
+  const turn = digest(JSON.stringify([event.session_id, event.turn_id]))
+  return join(home, 'turn-activity', turn + '.' + kind)
+}
+
+function mark(home, event, kind) {
+  if (!id(event.turn_id)) return
+  directory(join(directory(home), 'turn-activity'))
+  const path = turnFile(home, event, kind)
+  try {
+    writeFileSync(path, '', { flag: 'wx' })
+  } catch (e) {
+    if (e.code !== 'EEXIST' || !lstatSync(path).isFile()) throw e
+  }
+}
+
+function quietTurn(home, event) {
+  if (!id(event.turn_id) || event.stop_hook_active !== false ||
+      !existsSync(join(home, 'turn-activity'))) return false
+  directory(join(home, 'turn-activity'))
+  const seen = turnFile(home, event, event.agent_id ? digest(event.agent_id) : 'seen')
+  const work = turnFile(home, event, 'work')
+  if (!existsSync(seen) || !lstatSync(seen).isFile() || existsSync(work)) return false
+  return true
+}
+
 export function dispatch(name, event, home = base, approvals = process.env.JF_OPERATOR_APPROVALS) {
   if (event?.hook_event_name !== name || !id(event.session_id)) throw Error('Invalid hook envelope')
-  if (name === 'PreToolUse') return preTool(event)
+  if (name === 'PreToolUse') {
+    const result = preTool(event)
+    if (result.hookSpecificOutput || !inspection(event)) mark(home, event, 'work')
+    return result
+  }
   const stateFile = join(home, 'task-state', digest(event.session_id) + '.json')
   let state
   if (existsSync(home)) {
     directory(home)
     if (existsSync(join(home, 'task-state'))) directory(join(home, 'task-state'))
     if (existsSync(stateFile)) state = read(stateFile)
+  }
+  const reader = roleNames.includes(event.agent_type) && id(event.agent_id)
+  if (name === 'PostModelRequest' && (reader || (!event.agent_id && !event.agent_type))) {
+    if (existsSync(stateFile)) mark(home, event, 'work')
+    else if (event.status === 'completed') mark(home, event, reader ? digest(event.agent_id) : 'seen')
+  }
+  // An invalid receipt or missing task file must never turn active work into chat.
+  if (!state && !existsSync(stateFile)) {
+    if (name === 'SubagentStop' && reader && quietTurn(home, event)) return {}
+    if (name === 'Stop' && !event.agent_id && !event.agent_type && quietTurn(home, event)) return {}
   }
   if (state && !match(state.task, /^TASK-\d{3,6}$/)) throw Error('Invalid binding')
   if (state && !trusted(state, approvals, event.session_id)) state = undefined

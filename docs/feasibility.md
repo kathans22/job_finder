@@ -10,7 +10,7 @@ Windows PowerShell, node --version v24.14.1, npm.cmd --version 11.11.0, git --ve
 
 ## Public integration checks
 
-Use protected Settings for provider keys, LLM connections, exact model, mappings, priority, quota evidence, consent and usage. No mandatory LLM. Optional paired Gemini bootstrap only under §15.2.2. Serper and Resend fallback only absent DB rows, subject to shared persisted eligibility. Provider quota, region, terms, payment controls, endpoint, capabilities, reset payloads and sanitized fixtures need confirmation before enabling. Recheck at changes and proposed seven-day price freshness. No paid LLM fallback.
+Use protected Settings for provider keys, LLM connections, exact model, mappings, priority, quota evidence, consent and usage. No mandatory LLM. Optional paired Gemini bootstrap only under §15.2.2. Search has no runtime environment fallback. Resend bootstrap only absent DB rows, subject to shared persisted eligibility. Provider quota, region, terms, payment controls, endpoint, capabilities, reset payloads and sanitized fixtures need confirmation before enabling. Recheck at changes and proposed seven-day price freshness. No paid LLM fallback.
 
 | Provider | Public evidence and signup route | Remaining gate |
 |---|---|---|
@@ -30,7 +30,7 @@ Use protected Settings for provider keys, LLM connections, exact model, mappings
 |---|---|---|
 | Incomplete index, stale or geographically misleading jobs | High | [site: limitations](https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site) and [update dates](https://support.google.com/websearch/answer/2466433?hl=en) preclude exhaustive or exact posting claims. Display limitations and sample manually in 07–09. |
 | Platform terms and false matches | High | Before 08–09 review each site's terms and fixtures with owner. Never bypass access restrictions. Keep unreviewed sources ineligible. |
-| Credit exhaustion and shared throttling | High | At 300 attempts/day, 9,000/month exceeds advertised signup quantity if one credit per attempt. Reserve atomically and verify pricing before showing cost. No key-based evasion. |
+| Credit exhaustion and shared throttling | High | A daily run can spend up to 300 HTTP attempts. Actual provider consumption varies by mode. Reserve atomically and verify pricing before showing cost. No key-based evasion. |
 | Resume disclosure, lost key or accidental mail | High | Consent by destination, bounded extraction, separate recovery drill and confirmed address in 05–11. See security matrix. |
 | Missed daily work or lost export | High | Worker health, durable intents, bounded storage and tested restore before 17. |
 | Unverified toolchain and occupied port | High for local start | Resolve before affected 1.1 tasks. No global changes in discovery. |
@@ -39,6 +39,12 @@ All §13.3 patterns and prefixes are unverified. Seed requested-enabled LinkedIn
 
 ## Disposable experiment proposal • no authorization
 
-Use synthetic junior full-time backend profile, India, selected Node.js and PostgreSQL. Freeze source, prefix, region, language, time window, account and prior history snapshot. After separate explicit source, time, data and spend approval only, compare direct-title, deterministic portfolio, LLM-only and hybrid arms. Propose two approved sources × three distinct queries × one page × four arms, hard maximum 24 Serper reservations including failures, four total verified free LLM attempts, zero mail. No retries by default. Stop on uncertain charge, consent or quota. This is separate from later mandatory probes.
+Use synthetic junior full-time backend profile, India, selected Node.js and PostgreSQL. Freeze source, prefix, region, language, time window, account and prior history snapshot. After separate explicit source, time, data and spend approval only, compare direct-title, deterministic portfolio, LLM-only and hybrid arms. Propose two approved sources × three distinct queries × one page × four arms, hard maximum 24 search HTTP reservations including failures, four total verified free LLM attempts, zero mail. No retries by default. Stop on uncertain charge, consent or quota. This is separate from later mandatory probes.
 
 Use one broad, one balanced and one distinct narrow angle in the hybrid arm. Test one variable at a time in separately capped repeats. Record UTC date, reviewer, strategy, exact sanitized query, prefix, actual attempts, errors, raw/accepted/distinct/new/known counts, overlap, coverage, sample workbook reopen and membership. Compare yield per inspected result, unique and new per reservation, duplicate share and time saved. Zero denominator N/A. Sample up to 30 per arm by stable sorted identity and fixed seed, report relevant, irrelevant, unknown and closed separately by manual review only. Repeat on another date and profile before generalizing. Record limits and owner proceed/revise decision. No results yet.
+
+## REV-005 feasibility and rights
+
+See [§15.3 Search Providers](../MASTER_DEVELOPMENT/business_rules/search_provider_configuration.md) §15.3.9 for the dated eight-preset evidence matrix and account gaps. The historical Serper offer above supplies no guaranteed entitlement. No provider is enabled or verified. Reassess each adapter sequentially in PH-08. Determine documentation access, financial stop, retention/export rights, mode bounds and required destination before any authorized validation. Brave standard storage restrictions and SerpApi credential transport are explicit blockers pending compatible evidence. No preset has been removed or deferred.
+
+The only run ceiling rename is MAX_SEARCH_REQUESTS_PER_RUN=300. Lower approved deployment limits survive migration. Remove legacy search secrets from normal configuration. Keep DB, Redis, access, encryption and trusted egress inputs outside application settings. For optional SearXNG measure isolated hosting and upstream capacity and test private rollback in PH-17. No provisioning or live probes in discovery.
