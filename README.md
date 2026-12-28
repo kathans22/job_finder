@@ -1,12 +1,12 @@
 # Job Finder
 
-[![PH-03 foundation CI](https://github.com/kathans22/job_finder/actions/workflows/ci.yml/badge.svg?branch=feature%2Fph03-queue-foundation)](https://github.com/kathans22/job_finder/actions/workflows/ci.yml?query=branch%3Afeature%2Fph03-queue-foundation)
+[![Foundation verification](https://github.com/kathans22/job_finder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kathans22/job_finder/actions/workflows/ci.yml?query=branch%3Amain)
 
 Job Finder is a local, single-owner workspace for organizing a job search. The long-term goal is to turn a job seeker's preferences into a reviewable set of new job links, with explicit control over sources, private data and provider costs.
 
-**Early development.** You can sign in, explore the workspace and inspect service health. The worker runs synthetic fixtures only. Live job search, resume processing and application submission are unavailable. No provider account or API key is needed.
+**Early development.** You can sign in, manage job websites and inspect service health. The worker runs synthetic fixtures only. Live job search, resume processing and application submission are unavailable. No provider account or API key is needed.
 
-[Verified PH-03 source](https://github.com/kathans22/job_finder/tree/feature/ph03-queue-foundation) · [Development plan](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/development_plan.md) · [Progress](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/tracking/progress.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[Development plan](docs/development_plan.md) · [Progress](docs/tracking/progress.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Why build this?
 
@@ -19,11 +19,11 @@ The proposed workflow lets a job seeker choose trusted sites, inspect generated 
 | Stage | Scope |
 | --- | --- |
 | Verified through PH-03 | React workspace shell, owner sign-in and sign-out, protected status panel, PostgreSQL migrations 001–008, restricted repositories, quota accounting primitives and synthetic queue recovery. |
-| In progress locally, PH-04 | Website registry storage and API, offline URL rules, revision checks and archive/restore. Backend verification is blocked on a Redis socket check. The Websites form has not started. |
+| Verified in PH-04 | Website registry and editor, offline URL checks, verification decisions, eligibility, concurrent edit detection, archive and disabled restore. Migration 009 stores the registry changes. |
 | Planned | Profile and resume tools, provider settings, query preview, bounded search, deduplication, spreadsheets, email, history and scheduling. |
-| Deferred | Live test-search preview, named presets, manual link annotations and other [future requirements](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/requirements.md). |
+| Deferred | Live test-search preview, named presets, manual link annotations and other [future requirements](docs/requirements.md). |
 
-The badge covers the PH-03 branch only. See the [successful job](https://github.com/kathans22/job_finder/actions/runs/51938340197/job/160582925503) for commit `2fddecd`. The [PH-03 handoff](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/tracking/session_handoff.md) records **19 of 46 mandatory tasks verified** across 6 of 25 modules and 4 of 18 phases. PH-04 has not passed GATE-005.
+The [PH-04 checks](https://github.com/kathans22/job_finder/actions/runs/52143491686/job/161237657968) passed on `4924b5f`. The [tracker](docs/tracking/progress.md) records **21 of 46 mandatory tasks verified** across 7 of 25 modules and 5 of 18 phases. GATE-005 passed. PH-05 has not started.
 
 ## Architecture
 
@@ -39,33 +39,33 @@ flowchart LR
     Worker -.-> Search["Planned search adapters"]
 ```
 
-Solid edges show the local foundation. Dotted edges show future integrations. PostgreSQL stores durable state and dispatch intent. Redis carries queue messages. Workers check ownership before writing results, and maintenance can reconcile unfinished work after a restart. See the [high-level design](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/hld.md), [low-level contracts](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/lld.md) and [storage notes](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/database.md).
+Solid edges show the local foundation. Dotted edges show future integrations. PostgreSQL stores durable state and dispatch intent. Redis carries queue messages. Workers check ownership before writing results, and maintenance can reconcile unfinished work after a restart. See the [high-level design](docs/hld.md), [low-level contracts](docs/lld.md) and [storage notes](docs/database.md).
 
 ### Provider design
 
 The design separates language models from search. A model connection would generate structured queries using an explicitly mapped model and credential. A search adapter would translate an approved query only when its verified capabilities support the required host and path restrictions. Returned links would still pass local checks.
 
-The current baseline is `FREE_ONLY` with zero configured providers. Storage and tests cover credential ownership, quota reservations and settlement. Future routing must keep secrets on the server, reserve shared quota before dispatch and retain uncertain charges until reconciled. An exhausted route may wait for reset or use another approved, compatible free route. A new key cannot bypass a shared limit. See the [provider rules](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/rev-005-review.md).
+The current baseline is `FREE_ONLY` with zero configured providers. Storage and tests cover credential ownership, quota reservations and settlement. Future routing must keep secrets on the server, reserve shared quota before dispatch and retain uncertain charges until reconciled. An exhausted route may wait for reset or use another approved, compatible free route. A new key cannot bypass a shared limit. See the [provider rules](docs/rev-005-review.md).
 
 ### Security and performance
 
 - Keep all services on a trusted machine. The API checks host, origin, session and CSRF tokens. A new sign-in replaces the previous session. Redis has no authentication in this local setup.
 - Separate migration and runtime database users. Keep resumes, secrets, cookies and request bodies out of logs and issue reports.
-- Bounded pools, timeouts, queue concurrency and recovery checks limit resource use. The [performance notes](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/performance.md) distinguish measurements from targets. PH-04 performance review is ongoing.
+- Bounded pools, timeouts, queue concurrency and recovery checks limit resource use. The [performance notes](docs/performance.md) distinguish measurements from targets.
 
 ## Run the local foundation
 
-Use Node.js **26.15.1** (tested with npm 11.21.3), Git and Docker with Compose v2. Use the PH-03 branch for the application. The default branch contains the project overview and earlier governance work. The design and test links point to the matching PH-03 revision.
+Use Node.js **26.15.1** (tested with npm 11.21.3), Git and Docker with Compose v2.
 
 ### 1. Get the verified baseline
 
 ```sh
-git clone --branch feature/ph03-queue-foundation https://github.com/kathans22/job_finder.git
+git clone https://github.com/kathans22/job_finder.git
 cd job_finder
 git rev-parse HEAD
 ```
 
-Confirm the result is `2fddecda7ef9305dd214c0493ad79845f19288cf` before installing dependencies. If the branch has moved, check the newer revision and its CI before continuing.
+Check that the [workflow](https://github.com/kathans22/job_finder/actions/workflows/ci.yml) passed for the revision you intend to run.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -75,7 +75,7 @@ The remaining steps assume a new, dedicated local Compose project. Check that po
 
 ### 2. Configure separate process environments
 
-Use a private environment manager or prompt. Avoid shell history and shared configuration files. [The example](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/.env.example) contains blank sensitive fields and illustrative settings, including some reserved for future phases. It is not a ready-to-run configuration.
+Use a private environment manager or prompt. Avoid shell history and shared configuration files. [The example](.env.example) contains blank sensitive fields and illustrative settings, including some reserved for future phases. It is not a ready-to-run configuration.
 
 | Variable | Process | Value or purpose |
 | --- | --- | --- |
@@ -107,23 +107,23 @@ CREATE ROLE job_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE;
 \q
 ```
 
-If a role already exists, check its ownership and [the storage procedure](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/database.md) before proceeding. In a separate administrative terminal, set `DATABASE_URL` for `job_finder` and set `REDIS_URL`. Run `npm run db:apply`. Close that terminal when the migration completes.
+If a role already exists, check its ownership and [the storage procedure](docs/database.md) before proceeding. In a separate administrative terminal, set `DATABASE_URL` for `job_finder` and set `REDIS_URL`. Run `npm run db:apply`. Close that terminal when the migration completes.
 
 ### 4. Sign in
 
 In a fresh terminal, set `DATABASE_URL` for `job_runtime`, `REDIS_URL` and `JOB_FINDER_PASSCODE`. Start the API with `npm run dev:api`. In another terminal without backend secrets, run `npm run dev:web`.
 
-Open [the workspace](http://127.0.0.1:5173) and sign in. Check [liveness](http://127.0.0.1:3000/api/health) and [readiness](http://127.0.0.1:3000/api/health/ready). An offline worker is expected outside the test harness. See [API behavior](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/api.md).
+Open [the workspace](http://127.0.0.1:5173) and sign in. Check [liveness](http://127.0.0.1:3000/api/health) and [readiness](http://127.0.0.1:3000/api/health/ready). An offline worker is expected outside the test harness. See [API behavior](docs/api.md).
 
 Sign out when finished. **If sign-out cannot be confirmed, restart the API before leaving the machine.** Reloading can reuse a surviving session. Stop the app processes with Ctrl+C and use `docker compose stop` in the Compose terminal. Volumes persist.
 
 ## Stack and repository map
 
-These paths refer to the [PH-03 application checkout](https://github.com/kathans22/job_finder/tree/feature/ph03-queue-foundation).
+The application, shared contracts and checks live in the same repository.
 
 | Path | Contents |
 | --- | --- |
-| `frontend/` | React 19, Vite, Tailwind CSS, React Router, TanStack Query and Axios |
+| `frontend/` | React 19, Vite, Tailwind CSS, React Router, React Hook Form, TanStack Query and Axios |
 | `backend/src/` | Node 26, Express 5, TypeScript, PostgreSQL repositories and BullMQ worker |
 | `backend/migrations/` | Ordered SQL migrations for PostgreSQL 18 |
 | `shared/types/` | Shared TypeScript and Zod contracts |
@@ -143,11 +143,11 @@ docker pull redis:8-alpine
 npm run verify
 ```
 
-The full suite starts and removes a disposable Compose project. It exercises dependency outages and recovery. No private specification, provider credentials or real resumes are needed for the standard suite. See [testing](https://github.com/kathans22/job_finder/blob/2fddecda7ef9305dd214c0493ad79845f19288cf/docs/testing.md) for evidence and limitations.
+The full suite starts and removes a disposable Compose project. It exercises dependency outages and recovery. No private specification, provider credentials or real resumes are needed for the standard suite. See [testing](docs/testing.md) for evidence and limitations.
 
 ## Roadmap and community
 
-PH-04 covers website management. PH-05–09 cover profiles, providers, queries, search and URL identity. PH-10–14 cover output, delivery, orchestration, history and scheduling. PH-15–17 cover hardening, end-to-end testing and operations. Each phase requires its own approval.
+PH-05–09 cover profiles, providers, queries, search and URL identity. PH-10–14 cover output, delivery, orchestration, history and scheduling. PH-15–17 cover hardening, end-to-end testing and operations. Each phase requires its own approval.
 
 Start with [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Reproducible bug reports, clearer setup instructions and synthetic test cases are especially useful. Please follow the [security policy](SECURITY.md) for sensitive reports.
 
